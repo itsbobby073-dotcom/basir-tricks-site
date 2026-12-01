@@ -434,29 +434,56 @@
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Dashboard</span>
       <h2 class="sec-title" dir="ltr">My Profile</h2>
-      <p class="sec-ur">Profile is device mein save hota hai — classes yahan register hoti hain।</p>
+      <p class="sec-ur">Profile is device mein save hota hai — classes yahan register hoti hain۔</p>
     </div>
-    <div class="profile-card">
-      <div class="profile-top">
-        <img id="profImg" alt="profile" style="display:none">
-        <div class="avatar-placeholder" id="avatarPh">🎬</div>
-        <div>
+    <div class="profile-app">
+      <div class="cover" id="coverBox">
+        <img id="coverImg" alt="cover" style="display:none">
+        <span class="cover-hint">Cover photo — Edit Profile mein change karein</span>
+      </div>
+      <div class="profile-head">
+        <div class="avatar-wrap">
+          <img id="profImg" alt="profile" style="display:none">
+          <div class="avatar-placeholder" id="avatarPh">🎬</div>
+        </div>
+        <div class="profile-info">
           <h3 id="profName" dir="ltr">Guest</h3>
-          <p id="profEmail" dir="ltr">Sign Up karne par naam yahan dikhega</p>
-          <p id="profPhone" dir="ltr"></p>
+          <p class="p-user" dir="ltr" id="profUser">@guest</p>
           <p id="profBio"></p>
+          <p class="p-meta" id="profMeta" dir="ltr">📍 Quetta · <span id="profEmail"></span> · <span id="profPhone"></span></p>
+          <div class="p-stats">
+            <span><b>0</b> Followers · <b>0</b> Following</span>
+            <span class="demo-tag" dir="ltr">local demo stats — backend par asal numbers aayenge</span>
+          </div>
+        </div>
+        <div class="p-actions">
+          <button class="btn btn-primary" id="editToggle" dir="ltr">Edit Profile</button>
+          <button class="btn btn-ghost" id="shareBtn" dir="ltr">Share</button>
         </div>
       </div>
       <div class="profile-edit" id="profileEdit" hidden>
-        <input id="peName" placeholder="Full name">
+        <input id="peName" placeholder="Display name">
+        <input id="peUser" placeholder="@username (e.g. basir123)">
+        <input id="peLoc" placeholder="Location (e.g. Quetta)">
         <input id="pePhone" placeholder="Phone / number">
         <input id="peBio" placeholder="Bio (one line)">
         <label class="file-label">Profile picture <input type="file" id="peFile" accept="image/*"></label>
+        <label class="file-label">Cover photo <input type="file" id="coverFile" accept="image/*"></label>
         <div><button class="btn btn-primary" id="saveProfile" dir="ltr">Save Profile</button>
         <button class="btn btn-ghost" id="logout" dir="ltr">Log out (this device)</button></div>
       </div>
-      <div id="myClassesWrap"><h4 dir="ltr">My Classes</h4><div id="myClasses">Abhi koi class register nahi hui — Register dabayein, phir Sign Up karein.</div></div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="classes" dir="ltr">My Classes</button>
+        <button class="tab" data-tab="about" dir="ltr">About</button>
+        <button class="tab" data-tab="posts" dir="ltr">Posts</button>
+      </div>
+      <div class="tab-panel" id="tab-classes"><h4 dir="ltr">My Classes</h4><div id="myClasses">Abhi koi class register nahi hui — Register dabayein, phir Sign Up karein.</div></div>
+      <div class="tab-panel" id="tab-about" hidden><p id="aboutText">—</p></div>
+      <div class="tab-panel" id="tab-posts" hidden><p>Abhi koi post nahi hai — server backend aane par yahan posts aayengi (local demo).</p></div>
     </div>
+    <nav class="bottom-nav" dir="ltr">
+      <a href="#top">Home</a><a href="#guides">Explore</a><a href="#classes">Classes</a><a href="#profile" class="active">Profile</a><a href="#register">More</a>
+    </nav>
   </div>
 </section>
 

@@ -148,6 +148,8 @@ document.getElementById('saveProfile').addEventListener('click',()=>{
   pr.name=document.getElementById('peName').value.trim()||pr.name;
   pr.phone=document.getElementById('pePhone').value.trim();
   pr.bio=document.getElementById('peBio').value.trim();
+  pr.user=(document.getElementById('peUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_');
+  pr.loc=document.getElementById('peLoc').value.trim()||'Quetta';
   setProfile(pr);
 });
 document.getElementById('peFile').addEventListener('change',e=>{
@@ -169,3 +171,37 @@ document.querySelectorAll('.cc-btn').forEach(a=>{
     document.getElementById('regNote').textContent='Shukriya! "'+a.dataset.class+'" aapki My Classes mein add ho gayi. Zoom link WhatsApp/Email par aayega.';
   });
 });
+
+// Profile app screen: tabs + edit/share + cover/avatar
+document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  ['classes','about','posts'].forEach(k=>document.getElementById('tab-'+k).hidden = k!==t.dataset.tab);
+}));
+const editToggle=document.getElementById('editToggle');
+if(editToggle) editToggle.addEventListener('click',()=>{
+  const pe=document.getElementById('profileEdit'); pe.hidden=!pe.hidden;
+});
+document.getElementById('shareBtn').addEventListener('click',()=>{
+  if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:location.href}).catch(()=>{}); }
+  else { navigator.clipboard && navigator.clipboard.writeText(location.href); alert('Link copy ho gaya!'); }
+});
+const coverFile=document.getElementById('coverFile');
+if(coverFile) coverFile.addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ const pr=getProfile(); if(pr){ pr.cover=r.result; setProfile(pr);} }; r.readAsDataURL(f);
+});
+// extend renderProfile: show username/location/cover/about
+const _renderProfile=renderProfile;
+renderProfile=function(){
+  _renderProfile();
+  const pr=getProfile();
+  if(!pr) return;
+  document.getElementById('profUser').textContent='@'+(pr.user||'guest');
+  document.getElementById('profMeta').innerHTML='📍 '+(pr.loc||'Quetta')+' · <span>'+pr.email+'</span> · <span>'+pr.phone+'</span>';
+  document.getElementById('aboutText').textContent=(pr.bio||'—')+' · '+pr.email;
+  if(pr.cover){ const ci=document.getElementById('coverImg'); ci.src=pr.cover; ci.style.display='block'; }
+};
+// fill edit fields on render
+const _setProfile=setProfile;
+setProfile=function(p){ _setProfile(p); };
