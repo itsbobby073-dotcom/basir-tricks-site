@@ -77,3 +77,13 @@ A **brand-new professional design** inspired by the Basir Chronicle idea — com
 5. Keys (anon key) sirf frontend mein; service key kabhi public mat karo.
 
 Owner email batayein to admin setup isi checklist se hoga. Tab tak local demo hi kaam karega.
+
+## Basir AI — Guided Assistant vs Live LLM
+Abhi Basir AI / Wabi drawer **local Guided answers** hai (app.js keyword KB, Roman Urdu) — ye sasti hone ke band kam hai. Ye koi live LLM nahi, aur **public HTML/JS mein kabhi API key mat dalein.**
+
+**Live LLM (Gemini) banane ke liye (serverless, key safe rakhein):**
+1. Vercel (free) par api/chat.js function banayein — Gemini API key sirf server env variable mein rakhein, frontend sirf /api/chat ko call karey.
+2. Prompt: "Basir Tricks classes/guides ke context mein Roman Urdu mein jawab do; na pata ho to Register/WhatsApp par bhej do."
+3. Frontend drawer mein fetch('/api/chat') lagayein, abhi ka KB fallback rakhein.
+
+Owner key chahiye ho to secure route se mangeinge, chat mein nahi.

@@ -373,7 +373,7 @@
   <div class="wrap tab-grid">
     <div>
       <span class="sec-kicker" dir="ltr">AI Assistant</span>
-      <h2 class="sec-title" dir="ltr">Wabi — My Personal AI Assistant & Researcher</h2>
+      <h2 class="sec-title" dir="ltr">Basir AI — Wabi · My Personal AI Assistant & Researcher</h2>
       <p class="sec-ur">میں Wabi ہوں — Basir کا personal AI assistant اور researcher۔ موضوع چنیں، فوری رہنمائی لیں۔</p>
       <div class="topics" id="topics" dir="ltr">
         <button data-topic="capcut">CapCut cut nahi lagta</button>
@@ -507,6 +507,25 @@
   </div>
 </div>
 
+
+<!-- Basir AI — Guide Assistant (floating button + drawer) -->
+<button id="aiFab" dir="ltr">✦ Basir AI</button>
+<div class="ai-drawer" id="aiDrawer" hidden>
+  <div class="ai-head"><b dir="ltr">Basir AI — Guide Assistant</b><span class="wabi-sub" dir="ltr">Wabi · My Personal AI Assistant & Researcher</span><button id="aiClose" aria-label="Close">✕</button></div>
+  <div class="ai-body" id="aiBody">
+    <div class="bubble tab">Salam! Problem ka topic chunein ya likhein — main guide karunga. Ye Guided answers hain (local) — live AI ke liye server/API chahiye (README dekhein).</div>
+  </div>
+  <div class="ai-topics" id="aiTopics" dir="ltr">
+    <button data-q="capcut cut nahi lagta">CapCut cut</button>
+    <button data-q="zoom link">Zoom link</button>
+    <button data-q="register kaise karna hai">Register</button>
+    <button data-q="ai video">AI video</button>
+    <button data-q="thumbnail click nahi">Thumbnail</button>
+    <button data-q="music copyright">Music</button>
+    <button data-q="hook likhna hai">Hook</button>
+  </div>
+  <form class="ai-input" id="aiForm"><input id="aiText" placeholder="Problem likhein…"><button dir="ltr">Send</button></form>
+</div>
 <footer class="footer">
   <div class="wrap foot-in">
     <span>© <span id="yr"></span> <span dir="ltr">Basir Tricks</span> — Quetta, Pakistan</span>

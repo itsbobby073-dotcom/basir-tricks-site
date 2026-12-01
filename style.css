@@ -213,3 +213,17 @@ p{margin:0 0 12px}
 .tab-panel{padding:16px 22px 24px}
 .bottom-nav{display:flex;justify-content:space-around;max-width:820px;margin:14px auto 0;background:var(--card);border:1px solid var(--line);border-radius:999px;position:sticky;bottom:12px;padding:10px;font-weight:700;font-size:13px;color:var(--muted)}
 .bottom-nav a.active,.bottom-nav a:hover{color:var(--accent)}
+
+/* Basir AI drawer */
+#aiFab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04150E;font-weight:800;border:0;border-radius:999px;padding:15px 20px;box-shadow:0 8px 30px rgba(16,185,129,.35);cursor:pointer}
+.ai-drawer{position:fixed;bottom:84px;inset-inline-end:18px;z-index:61;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ai-head{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ai-head b{font-size:15px}
+.wabi-sub{font-size:11px;color:var(--muted);width:100%}
+.ai-head button{margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:5px 9px;cursor:pointer}
+.ai-body{padding:12px;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ai-topics{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.ai-topics button{font-size:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 10px;cursor:pointer}
+.ai-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.ai-input input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px}
+.ai-input button{background:var(--accent);border:0;color:#04150E;font-weight:800;border-radius:10px;padding:0 15px;cursor:pointer}

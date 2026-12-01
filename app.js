@@ -205,3 +205,41 @@ renderProfile=function(){
 // fill edit fields on render
 const _setProfile=setProfile;
 setProfile=function(p){ _setProfile(p); };
+
+// Basir AI — Guide Assistant (local KB, honest "Guided answers")
+const aiFab=document.getElementById('aiFab');
+const aiDrawer=document.getElementById('aiDrawer');
+aiFab.addEventListener('click',()=>{ aiDrawer.hidden=!aiDrawer.hidden; aiFab.textContent=aiDrawer.hidden?'✦ Basir AI':'✕ Close'; });
+document.getElementById('aiClose').addEventListener('click',()=>{ aiDrawer.hidden=true; aiFab.textContent='✦ Basir AI'; });
+
+const KB=[
+ {k:['capcut','cut nahi','lagta','smooth','speed'],t:'CapCut — cut/motion theek karein',a:'Split ko beat par lagayein, Speed curves (slow-fast-slow) aur Keyframes use karein. Class 01 ka Full Guide dekhein — Register ke baad practice task milega.',href:'#classes'},
+ {k:['zoom','link','kahan'],t:'Zoom link kahan hai',a:'Zoom link sirf Register ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Register section se form bharien — 24 ghante mein confirm ho jayega.',href:'#register'},
+ {k:['register','sign up','account'],t:'Registration kaise karein',a:'1) Sign Up modal mein naam/email/phone/password bharein. 2) Profile banayein. 3) Class par Register dabayein — My Classes mein save hogi, phir Zoom link intizar karein.',href:'#register'},
+ {k:['ai video','video generate','veo','runway'],t:'AI video',a:'Pehle strong still image banayein, phir image-to-video (Veo/Runway). Har prompt mein same character words rakhein. Basir AI Models section aur Class 11 dekhein.',href:'#ai-models'},
+ {k:['thumbnail','click nahi','ctr'],t:'Thumbnail click barhaye',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
+ {k:['music','copyright','strike','free music'],t:'Copyright free music',a:'YouTube Audio Library / Pixabay / Pexels. CC BY par credit lazmi. Licence har track par parhna lazmi hai — warna strike ka khatra.',href:'#guides'},
+ {k:['hook','likhna','viral'],t:'Hook likhein',a:'5 بنائیں — سوال / شوکنگ فٹ / کہانی / "غلط نہ کریں" / curiosity gap. سب سے strong چنیں، پہلی line میں مکمل۔ Class 13 Full Guide.',href:'#classes'}
+];
+function aiAnswer(q){
+  const s=(q||'').toLowerCase();
+  const hit=KB.find(e=>e.k.some(k=>s.includes(k)));
+  if(hit) return hit;
+  return {t:'Samajh gaya', a:'Ye topic ke liye — Class 01 CapCut guide se shuru karein, aur Register karein taake Zoom class mein seedha poochh sakein. Agar kuch aur chahiye to WhatsApp lein: +92 337 9792073', href:'#register'};
+}
+function addBubble(who, text, href){
+  const body=document.getElementById('aiBody');
+  const d=document.createElement('div'); d.className='bubble '+who; d.textContent=text; body.appendChild(d);
+  if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ Guide kholein'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
+  body.scrollTop=body.scrollHeight;
+}
+document.querySelectorAll('#aiTopics button').forEach(b=>b.addEventListener('click',()=>{
+  addBubble('me', b.dataset.q);
+  const r=aiAnswer(b.dataset.q); addBubble('tab', r.t+': '+r.a, r.href);
+}));
+document.getElementById('aiForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('aiText').value.trim(); if(!q) return;
+  addBubble('me', q); const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
+  document.getElementById('aiText').value='';
+});
