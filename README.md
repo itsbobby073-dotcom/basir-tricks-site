@@ -87,3 +87,10 @@ Abhi Basir AI / Wabi drawer **local Guided answers** hai (app.js keyword KB, Rom
 3. Frontend drawer mein fetch('/api/chat') lagayein, abhi ka KB fallback rakhein.
 
 Owner key chahiye ho to secure route se mangeinge, chat mein nahi.
+
+## Social links (replace with official)
+Basir official links share karega to REPLACE:
+- Instagram: https://instagram.com/basir_x07 (placeholder)
+- Facebook: https://facebook.com/basirchronicle (placeholder)
+- YouTube: https://youtube.com/@worldcricket99x (placeholder)
+Site mein Connect buttons profile open karte hain (target=_blank).
