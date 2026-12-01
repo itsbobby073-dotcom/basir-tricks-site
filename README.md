@@ -104,3 +104,7 @@ Site mein Connect buttons profile open karte hain (target=_blank).
 - **Honest limits (unchanged):** Basir AI on this static GitHub Pages site is a **rule-based guided assistant**, not a live LLM. A real live Gemini/OpenAI model needs a small Vercel `/api/chat` proxy holding the key server-side (see "Basir AI — Guided Assistant vs Live LLM" above). Real Google sign-in / email verification needs Supabase Auth + Firebase (see signup section above) — the current Sign Up/Profile/My Classes are a **local device demo (localStorage)**, not a server account. Zoom links are never on public pages.
 - **Social links:** Still placeholders @basir_x07 / @worldcricket99x / basirchronicle — swap in Basir's exact Instagram/Facebook/YouTube URLs when he shares them.
 - Original `https://basirchronicle.sites.tab.bot/` remains untouched.
+
+## Inspiration — Big Creators (added 1 Dec 2026)
+- New section #inspiration: MrBeast, Dhruv Rathee, Johnny Harris, Nitish Rajput + AI/tool official YouTube channels (Runway, Kling AI, CapCut, Adobe, Blackmagic, Canva) with Urdu what-to-learn notes. Official links only; no re-uploads.
+- Basir AI is a floating corner button (bottom inset-inline-end) with a compact 360px drawer — it does not cover the Sign Up form.
