@@ -150,3 +150,30 @@ p{margin:0 0 12px}
   .classes-grid,.guides-grid{grid-template-columns:1fr}
   .hero{padding:44px 0}
 }
+
+/* guide bodies */
+.guide-body{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:14px}
+.guide-body h4{margin:0 0 8px}
+.guide-body ol,.guide-body ul{padding-inline-start:20px;margin:6px 0;color:var(--muted)}
+.guide-body li{margin:5px 0}
+.guide-tip{color:#A7F3D0;font-weight:600;margin-top:8px}
+.guide-toggle{margin-top:auto;align-self:flex-start}
+
+/* AI models */
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.model h3{font-size:17px}
+.model p{color:var(--muted);font-size:14px}
+
+/* topics */
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.topics button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.topics button:hover,.topics button.active{background:var(--accent);color:#04150E;border-color:var(--accent)}
+.topic-answer{background:var(--card2,#1A2745);border:1px solid #10B98155;border-radius:14px;padding:16px;margin-top:10px}
+
+/* register */
+.reg-form{display:grid;gap:10px;max-width:520px;margin:16px auto 8px;text-align:start}
+.reg-form input,.reg-form select{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px;font-size:15px;font-family:inherit}
+.reg-form select option{color:#0B1220}
+@media (max-width:960px){.models-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.models-grid{grid-template-columns:1fr}}

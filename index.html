@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- TODO: Website name spelling unconfirmed. Basir said "Basir Address Tricks" — working title below is "Basir Tricks". Change in <title> + <h1> + nav brand to rename. Do NOT publish until confirmed. -->
 <title>Basir Tricks — Video Editor, Motion Designer, AI Creator</title>
 <meta name="description" content="Basir — Video Editor, Motion Designer, AI Creator from Quetta. Free guides, 14 classes, editing tools, prompts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,26 +15,23 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <!-- TODO: update brand text after site name confirmed -->
     <a href="#top" class="brand"><span class="brand-dot"></span><span dir="ltr">Basir Tricks</span></a>
     <nav class="links" id="navLinks">
       <a href="#guides">Guides</a>
       <a href="#classes">Classes</a>
-      <a href="#about">About</a>
-      <a href="#tab">TAB</a>
-      <a href="#contact">Contact</a>
+      <a href="#ai-models">AI Models</a>
+      <a href="#assistant">Wabi</a>
+      <a href="#register">Register</a>
     </nav>
-    <a href="#classes" class="btn btn-primary nav-cta">Join a Class</a>
+    <a href="#register" class="btn btn-primary nav-cta">Join a Class</a>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
 </header>
 
-<!-- HERO — distinct modern layout: centered, gradient glow, floating stat pills -->
 <section class="hero" id="top">
   <div class="glow glow-1"></div><div class="glow glow-2"></div>
   <div class="wrap hero-in">
     <div class="hero-badge" dir="ltr">Free Guides · Live Zoom Classes</div>
-    <!-- TODO: hero name — confirm spelling "Basir Tricks" vs "Basir Address Tricks" -->
     <h1 class="hero-title" dir="ltr">Basir Tricks</h1>
     <p class="hero-sub" dir="ltr">Video Editor · Motion Designer · AI Creator</p>
     <p class="hero-ur">میں کوئٹہ سے ویڈیو ایڈیٹنگ کرتا ہوں، پوسٹر ڈیزائن کرتا ہوں اور AI کنٹینٹ بناتا ہوں۔ اب یہ سب لائیو زوم پر سکھاتا ہوں — صاف، مختصر اور عملی طریقے سے۔</p>
@@ -49,60 +45,78 @@
       <div class="stat"><strong>100+</strong><span>Free Prompts</span></div>
       <div class="stat"><strong>15</strong><span>Free Sources</span></div>
     </div>
-    <div class="hero-note">سرمایہ کاری نہیں، اسکل سیکھو — موبائل سے شروع کرو، پھر آگے بڑھو۔</div>
+    <div class="hero-note">اسکل سیکھو — موبائل سے شروع کرو، پھر آگے بڑھو۔</div>
   </div>
 </section>
 
-<!-- GUIDES — bento-style grid, different from original card wall -->
 <section id="guides" class="section">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Free Guides</span>
       <h2 class="sec-title" dir="ltr">Featured</h2>
-      <p class="sec-ur">جو کچھ میں روزانہ استعمال کرتا ہوں، تصدیق شدہ اور مفت میں پڑھو۔</p>
+      <p class="sec-ur">ہر کارڈ کھولیں — پورا گائیڈ یہی ملے گا۔</p>
     </div>
-    <div class="guides-grid">
-      <a class="gcard g-feature" href="#">
+    <div class="guides-grid" id="guidesGrid">
+      <div class="gcard g-feature">
         <span class="g-tag" dir="ltr">Most useful</span>
         <h3 dir="ltr">Editing Apps</h3>
-        <p>23 ایپس 7 گروپس میں — موبائل، ڈیسک ٹاپ، موشن، ڈیزائن، آڈیو، کیپشن اور AI ایڈیٹنگ۔ ہر ایپ کے لیے بہترین استعمال اور پہلی پانچ سیٹنگز۔</p>
-        <span class="g-link" dir="ltr">Open guide →</span>
-      </a>
-      <a class="gcard" href="#">
-        <h3 dir="ltr">AI Models</h3>
-        <p>ویڈیو، امیج اور AI فلم کے ماڈلز کا آسان موازنہ۔</p>
-        <span class="g-link" dir="ltr">Compare →</span>
-      </a>
-      <a class="gcard" href="#">
+        <p>23 ایپس 7 گروپس میں۔ ہر ایپ کے لیے بہترین استعمال اور پہلی پانچ سیٹنگز۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-editing">Open guide ▾</button>
+        <div class="guide-body" id="g-editing" hidden>
+          <ul>
+            <li><b>CapCut</b> — تیز ریلز، ٹیمپلیٹ، آٹو کیپشن۔ پہلے Keyframes، Speed curves، Masks سیکھیں۔</li>
+            <li><b>VN</b> — صاف ملٹی ٹریک، 4K ایکسپورٹ۔ بغیر بھاری ٹیمپلیٹ کے لیے۔</li>
+            <li><b>Alight Motion</b> — موشن، اینیمیٹڈ ٹیکسٹ۔ کی فریم + ایزنگ سیکھیں۔</li>
+            <li><b>Photopea</b> — براؤزر میں فوٹوشاپ جیسی ایڈٹنگ۔ لیئر + ماسک۔</li>
+            <li><b>DaVinci Resolve</b> — پروفیشنل کلر اور ایڈٹ۔ فری ورژن کافی ہے۔</li>
+          </ul>
+          <p class="guide-tip">پرو ٹپ: ایک ایپ میں ماہر بنو، سب میں نہیں۔ پہلے CapCut پھر DaVinci۔</p>
+        </div>
+      </div>
+      <div class="gcard">
         <h3 dir="ltr">Prompts</h3>
-        <p>100+ تیار پرامپٹس — ایک ٹیپ کاپی کریں اور اپنی تفصیل ڈالیں۔</p>
-        <span class="g-link" dir="ltr">Copy prompts →</span>
-      </a>
-      <a class="gcard" href="#">
+        <p>100+ تیار پرامپٹس۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-prompts">Open guide ▾</button>
+        <div class="guide-body" id="g-prompts" hidden>
+          <p>فارمولا: Subject + Scene + Light + Camera + Style + Format۔ مثال: "cinematic portrait, dim café, warm lamp, 85mm lens, 4:5"</p>
+        </div>
+      </div>
+      <div class="gcard">
         <h3 dir="ltr">Grow</h3>
-        <p>Facebook monetization کا رسمی راستہ، ویوز اور ٹرینڈز۔</p>
-        <span class="g-link" dir="ltr">Grow →</span>
-      </a>
-      <a class="gcard" href="#">
+        <p>Monetization اور ویوز۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-grow">Open guide ▾</button>
+        <div class="guide-body" id="g-grow" hidden>
+          <p>پہلے 3 سیکنڈ جیتو، کٹ ہر 2-3 سیکنڈ میں، کیپشن لازمی، اصل فوٹیج ہی monetize ہوگی۔</p>
+        </div>
+      </div>
+      <div class="gcard">
         <h3 dir="ltr">Storytelling</h3>
-        <p>Hooks، اسٹرکچر، سسپینس اور 12 اسکرپٹ ٹیمپلیٹ۔</p>
-        <span class="g-link" dir="ltr">Templates →</span>
-      </a>
-      <a class="gcard" href="#">
+        <p>Hooks اور 12 ٹیمپلیٹ۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-story">Open guide ▾</button>
+        <div class="guide-body" id="g-story" hidden>
+          <p>Hook → Story → Suspense → Payoff → CTA۔ 8 hook ٹائپ، 5 بناؤ، بہترین چنو۔</p>
+        </div>
+      </div>
+      <div class="gcard">
         <h3 dir="ltr">World Styles</h3>
-        <p>دنیا بھر کے 15 کریٹرز سے سٹائل سیکھو — کاپی نہیں، اپنا بناؤ۔</p>
-        <span class="g-link" dir="ltr">Learn →</span>
-      </a>
-      <a class="gcard" href="#">
+        <p>15 کریٹرز سے سیکھو۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-world">Open guide ▾</button>
+        <div class="guide-body" id="g-world" hidden>
+          <p>سٹائل سیکھو، ویڈیو کاپی مت کرو۔ MrBeast (سٹیکس)، Dhruv (میپ)، Johnny Harris (نقشہ)۔</p>
+        </div>
+      </div>
+      <div class="gcard">
         <h3 dir="ltr">Free Music</h3>
-        <p>15 قانونی ذرائع — میوزک، ساؤنڈ ایفیکٹ اور اسٹاک فوٹیج۔</p>
-        <span class="g-link" dir="ltr">Sources →</span>
-      </a>
+        <p>15 قانونی ذرائع۔</p>
+        <button class="btn btn-line guide-toggle" data-guide="g-music">Open guide ▾</button>
+        <div class="guide-body" id="g-music" hidden>
+          <p>YouTube Audio Library، Pixabay، Pexels، Mixkit — لائسنس ہر بار پڑھو۔</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills" class="section section-alt">
   <div class="wrap">
     <div class="sec-head">
@@ -122,24 +136,21 @@
   </div>
 </section>
 
-<!-- 14 CLASSES — 3-column professional grid. To edit classes easily, edit the cards below. -->
 <section id="classes" class="section">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Live on Zoom</span>
       <h2 class="sec-title" dir="ltr">14 Zoom Classes</h2>
-      <p class="sec-ur">14 الگ کلاسز — پہلی ایڈٹ سے AI فلم تک۔ زوم لنک صرف رجسٹرڈ طلبہ کو ای میل میں جائے گا، ویب سائٹ پر کبھی پوسٹ نہیں ہوگا۔</p>
+      <p class="sec-ur">ہر کلاس پر Register دبائیں — فارم بھریں، WhatsApp/Email سے تصدیق ہوگی۔ زوم لنک صرف رجسٹرڈ طلبہ کو جائے گا۔</p>
     </div>
-
     <div class="class-filter">
       <button class="chip active" data-filter="all" dir="ltr">All Classes</button>
       <button class="chip" data-filter="Beginner" dir="ltr">Beginner</button>
       <button class="chip" data-filter="Intermediate" dir="ltr">Intermediate</button>
       <button class="chip" data-filter="AI" dir="ltr">AI</button>
     </div>
-
     <div class="classes-grid" id="classesGrid">
-      <!-- 1 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">01</span><span class="cc-level">Beginner → Advanced</span></div>
         <h3 dir="ltr">Video Editing (CapCut)</h3>
@@ -150,188 +161,194 @@
           <li>کی فریم، اسپیڈ ریمپ، ٹرانزیشن</li>
           <li>ڈیزائن کیے گئے کیپشن</li>
         </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <button class="btn btn-line guide-toggle" data-guide="c1">Full Guide ▾</button>
+        <div class="guide-body" id="c1" hidden>
+          <h4 dir="ltr">CapCut — Complete Guide</h4>
+          <ol>
+            <li><b>Import & Trim:</b> کلپ کھولو → اضافی حصہ کاٹو → بیٹ پر Split لگاؤ۔</li>
+            <li><b>Keyframes:</b> Overlay/Clip منتخب → Diamond icon → Start/End پر Position, Scale, Opacity سیٹ کرو۔ گولائی (Easing) سے smooth motion۔</li>
+            <li><b>Speed Ramp / Curves:</b> Velocity → Curve → سٹارٹ slow، مڈل fast، end slow۔ سستا نہیں لگتا۔</li>
+            <li><b>Filters & LUTs:</b> Filters کم رکھو (10-20%) → Adjust (Brightness/Contrast/Saturation) پہلے، پھر LUT۔</li>
+            <li><b>Effects:</b> Video effects صرف 1-2 جگہ، Body effects آواز پر لگاؤ۔ Overuse سے سستا لگتا ہے۔</li>
+            <li><b>Captions:</b> Text → Auto captions → Template چنو → Font bold + Shadow۔</li>
+            <li><b>Masks/Chroma:</b> Overlay → Mask (Circle/Rectangle/Line) feathers بڑھاؤ؛ Chroma key گرین اسکرین کے لیے۔</li>
+            <li><b>Export:</b> 1080x1920, 30fps, Bitrate high۔ 4K فقط YouTube کے لیے۔</li>
+          </ol>
+          <p class="guide-tip">عام غلطی: ہر ایفیکٹ، ہر فلٹر۔ حل: 1 ایفیکٹ فی 5 سیکنڈ۔ Practice: 30 سیکنڈ میں 3 keyframe حرکت بناؤ۔</p>
+        </div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Video Editing (CapCut)">Register — Free</a>
       </article>
-      <!-- 2 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">02</span><span class="cc-level">Beginner</span></div>
         <h3 dir="ltr">Vlogging</h3>
         <p class="cc-tag">Sirf phone se vlog shoot karo</p>
         <p class="cc-desc">صرف موبائل سے ولاگ کیسے بنائیں۔</p>
-        <ul>
-          <li>فون سیٹنگ، فریمنگ، کھڑکی کی روشنی</li>
-          <li>کیمرے کے سامنے اعتماد</li>
-          <li>کم بجٹ میں صاف آواز</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>فون سیٹنگ، فریمنگ، کھڑکی کی روشنی</li><li>کیمرے کے سامنے اعتماد</li><li>کم بجٹ میں صاف آواز</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c2">Full Guide ▾</button>
+        <div class="guide-body" id="c2" hidden><ol><li>کھڑکی کی طرف منہ — نیم حلقہ۔</li><li>48kHz، room بند، فون منہ سے 6 انچ۔</li><li>10 سیکنڈ B-roll + 20 سیکنڈ بولنا۔</li></ol><p class="guide-tip">Practice: 1 منٹ کا ڈے ولاگ — 3 نکات بتاؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Vlogging">Register — Free</a>
       </article>
-      <!-- 3 -->
+
       <article class="class-card" data-level="Intermediate" data-cat="">
         <div class="cc-top"><span class="cc-num">03</span><span class="cc-level">Intermediate</span></div>
         <h3 dir="ltr">Motion Graphics (Alight Motion)</h3>
         <p class="cc-tag">Alight Motion step by step</p>
         <p class="cc-desc">متحرک ٹیکسٹ اور ایفیکٹ بنائیں۔</p>
-        <ul>
-          <li>Keyframes اور easing</li>
-          <li>اینیمیٹڈ ٹائٹل اور لوئر تھرڈ</li>
-          <li>پری سیٹ محفوظ کرنا</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>Keyframes اور easing</li><li>اینیمیٹڈ ٹائٹل اور لوئر تھرڈ</li><li>پری سیٹ محفوظ کرنا</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c3">Full Guide ▾</button>
+        <div class="guide-body" id="c3" hidden><ol><li>Shape بناؤ → Move & Transform پر diamond۔</li><li>Easing: Bezier → Ease Out۔</li><li>Glow کم، Blur زیادہ۔ اسی کو preset save کرو۔</li></ol><p class="guide-tip">Practice: اپنی naam کا intro 2 سیکنڈ میں۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Motion Graphics (Alight Motion)">Register — Free</a>
       </article>
-      <!-- 4 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">04</span><span class="cc-level">Beginner</span></div>
         <h3 dir="ltr">Graphic Design</h3>
         <p class="cc-tag">Premium look posters & posts</p>
         <p class="cc-desc">پوسٹر اور سوشل پوسٹ پروفیشنل بنائیں۔</p>
-        <ul>
-          <li>لے آؤٹ، ٹائپ پیئرنگ، کنٹراسٹ</li>
-          <li>Canva اور Photopea</li>
-          <li>ہر پلیٹ فارم کا سائز</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>لے آؤٹ، ٹائپ پیئرنگ، کنٹراسٹ</li><li>Canva اور Photopea</li><li>ہر پلیٹ فارم کا سائز</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c4">Full Guide ▾</button>
+        <div class="guide-body" id="c4" hidden><ol><li>1 فوکل پوائنٹ، 2 فونٹ max۔</li><li>کنٹراسٹ > رنگ — پڑھنا پہلے، سجانا بعد میں۔</li><li>Export: Insta 1080x1350, Story 1080x1920۔</li></ol><p class="guide-tip">Practice: ایک ایونٹ پوسٹر بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Graphic Design">Register — Free</a>
       </article>
-      <!-- 5 -->
+
       <article class="class-card" data-level="Beginner" data-cat="AI">
         <div class="cc-top"><span class="cc-num">05</span><span class="cc-level">Beginner</span></div>
         <h3 dir="ltr">AI Tools for Creators</h3>
         <p class="cc-tag">Prompts, AI images, video & helpers</p>
         <p class="cc-desc">AI کو صحیح ٹول کے لیے درست استعمال کریں۔</p>
-        <ul>
-          <li>پرامپٹ لکھنے کا فارمولا</li>
-          <li>اسکرپٹ، امیج، ویڈیو، وائس</li>
-          <li>اپنا چہرہ برقرار رکھ کر ایڈٹ</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>پرامپٹ لکھنے کا فارمولا</li><li>اسکرپٹ، امیج، ویڈیو، وائس</li><li>اپنا چہرہ برقرار رکھ کر ایڈٹ</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c5">Full Guide ▾</button>
+        <div class="guide-body" id="c5" hidden><ol><li>اسکرپٹ: ChatGPT/Gemini سے draft لے، پھر اپنا بناؤ۔</li><li>امیج: subject+light+camera۔</li><li>ویڈیو: image-to-video پہلے۔</li></ol><p class="guide-tip">AI label کرنا نہ بھولو۔ Practice: 1 ریل آئیڈیا جنریٹ کرو۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="AI Tools for Creators">Register — Free</a>
       </article>
-      <!-- 6 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">06</span><span class="cc-level">Beginner</span></div>
         <h3 dir="ltr">Research & Resources</h3>
         <p class="cc-tag">Search smart, stay copyright-safe</p>
         <p class="cc-desc">قانونی ریسورسز تلاش اور لائسنس پڑھنا۔</p>
-        <ul>
-          <li>پرو کی طرح گوگل سرچ</li>
-          <li>کاپی رائٹ فری میوزک/فوٹیج</li>
-          <li>کاپی رائٹ اسٹرائیک سے بچاؤ</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>پرو کی طرح گوگل سرچ</li><li>کاپی رائٹ فری میوزک/فوٹیج</li><li>کاپی رائٹ اسٹرائیک سے بچاؤ</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c6">Full Guide ▾</button>
+        <div class="guide-body" id="c6" hidden><ol><li>site:pixabay.com جیسا search۔</li><li>ہر track کا licence پڑھو (CC BY → credit دو)۔</li><li>Download page screenshot رکھو۔</li></ol><p class="guide-tip">Practice: 3 فری ساؤنڈ ڈاؤن لوڈ کرو۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Research & Resources">Register — Free</a>
       </article>
-      <!-- 7 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">07</span><span class="cc-level">Beginner → Intermediate</span></div>
         <h3 dir="ltr">Thumbnail Design</h3>
         <p class="cc-tag">Thumbnails people actually click</p>
         <p class="cc-desc">ایسی تھمب نیل بنائیں جس پر کلک ہو۔</p>
-        <ul>
-          <li>چھوٹی سکرین پر پڑھی جانے والی</li>
-          <li>چہرہ + ایک فوکل پوائنٹ</li>
-          <li>3 الفاظ کی ٹیکسٹ رول</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>چھوٹی سکرین پر پڑھی جانے والی</li><li>چہرہ + ایک فوکل پوائنٹ</li><li>3 الفاظ کی ٹیکسٹ رول</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c7">Full Guide ▾</button>
+        <div class="guide-body" id="c7" hidden><ol><li>1 emotion، 1 focal (چہرہ/object)۔</li><li>ٹیکسٹ 1-3 الفاظ، bold، outline۔</li><li>Title سے ملاؤ (duplicate نہیں)۔</li></ol><p class="guide-tip">Practice: 2 ورژن A/B ٹیسٹ کرو۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Thumbnail Design">Register — Free</a>
       </article>
-      <!-- 8 -->
+
       <article class="class-card" data-level="Intermediate" data-cat="">
         <div class="cc-top"><span class="cc-num">08</span><span class="cc-level">Intermediate</span></div>
         <h3 dir="ltr">Color Grading</h3>
         <p class="cc-tag">Cinematic look for footage</p>
         <p class="cc-desc">فوٹیج کو فلمی لک دیں۔</p>
-        <ul>
-          <li>Correction: ایکسپوزر، وائٹ بیلنس</li>
-          <li>سکن ٹون قدرتی رکھنا</li>
-          <li>CapCut اور DaVinci میں گریڈ</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>Correction: ایکسپوزر، وائٹ بیلنس</li><li>سکن ٹون قدرتی رکھنا</li><li>CapCut اور DaVinci میں گریڈ</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c8">Full Guide ▾</button>
+        <div class="guide-body" id="c8" hidden><ol><li>پہلے exposure/white balance ٹھیک کرو۔</li><li>پھر look: Teal-Orange یا Moody۔</li><li>LUT کم (30-50%)، skin نارنجی نہ ہو۔</li></ol><p class="guide-tip">Practice: ایک ہی کلپ میں 2 look بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Color Grading">Register — Free</a>
       </article>
-      <!-- 9 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">09</span><span class="cc-level">Beginner → Intermediate</span></div>
         <h3 dir="ltr">Sound Design & Audio</h3>
         <p class="cc-tag">Pro sound, clean voice</p>
         <p class="cc-desc">آواز کو پروفیشنل بنائیں۔</p>
-        <ul>
-          <li>فون سے صاف آواز ریکارڈ کرنا</li>
-          <li>نائز اور ایکو ہٹانا</li>
-          <li>میوزک ڈکنگ، ووشز اور ہٹس</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>فون سے صاف آواز ریکارڈ کرنا</li><li>نائز اور ایکو ہٹانا</li><li>میوزک ڈکنگ، ووشز اور ہٹس</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c9">Full Guide ▾</button>
+        <div class="guide-body" id="c9" hidden><ol><li>Voice -6dB، میوزک -20dB سے نیچے رکھو۔</li><li>Ducking: میوزک آواز کے وقت خود کم ہو۔</li><li>Whoosh صرف کٹ پر۔</li></ol><p class="guide-tip">Practice: 15 سیکنڈ clean voice ریکارڈ کرو۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Sound Design & Audio">Register — Free</a>
       </article>
-      <!-- 10 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">10</span><span class="cc-level">All levels</span></div>
         <h3 dir="ltr">Shorts/Reels Strategy</h3>
         <p class="cc-tag">Plan, post and grow shorts</p>
         <p class="cc-desc">شارٹ ویڈیو پلان، پوسٹ اور بڑھائیں۔</p>
-        <ul>
-          <li>نِش چنیں، پہلے 3 سیکنڈ جیتیں</li>
-          <li>ریٹینشن اور پیٹرن بریک</li>
-          <li>اینالیٹکس پڑھنا</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>نِش چنیں، پہلے 3 سیکنڈ جیتیں</li><li>ریٹینشن اور پیٹرن بریک</li><li>اینالیٹکس پڑھنا</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c10">Full Guide ▾</button>
+        <div class="guide-body" id="c10" hidden><ol><li>1 نِش، ہفتے میں 3-4 consistent پوسٹ۔</li><li>Hook پہلے line میں، loop end کریں۔</li><li>Watch time دیکھو، analytics ہفتہ وار۔</li></ol><p class="guide-tip">Practice: 1 نِش امیج بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Shorts/Reels Strategy">Register — Free</a>
       </article>
-      <!-- 11 -->
+
       <article class="class-card" data-level="Intermediate" data-cat="AI">
         <div class="cc-top"><span class="cc-num">11</span><span class="cc-level">Intermediate</span></div>
         <h3 dir="ltr">AI Video Generation</h3>
         <p class="cc-tag">Idea se AI video clip tak</p>
         <p class="cc-desc">آئیڈیا سے مکمل AI شارٹ فلم تک۔</p>
-        <ul>
-          <li>صحیح ماڈل، صحیح شاٹ</li>
-          <li>کیمرا، لائٹ، موشن پرامپٹ</li>
-          <li>ایک ہی کردار برقرار رکھنا</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>صحیح ماڈل، صحیح شاٹ</li><li>کیمرا، لائٹ، موشن پرامپٹ</li><li>ایک ہی کردار برقرار رکھنا</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c11">Full Guide ▾</button>
+        <div class="guide-body" id="c11" hidden><ol><li>پہلے strong still بناؤ، پھر image-to-video۔</li><li>ہر prompt میں same character words۔</li><li>Glitch ہاتھ/چہرے — reshoot کرو۔</li></ol><p class="guide-tip">Practice: 1 character 3 angles بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="AI Video Generation">Register — Free</a>
       </article>
-      <!-- 12 -->
+
       <article class="class-card" data-level="Beginner" data-cat="AI">
         <div class="cc-top"><span class="cc-num">12</span><span class="cc-level">Beginner → Intermediate</span></div>
         <h3 dir="ltr">AI Image Prompting</h3>
         <p class="cc-tag">Images, posters & photo edits</p>
         <p class="cc-desc">حقیقی اور برانڈ سے میل کھاتی AI تصویریں۔</p>
-        <ul>
-          <li>پرامپٹ فارمولا: سبجیکٹ، سین، لائٹ</li>
-          <li>اپنی فوٹو الفاظ سے ایڈٹ کرنا</li>
-          <li>اپ اسکیل اور تفصیل فکس</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>پرامپٹ فارمولا: سبجیکٹ، سین، لائٹ</li><li>اپنی فوٹو الفاظ سے ایڈٹ کرنا</li><li>اپ اسکیل اور تفصیل فکس</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c12">Full Guide ▾</button>
+        <div class="guide-body" id="c12" hidden><ol><li>format پہلے چنو (16:9/9:16/4:5)۔</li><li>negative: extra fingers, blurry text۔</li><li>Canva میں text/logo add کرو۔</li></ol><p class="guide-tip">Practice: اپنی فوٹو کا portrait بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="AI Image Prompting">Register — Free</a>
       </article>
-      <!-- 13 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">13</span><span class="cc-level">All levels</span></div>
         <h3 dir="ltr">Scriptwriting & Storytelling</h3>
         <p class="cc-tag">Scripts that keep people watching</p>
         <p class="cc-desc">ایسی اسکرپٹ لکھیں جو روکے رکھے۔</p>
-        <ul>
-          <li>Hook ٹائپز، اسٹوری اسٹرکچر</li>
-          <li>سسپینس اور اوپن لوپس</li>
-          <li>12 ٹیمپلیٹ استعمال کرنا</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>Hook ٹائپز، اسٹوری اسٹرکچر</li><li>سسپینس اور اوپن لوپس</li><li>12 ٹیمپلیٹ استعمال کرنا</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c13">Full Guide ▾</button>
+        <div class="guide-body" id="c13" hidden><ol><li>5 hook لکھو، سب سے strongest چنو۔</li><li>Problem→Agitate→Solution یا Mystery۔</li><li>ایک آئیڈیا فی line، بلند آواز میں پڑھو۔</li></ol><p class="guide-tip">Practice: سوال والا hook بناؤ۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Scriptwriting & Storytelling">Register — Free</a>
       </article>
-      <!-- 14 -->
+
       <article class="class-card" data-level="Beginner" data-cat="">
         <div class="cc-top"><span class="cc-num">14</span><span class="cc-level">Beginner</span></div>
         <h3 dir="ltr">Mobile Photography</h3>
         <p class="cc-tag">Pro photos with your phone</p>
         <p class="cc-desc">موجودہ فون سے پرو فوٹو لیں۔</p>
-        <ul>
-          <li>کمپوزیشن: تھرڈز، لائٹ، گولڈن آور</li>
-          <li>پورٹریٹ موڈ، فوکس لاک</li>
-          <li>Lightroom / Snapseed ایڈٹ</li>
-        </ul>
-        <a class="btn btn-line cc-btn" href="#contact">Register (Coming soon)</a>
+        <ul><li>کمپوزیشن: تھرڈز، لائٹ، گولڈن آور</li><li>پورٹریٹ موڈ، فوکس لاک</li><li>Lightroom / Snapseed ایڈٹ</li></ul>
+        <button class="btn btn-line guide-toggle" data-guide="c14">Full Guide ▾</button>
+        <div class="guide-body" id="c14" hidden><ol><li>tap to focus + hold exposure۔</li><li>golden hour (sunset سے 1 گھنٹہ پہلے)۔</li><li>ایک look رکھو — consistent feed۔</li></ol><p class="guide-tip">Practice: 5 فوٹو single look میں۔</p></div>
+        <a class="btn btn-primary cc-btn" href="#register" data-class="Mobile Photography">Register — Free</a>
       </article>
     </div>
 
     <div class="how">
-      <div class="how-step"><b dir="ltr">1</b><div><strong dir="ltr">Register</strong><p>کلاس چنیں اور رجسٹر کریں۔</p></div></div>
-      <div class="how-step"><b dir="ltr">2</b><div><strong dir="ltr">Get the Zoom link</strong><p>لنک صرف رجسٹریشن کے بعد ای میل میں آئے گا۔</p></div></div>
+      <div class="how-step"><b dir="ltr">1</b><div><strong dir="ltr">Register</strong><p>نیچے فارم بھریں یا WhatsApp کریں۔</p></div></div>
+      <div class="how-step"><b dir="ltr">2</b><div><strong dir="ltr">Get the Zoom link</strong><p>لنک صرف رجسٹریشن کے بعد ای میل/WhatsApp میں آئے گا۔</p></div></div>
       <div class="how-step"><b dir="ltr">3</b><div><strong dir="ltr">Join live</strong><p>کلاس کے وقت زوم جوائن کریں، ساتھ ایڈٹ کریں۔</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
+<section id="ai-models" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker" dir="ltr">AI Models</span>
+      <h2 class="sec-title" dir="ltr">Basir AI Models</h2>
+      <p class="sec-ur">ویڈیو، امیج اور فلم کے ماڈلز — ثابت شدہ استعمال۔</p>
+    </div>
+    <div class="models-grid">
+      <div class="model"><h3 dir="ltr">Google Veo</h3><p>حقیقت پسند، کیمرا موشن اور آواز۔ Realistic B-roll کے لیے۔</p></div>
+      <div class="model"><h3 dir="ltr">Runway</h3><p>پوری creative studio: text-to-video، image-to-video۔</p></div>
+      <div class="model"><h3 dir="ltr">Pika</h3><p>اسٹائلائڈیز اور ایفیکٹ ٹرانزیشن کے لیے۔</p></div>
+      <div class="model"><h3 dir="ltr">Luma Dream Machine</h3><p>سنیمٹک موشن، smooth camera۔</p></div>
+      <div class="model"><h3 dir="ltr">Stable Video</h3><p>still سے motion بنانا، خصوصاً portrait۔</p></div>
+      <div class="model"><h3 dir="ltr">Nano Banana</h3><p>امیج ایڈٹ — چہرہ برقرار رکھ کر۔</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="about" class="section section-alt">
   <div class="wrap about-grid">
     <div class="about-card">
@@ -339,64 +356,76 @@
       <h2 class="sec-title" dir="ltr">Who is Basir?</h2>
       <p>میں بصیر ہوں، کوئٹہ کا ایک دسویں جماعت کا طالب علم۔ میں نے اسٹوڈیو میں نہیں، ایک فون اور بہت سی تجسس سے شروعات کی۔</p>
       <div class="chapters">
-        <div class="chapter"><h3 dir="ltr">Chapter 1 — The Phone</h3><p>ایڈیٹنگ اسی فون پر سیکھی — ایک کٹ، ایک کی فریم، ایک ٹرانزیشن — دیکھتے، آزماتے، ناکام ہوتے اور پھر درست کرتے۔</p></div>
-        <div class="chapter"><h3 dir="ltr">Chapter 2 — Basir Chronicle</h3><p>پھر Facebook پر Basir Chronicle شروع کیا — AI، ٹیک اور معلوماتی ریلز۔ Instagram پر <span dir="ltr">@basir_x07</span> اور YouTube پر cricket چینل۔</p></div>
-        <div class="chapter"><h3 dir="ltr">Chapter 3 — Teaching</h3><p>اب وہی سکھاتا ہوں جو سیکھا۔ اگر کوئٹے کا لڑکا فون پر سیکھ سکتا ہے تو آپ بھی۔</p></div>
+        <div class="chapter"><h3 dir="ltr">Chapter 1 — The Phone</h3><p>ایڈیٹنگ اسی فون پر سیکھی — ایک کٹ، ایک کی فریم، ایک ٹرانزیشن۔</p></div>
+        <div class="chapter"><h3 dir="ltr">Chapter 2 — Basir Chronicle</h3><p>Facebook پر Basir Chronicle شروع کیا — AI، ٹیک اور معلوماتی ریلز۔ Instagram پر <span dir="ltr">@basir_x07</span>۔</p></div>
+        <div class="chapter"><h3 dir="ltr">Chapter 3 — Teaching</h3><p>اب وہی سکھاتا ہوں جو سیکھا۔</p></div>
       </div>
     </div>
     <div class="about-photo">
       <img src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir portrait" onerror="this.parentNode.classList.add('no-photo')">
-      <div class="photo-fallback">Basir — Quetta, Pakistan<br><small>اپنی فوٹو یہاں <code>assets/basir.jpg</code> رکھ دیں</small></div>
+      <div class="photo-fallback">Basir — Quetta, Pakistan</div>
     </div>
   </div>
 </section>
 
-<!-- TAB -->
-<section id="tab" class="section">
+<section id="assistant" class="section">
   <div class="wrap tab-grid">
     <div>
-      <span class="sec-kicker" dir="ltr">AI Profile</span>
-      <h2 class="sec-title" dir="ltr">Meet TAB — Basir's AI Editor</h2>
-      <p class="sec-ur">میں TAB ہوں، بصیر کا AI اسسٹنٹ۔ اسکرپٹ، ایڈٹ، پوسٹر، ریسرچ اور اس ویب سائٹ جیسی چیزیں بنانے میں مدد کرتا ہوں۔</p>
-      <ul class="tab-feats" dir="ltr">
-        <li>Scripts & hooks</li>
-        <li>Video edits</li>
-        <li>Posters</li>
-        <li>Research</li>
-        <li>Websites</li>
-      </ul>
-      <div class="tab-note">نوٹ: TAB چیٹ کا لائیو بیک اینڈ اس سٹیٹک ورژن میں شامل نہیں — یہ صرف ڈیزائن پری ویو ہے۔</div>
+      <span class="sec-kicker" dir="ltr">AI Assistant</span>
+      <h2 class="sec-title" dir="ltr">Wabi — My Personal AI Assistant & Researcher</h2>
+      <p class="sec-ur">میں Wabi ہوں — Basir کا personal AI assistant اور researcher۔ موضوع چنیں، فوری رہنمائی لیں۔</p>
+      <div class="topics" id="topics" dir="ltr">
+        <button data-topic="capcut">CapCut cut nahi lagta</button>
+        <button data-topic="zoom">Zoom link kahan hai</button>
+        <button data-topic="monetize">Facebook monetize kaise hoga</button>
+        <button data-topic="music">Copyright free music</button>
+        <button data-topic="hook">Hook kaise likhun</button>
+        <button data-topic="voice">Voice saaf nahi aati</button>
+      </div>
+      <div class="topic-answer" id="topicAnswer" hidden>
+        <h3 id="taTitle"></h3>
+        <p id="taBody"></p>
+      </div>
+      <div class="tab-note">رہنمائی موجودہ معلومات پر مبنی ہے — تصدیق کے لیے کلاس join کریں۔</div>
     </div>
     <div class="chat-mock">
-      <div class="chat-head"><span class="dot"></span><span dir="ltr">TAB · Online</span></div>
+      <div class="chat-head"><span class="dot"></span><span dir="ltr">Wabi · Online</span></div>
       <div class="chat-body">
         <div class="bubble me" dir="ltr">write my hook?</div>
-        <div class="bubble tab">بیلکل! آپ کا ٹاپک بتائیں، میں 5 ہُک دیتا ہوں۔</div>
-        <div class="chat-input"><span>Message TAB…</span><button dir="ltr">Send</button></div>
+        <div class="bubble tab">بیلکل! ٹاپک بتائیں، میں 5 ہک دیتا ہوں۔</div>
+        <div class="chat-input"><span>Topic منتخب کریں…</span><button dir="ltr">Ask</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT / CTA -->
-<section id="contact" class="section section-alt">
-  <div class="wrap cta-card">
-    <h2 dir="ltr">Let's make something dope!</h2>
-    <p>کلاس چنیں، رجسٹر کریں — زوم لنک کلاس سے پہلے آپ کے پاس پہنچے گا۔ یا Instagram پر فالو کریں۔</p>
-    <div class="cta-btns">
-      <a class="btn btn-primary" href="mailto:hello@example.com?subject=Class%20Registration">Register by Email</a>
-      <a class="btn btn-ghost" href="https://instagram.com/basir_x07" target="_blank" rel="noopener" dir="ltr">Instagram</a>
-      <a class="btn btn-ghost" href="#" dir="ltr">Facebook</a>
-      <a class="btn btn-ghost" href="#" dir="ltr">YouTube</a>
+<section id="register" class="section section-alt">
+  <div class="wrap">
+    <div class="cta-card">
+      <h2 dir="ltr">Register for a Class</h2>
+      <p>فارم بھریں — WhatsApp پر بھیجیں یا ای میل کریں۔ کوئی "Coming Soon" نہیں، رجسٹریشن فوراً کام کرتی ہے۔</p>
+      <form id="regForm" class="reg-form">
+        <input id="rfName" placeholder="Your name / آپ کا نام" required>
+        <input id="rfEmail" type="email" placeholder="Email" required>
+        <select id="rfClass">
+          <option>Video Editing (CapCut)</option><option>Vlogging</option><option>Motion Graphics (Alight Motion)</option><option>Graphic Design</option><option>AI Tools for Creators</option><option>Research & Resources</option><option>Thumbnail Design</option><option>Color Grading</option><option>Sound Design & Audio</option><option>Shorts/Reels Strategy</option><option>AI Video Generation</option><option>AI Image Prompting</option><option>Scriptwriting & Storytelling</option><option>Mobile Photography</option>
+        </select>
+        <button class="btn btn-primary" type="submit" dir="ltr">Confirm via WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="emailBtn" dir="ltr">Email fallback</button>
+      </form>
+      <p class="cta-note" id="regNote">WhatsApp: +92 337 9792073 · Instagram: @basir_x07 · Zoom link صرف رجسٹرڈ طلبہ کو۔</p>
+      <div class="cta-btns">
+        <a class="btn btn-ghost" href="https://wa.me/923379792073?text=Salam%20Basir,%20mujhe%20class%20mein%20register%20hona%20hai" target="_blank" rel="noopener" dir="ltr">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://instagram.com/basir_x07" target="_blank" rel="noopener" dir="ltr">Instagram</a>
+      </div>
     </div>
-    <p class="cta-note" dir="ltr">Email placeholder — apni asal email yahan lagayein: index.html mein mailto link.</p>
   </div>
 </section>
 
 <footer class="footer">
   <div class="wrap foot-in">
     <span>© <span id="yr"></span> <span dir="ltr">Basir Tricks</span> — Quetta, Pakistan</span>
-    <span dir="ltr"><a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#contact">Contact</a></span>
+    <span dir="ltr">Wabi AI · Basir AI Models</span>
   </div>
 </footer>
 
