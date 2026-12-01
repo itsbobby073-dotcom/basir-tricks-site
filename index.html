@@ -22,6 +22,7 @@
       <a href="#ai-models">AI Models</a>
       <a href="#assistant">Wabi</a>
       <a href="#register">Register</a>
+      <a href="#profile">My Profile</a>
     </nav>
     <a href="#register" class="btn btn-primary nav-cta">Join a Class</a>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -402,8 +403,12 @@
 <section id="register" class="section section-alt">
   <div class="wrap">
     <div class="cta-card">
-      <h2 dir="ltr">Register for a Class</h2>
-      <p>فارم بھریں — WhatsApp پر بھیجیں یا ای میل کریں۔ کوئی "Coming Soon" نہیں، رجسٹریشن فوراً کام کرتی ہے۔</p>
+      <h2 dir="ltr">Sign Up & Register</h2>
+      <p>App jaisa Sign Up: account banayein, profile banayein, phir class register karein. Profile is device mein save hota hai (local demo — real Google login/email verification ke liye server backend chahiye, README dekhein).</p>
+      <div id="authArea">
+        <button class="btn btn-primary" id="openSignup" dir="ltr">Sign Up — Free</button>
+        <p class="cta-note">Login nahi hai? Pehle Sign Up karein. Pehle se account hai to dobara Sign Up kar lein (is device par).</p>
+      </div>
       <form id="regForm" class="reg-form">
         <input id="rfName" placeholder="Your name / آپ کا نام" required>
         <input id="rfEmail" type="email" placeholder="Email" required>
@@ -417,10 +422,63 @@
       <div class="cta-btns">
         <a class="btn btn-ghost" href="https://wa.me/923379792073?text=Salam%20Basir,%20mujhe%20class%20mein%20register%20hona%20hai" target="_blank" rel="noopener" dir="ltr">WhatsApp</a>
         <a class="btn btn-ghost" href="https://instagram.com/basir_x07" target="_blank" rel="noopener" dir="ltr">Instagram</a>
+        <a class="btn btn-ghost" href="https://facebook.com" target="_blank" rel="noopener" dir="ltr">Facebook</a>
+        <a class="btn btn-ghost" href="https://youtube.com" target="_blank" rel="noopener" dir="ltr">YouTube</a>
       </div>
     </div>
   </div>
 </section>
+
+<section id="profile" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker" dir="ltr">Dashboard</span>
+      <h2 class="sec-title" dir="ltr">My Profile</h2>
+      <p class="sec-ur">Profile is device mein save hota hai — classes yahan register hoti hain।</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-top">
+        <img id="profImg" alt="profile" style="display:none">
+        <div class="avatar-placeholder" id="avatarPh">🎬</div>
+        <div>
+          <h3 id="profName" dir="ltr">Guest</h3>
+          <p id="profEmail" dir="ltr">Sign Up karne par naam yahan dikhega</p>
+          <p id="profPhone" dir="ltr"></p>
+          <p id="profBio"></p>
+        </div>
+      </div>
+      <div class="profile-edit" id="profileEdit" hidden>
+        <input id="peName" placeholder="Full name">
+        <input id="pePhone" placeholder="Phone / number">
+        <input id="peBio" placeholder="Bio (one line)">
+        <label class="file-label">Profile picture <input type="file" id="peFile" accept="image/*"></label>
+        <div><button class="btn btn-primary" id="saveProfile" dir="ltr">Save Profile</button>
+        <button class="btn btn-ghost" id="logout" dir="ltr">Log out (this device)</button></div>
+      </div>
+      <div id="myClassesWrap"><h4 dir="ltr">My Classes</h4><div id="myClasses">Abhi koi class register nahi hui — Register dabayein, phir Sign Up karein.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sign Up Modal -->
+<div class="modal" id="signupModal" hidden>
+  <div class="modal-card">
+    <button class="modal-x" id="closeSignup" aria-label="Close">✕</button>
+    <h2 dir="ltr">Sign Up</h2>
+    <form id="signupForm" class="reg-form">
+      <input id="suName" placeholder="Full name" required>
+      <input id="suEmail" type="email" placeholder="Email" required>
+      <input id="suPhone" placeholder="Phone / number" required>
+      <input id="suPass" type="password" placeholder="Password" required minlength="6">
+      <input id="suConfirm" type="password" placeholder="Confirm password" required>
+      <label style="font-size:13px">Date of birth (optional) <input id="suDob" type="date"></label>
+      <label class="agree"><input type="checkbox" id="suTerms" required> I agree to Terms & Privacy — I confirm I accept the site rules.</label>
+      <button class="btn btn-primary" type="submit" dir="ltr">Sign Up</button>
+      <p class="cta-note" id="suMsg"></p>
+      <p class="cta-note">Demo (local only): password server par nahi jata. Real Google login/email verification ke liye Supabase/Firebase backend chahiye — README mein steps hain.</p>
+    </form>
+  </div>
+</div>
 
 <footer class="footer">
   <div class="wrap foot-in">

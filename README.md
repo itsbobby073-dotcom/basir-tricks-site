@@ -65,3 +65,15 @@ A **brand-new professional design** inspired by the Basir Chronicle idea — com
 - Original: `https://basirchronicle.sites.tab.bot/` — **never edited, untouched**
 - This: `basir-tricks-site/` — fresh private redesign, different visual style, same core idea (portfolio + guides + 14 classes + About + TAB + socials + CTA)
 - Previous clone (9 public pages static copy) is a separate ZIP (`Basir-Chronicle-Static-Clone.zip`) — kept separate on purpose.
+
+## Sign Up / Profile — current + future backend
+**Abhi (GitHub Pages, static):** Sign Up form + My Profile + My Classes localStorage mein is device par save hote hain (demo). Password server par nahi jata. Koi real Google login / email verification / database nahi hai — GitHub Pages static host hai, server code nahi chalata.
+
+**Real app banane ke liye (original plan):**
+1. Supabase (free tier) project banayein → Authentication → Email + Google provider enable karein (Google Cloud OAuth client banao).
+2. Tables: profiles (id, name, phone, bio, photo_url), registrations (user_id, class_id).
+3. Row Level Security: user apna hi row dekhe; admin (owner email) sab dekhe.
+4. Zoom links: private table, sirf registered+verified users ko Edge Function se email bhejey.
+5. Keys (anon key) sirf frontend mein; service key kabhi public mat karo.
+
+Owner email batayein to admin setup isi checklist se hoga. Tab tak local demo hi kaam karega.

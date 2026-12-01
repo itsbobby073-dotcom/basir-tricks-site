@@ -85,3 +85,87 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll('.class-card, .gcard, .model').forEach(el => {
   el.classList.add('reveal'); io.observe(el);
 });
+
+// Sign Up + Profile (local demo, no server)
+const KEY='basirProfile';
+const signupModal=document.getElementById('signupModal');
+const openSignup=document.getElementById('openSignup');
+const closeSignup=document.getElementById('closeSignup');
+function getProfile(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
+function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
+let pendingClass=null;
+
+if(openSignup) openSignup.addEventListener('click',()=>{
+  if(getProfile()){ document.getElementById('profileEdit').hidden=false; document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
+  signupModal.hidden=false;
+});
+if(closeSignup) closeSignup.addEventListener('click',()=> signupModal.hidden=true);
+signupModal.addEventListener('click',e=>{ if(e.target===signupModal) signupModal.hidden=true; });
+
+document.getElementById('signupForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const pass=document.getElementById('suPass').value;
+  const conf=document.getElementById('suConfirm').value;
+  const msg=document.getElementById('suMsg');
+  if(pass!==conf){ msg.textContent='Password match nahi hua — dobara likhein.'; return; }
+  if(pass.length<6){ msg.textContent='Password kam se kam 6 letters ka hona chahiye.'; return; }
+  setProfile({
+    name:document.getElementById('suName').value.trim(),
+    email:document.getElementById('suEmail').value.trim(),
+    phone:document.getElementById('suPhone').value.trim(),
+    dob:document.getElementById('suDob').value,
+    bio:'', img:'', classes:[]
+  });
+  signupModal.hidden=true;
+  document.getElementById('profile').scrollIntoView({behavior:'smooth'});
+  if(pendingClass){
+    const pr=getProfile(); pr.classes.push(pendingClass); setProfile(pr);
+    pendingClass=null;
+  }
+});
+
+function renderProfile(){
+  const pr=getProfile();
+  const auth=document.getElementById('authArea');
+  if(!pr){ document.getElementById('profName').textContent='Guest'; document.getElementById('profEmail').textContent='Sign Up karne par naam yahan dikhega'; document.getElementById('profileEdit').hidden=true;
+    document.getElementById('myClasses').textContent='Abhi koi class register nahi hui — Register dabayein, phir Sign Up karein.'; return; }
+  auth.innerHTML='<p class="cta-note">Welcome, '+pr.name+' — profile neeche edit kar sakte hain.</p>';
+  document.getElementById('profName').textContent=pr.name;
+  document.getElementById('profEmail').textContent=pr.email;
+  document.getElementById('profPhone').textContent=pr.phone;
+  document.getElementById('profBio').textContent=pr.bio||'';
+  document.getElementById('peName').value=pr.name; document.getElementById('pePhone').value=pr.phone; document.getElementById('peBio').value=pr.bio||'';
+  document.getElementById('profileEdit').hidden=false;
+  const img=document.getElementById('profImg');
+  if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
+  const mc=document.getElementById('myClasses');
+  mc.innerHTML = pr.classes.length ? pr.classes.map(c=>'• '+c).join('<br>') : 'Abhi koi class register nahi hui — Register dabayein.';
+}
+renderProfile();
+
+document.getElementById('saveProfile').addEventListener('click',()=>{
+  const pr=getProfile(); if(!pr) return;
+  pr.name=document.getElementById('peName').value.trim()||pr.name;
+  pr.phone=document.getElementById('pePhone').value.trim();
+  pr.bio=document.getElementById('peBio').value.trim();
+  setProfile(pr);
+});
+document.getElementById('peFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ const pr=getProfile(); if(pr){ pr.img=r.result; setProfile(pr);} }; r.readAsDataURL(f);
+});
+document.getElementById('logout').addEventListener('click',()=>{ localStorage.removeItem(KEY); location.reload(); });
+
+// Gate Register buttons: require signup first
+document.querySelectorAll('.cc-btn').forEach(a=>{
+  const orig=a.getAttribute('href');
+  a.addEventListener('click',e=>{
+    const pr=getProfile();
+    if(!pr){ e.preventDefault(); pendingClass=a.dataset.class; signupModal.hidden=false;
+      document.getElementById('suMsg').textContent='Pehle Sign Up karein — phir "'+(pendingClass||'')+'" register hogi.';
+      return; }
+    if(!pr.classes.includes(a.dataset.class)){ pr.classes.push(a.dataset.class); setProfile(pr); }
+    a.setAttribute('href','#profile');
+    document.getElementById('regNote').textContent='Shukriya! "'+a.dataset.class+'" aapki My Classes mein add ho gayi. Zoom link WhatsApp/Email par aayega.';
+  });
+});
