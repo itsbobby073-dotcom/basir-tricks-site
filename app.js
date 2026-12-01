@@ -92,12 +92,15 @@ const signupModal=document.getElementById('signupModal');
 const openSignup=document.getElementById('openSignup');
 const closeSignup=document.getElementById('closeSignup');
 function getProfile(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
+function isLoggedIn(){ return !!getProfile(); }
+function closeAiDrawer(){ const d=document.getElementById('aiDrawer'); const f=document.getElementById('aiFab'); if(d) d.hidden=true; if(f) f.textContent='✦ Basir AI'; }
+function openSignupModal(){ closeAiDrawer(); const m=document.getElementById('signupModal'); if(m) m.hidden=false; }
 function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
 let pendingClass=null;
 
 if(openSignup) openSignup.addEventListener('click',()=>{
   if(getProfile()){ document.getElementById('profileEdit').hidden=false; document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
-  signupModal.hidden=false;
+  openSignupModal();
 });
 if(closeSignup) closeSignup.addEventListener('click',()=> signupModal.hidden=true);
 signupModal.addEventListener('click',e=>{ if(e.target===signupModal) signupModal.hidden=true; });
@@ -117,6 +120,7 @@ document.getElementById('signupForm').addEventListener('submit',e=>{
     bio:'', img:'', classes:[]
   });
   signupModal.hidden=true;
+  closeAiDrawer();
   document.getElementById('profile').scrollIntoView({behavior:'smooth'});
   if(pendingClass){
     const pr=getProfile(); pr.classes.push(pendingClass); setProfile(pr);
@@ -156,14 +160,14 @@ document.getElementById('peFile').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader(); r.onload=()=>{ const pr=getProfile(); if(pr){ pr.img=r.result; setProfile(pr);} }; r.readAsDataURL(f);
 });
-document.getElementById('logout').addEventListener('click',()=>{ localStorage.removeItem(KEY); location.reload(); });
+document.getElementById('logout').addEventListener('click',()=>{ closeAiDrawer(); localStorage.removeItem(KEY); location.reload(); });
 
 // Gate Register buttons: require signup first
 document.querySelectorAll('.cc-btn').forEach(a=>{
   const orig=a.getAttribute('href');
   a.addEventListener('click',e=>{
     const pr=getProfile();
-    if(!pr){ e.preventDefault(); pendingClass=a.dataset.class; signupModal.hidden=false;
+    if(!pr){ e.preventDefault(); pendingClass=a.dataset.class; openSignupModal();
       document.getElementById('suMsg').textContent='Pehle Sign Up karein — phir "'+(pendingClass||'')+'" register hogi.';
       return; }
     if(!pr.classes.includes(a.dataset.class)){ pr.classes.push(a.dataset.class); setProfile(pr); }
@@ -209,8 +213,27 @@ setProfile=function(p){ _setProfile(p); };
 // Basir AI — Guide Assistant (local KB, honest "Guided answers")
 const aiFab=document.getElementById('aiFab');
 const aiDrawer=document.getElementById('aiDrawer');
-aiFab.addEventListener('click',()=>{ aiDrawer.hidden=!aiDrawer.hidden; aiFab.textContent=aiDrawer.hidden?'✦ Basir AI':'✕ Close'; });
-document.getElementById('aiClose').addEventListener('click',()=>{ aiDrawer.hidden=true; aiFab.textContent='✦ Basir AI'; });
+// Basir AI: kabhi auto-open nahi hota. Page load par drawer hamesha band.
+if(aiDrawer) aiDrawer.hidden=true;
+function setAiDrawer(open){
+  if(!aiDrawer) return;
+  if(open && !isLoggedIn()){
+    // Signup/login se pehle drawer nahi khulta — pehle Sign Up, phir guide.
+    aiDrawer.hidden=true;
+    if(aiFab) aiFab.textContent='✦ Basir AI';
+    openSignupModal();
+    var m=document.getElementById('suMsg');
+    if(m) m.textContent='Pehle Sign Up / Login karein — uske baad side corner par Basir AI tap kar ke guide poochh sakte hain.';
+    return;
+  }
+  // Sign Up modal khula ho to drawer uske upar kabhi nahi aayega.
+  var sm=document.getElementById('signupModal');
+  if(open && sm && !sm.hidden){ aiDrawer.hidden=true; if(aiFab) aiFab.textContent='✦ Basir AI'; return; }
+  aiDrawer.hidden=!open;
+  if(aiFab) aiFab.textContent=open?'✕ Close':'✦ Basir AI';
+}
+aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
+document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(false); });
 
 const KB=[
  {k:['capcut','cut nahi','lagta','smooth','speed'],t:'CapCut — cut/motion theek karein',a:'Split ko beat par lagayein, Speed curves (slow-fast-slow) aur Keyframes use karein. Class 01 ka Full Guide dekhein — Register ke baad practice task milega.',href:'#classes'},

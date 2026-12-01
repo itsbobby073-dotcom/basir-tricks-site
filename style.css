@@ -6,6 +6,7 @@
   --radius:16px; --max:1120px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
 [lang="ur"], .sec-ur, .hero-ur, .cc-desc, .chapter p, .tab-grid p, .cta-card p, .how p, .about-card > p{
@@ -186,7 +187,7 @@ p{margin:0 0 12px}
 .profile-edit{display:grid;gap:10px;margin:18px 0}
 .profile-edit input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px}
 .file-label{font-size:13px;color:var(--muted)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:80;padding:16px}
 .modal-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}
 .modal-x{position:absolute;top:12px;inset-inline-end:12px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
 .agree{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
@@ -215,7 +216,7 @@ p{margin:0 0 12px}
 .bottom-nav a.active,.bottom-nav a:hover{color:var(--accent)}
 
 /* Basir AI drawer */
-#aiFab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04150E;font-weight:800;border:0;border-radius:999px;padding:15px 20px;box-shadow:0 8px 30px rgba(16,185,129,.35);cursor:pointer}
+#aiFab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04150E;font-weight:800;border:0;border-radius:999px;padding:12px 16px;font-size:14px;box-shadow:0 8px 30px rgba(16,185,129,.35);cursor:pointer}
 .ai-drawer{position:fixed;bottom:84px;inset-inline-end:18px;z-index:61;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .ai-head{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ai-head b{font-size:15px}
