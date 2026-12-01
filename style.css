@@ -237,3 +237,9 @@ p{margin:0 0 12px}
 .prompt-text{color:var(--muted);font-size:13px;min-height:96px}
 .copy-btn{margin-top:8px}
 @media (max-width:960px){.prompts-grid{grid-template-columns:1fr}}
+
+/* Sign Up — Basir intro slide-in */
+.su-hero{text-align:center;margin:6px 0 14px}
+.su-photo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--accent);box-shadow:0 10px 30px rgba(16,185,129,.35);animation:slideDown .7s ease both}
+.su-intro{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2.15;font-size:15px;margin:14px auto 0;max-width:360px;animation:slideDown .9s .15s ease both}
+@keyframes slideDown{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}

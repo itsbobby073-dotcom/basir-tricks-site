@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itsbobby073-dotcom.github.io/basir-tricks-site/sitemap.xml

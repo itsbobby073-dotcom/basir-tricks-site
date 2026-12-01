@@ -108,3 +108,13 @@ Site mein Connect buttons profile open karte hain (target=_blank).
 ## Inspiration — Big Creators (added 1 Dec 2026)
 - New section #inspiration: MrBeast, Dhruv Rathee, Johnny Harris, Nitish Rajput + AI/tool official YouTube channels (Runway, Kling AI, CapCut, Adobe, Blackmagic, Canva) with Urdu what-to-learn notes. Official links only; no re-uploads.
 - Basir AI is a floating corner button (bottom inset-inline-end) with a compact 360px drawer — it does not cover the Sign Up form.
+
+## Google par publish / index karna (Search Console steps)
+Live URL: https://itsbobby073-dotcom.github.io/basir-tricks-site/
+1. Browser me `https://search.google.com/search-console` kholein aur apna Google account (itsbobby073@gmail.com) chunein.
+2. Left menu me **+ Add property** dabayein.
+3. **URL-prefix** chunein aur ye exact URL likhein: `https://itsbobby073-dotcom.github.io/basir-tricks-site/`
+4. **Continue** dabayein — verification options aayenge. Sab se asaan: **HTML tag** wala option chunein, jo `<meta name="google-site-verification">` code de, wo `index.html` ke `<head>` me paste karke commit+push karein, phir yahan **Verify** dabayein. (Ya HTML file upload wala option — `googleXXXX.html` file repo root me daal kar push karein.)
+5. Verify ho jaye to left menu me **Sitemaps** kholein, `sitemap.xml` likh kar **Submit** dabayein (repo me sitemap.xml already hai).
+6. **URL Inspection** me live URL paste karein → **Test Live URL** → **Request Indexing**. Google aam tor par kuch din me index kar deta hai; ranking time lagti hai.
+7. Note: GitHub Pages free hosting hai, isliye ye sub-path URL hai. Custom domain (jaise basirtricks.com) chahiye to GitHub repo Settings → Pages → Custom domain me domain likhein aur registrar DNS me CNAME lagayein; phir Search Console me wohi domain property banayein.
