@@ -118,3 +118,56 @@ Live URL: https://itsbobby073-dotcom.github.io/basir-tricks-site/
 5. Verify ho jaye to left menu me **Sitemaps** kholein, `sitemap.xml` likh kar **Submit** dabayein (repo me sitemap.xml already hai).
 6. **URL Inspection** me live URL paste karein → **Test Live URL** → **Request Indexing**. Google aam tor par kuch din me index kar deta hai; ranking time lagti hai.
 7. Note: GitHub Pages free hosting hai, isliye ye sub-path URL hai. Custom domain (jaise basirtricks.com) chahiye to GitHub repo Settings → Pages → Custom domain me domain likhein aur registrar DNS me CNAME lagayein; phir Search Console me wohi domain property banayein.
+
+## Google Publish Setup — 1 Dec 2026 (Live)
+**Live URL:** https://itsbobby073-dotcom.github.io/basir-tricks-site/
+**Sitemap:** https://itsbobby073-dotcom.github.io/basir-tricks-site/sitemap.xml
+**Robots:** https://itsbobby073-dotcom.github.io/basir-tricks-site/robots.txt
+SEO (1 Dec 2026 push): canonical + OG/Twitter tags, JSON-LD Organization/WebSite, per-page professional title/meta, full sitemap (10 URLs — home + 9 sections). Basir AI fix (post-login side button, Sign Up never covered) intact.
+
+### Google Search Console — exact steps (Basir karega, 5 min)
+1. https://search.google.com/search-console kholein — **itsbobby073@gmail.com** se sign in karein.
+2. "Add property" → **URL-prefix** select karein → URL: `https://itsbobby073-dotcom.github.io/basir-tricks-site/`
+3. Verification method: **HTML file** ya **URL-prefix (auto)** try karein — GitHub Pages par file upload mushkil ho to Google ke diye hue auto method follow karein (GitHub repo mein file rakhna ho to Basir batayega).
+4. Property verify hone ke baad: left menu → **Sitemaps** → `sitemap.xml` likh kar Submit.
+5. URL Inspection mein homepage paste karke **Test Live URL** → **Request Indexing**.
+6. Har section (#live-classes, #classes, #register) ke liye alag se Request Indexing karein.
+7. Performance report 3–7 din mein data dikhaye gi. Ranking time leti hai — har din check na karein.
+
+> Khud Search Console mein fake verification nahi ki gayi — verification Basir apne Google account se karega. Upar ka ready-to-submit package tayyar hai.
+
+### Google Analytics (GA4) — apna ID lagao (1 line)
+Abhi tracking **inactive** hai (koi fake code live nahi). Jab Basir apna GA4 Measurement ID (`G-XXXXXXXXXX`) de:
+- `index.html` mein `<!-- GA4: ... -->` wali 2 lines ko uncomment karein aur `G-XXXXXXXXXX` ki jagah apna ID likh dein.
+- 2 min wait karke https://analytics.google.com mein Realtime check karein — Basir ka apna visit aata hai to lag gaya.
+
+## Live Classes — Intezaam (Free Setup)
+**Site par naya section:** `#live-classes` — 14 classes ki list, Register button, aur note "Zoom link sirf registered students ko milega". Koi fake date/badge nahi — date Basir announce karega.
+
+### Registration (Free, Google Form)
+1. https://forms.google.com → blank form → short answers: Name, Email, WhatsApp number, Class (dropdown — 14 classes), Experience level.
+2. Settings → "Collect email addresses" ON.
+3. Form ka link copy karein (`https://forms.gle/...`).
+4. Basir woh link bhejega → usko `index.html` mein `REPLACE_WITH_YOUR_GOOGLE_FORM_LINK` ki jagah lagana hai (2 jagah: Live Classes section + Register form). 1 min ka kaam, phir commit/push.
+5. Tab tak WhatsApp (`+92 337 9792073`) / Email se register ho raha hai — form link aane se pehle bhi class booking chalti hai.
+
+### Zoom Links — Kabhi Public Nahi
+- Zoom link **kabhi** `index.html`, public code ya public page par nahi lagana.
+- Har class ka naya Zoom link banayein (Zoom → Meetings → Schedule), link sirf registered students ko bhejein.
+- Bhejne ka tareeqa: Google Form responses se email list → Gmail se email + WhatsApp broadcast (sirf un logon ko jinhon registration ki).
+
+### Live Class Workflow (Har class ke liye)
+1. **7 din pehle:** Class date/time announce karein (site Live Classes note + Instagram/Facebook story).
+2. **3 din pehle:** Registered students ko reminder (WhatsApp/Email) — "Class [date] [time PKT] hai."
+3. **1 din pehle:** Zoom link sirf registered students ko bhejein (email + WhatsApp). Link dobara forward na karne ki request likhein.
+4. **Class day [30 min pehle]:** Final reminder + Zoom link dobara.
+5. **Class ke baad:** Short recap + aglay topic ka preview (WhatsApp group me jo hai wahan).
+
+### 14 Classes ka Repeat Schedule Structure
+Har class weekly 1 session (60–90 min), order: CapCut → Vlogging → Motion Graphics → Graphic Design → AI Tools → Research → Thumbnail → Color Grading → Sound → Shorts Strategy → AI Video → AI Image → Scriptwriting → Mobile Photography. Round 1 complete hone ke baad Round 2 same order. Date/time abhi announce nahi — Basir pehla batch announce kare to usi schedule ko site par lagega.
+
+### Honest limits
+- Site signup abhi **local demo** hai (is device par save hota hai) — real Google OAuth/email verification ke liye Supabase/Firebase backend chahiye (upar "Sign Up / Profile" section dekhein).
+- Basir AI **rule-based guided answers** dega (static GitHub Pages) — asl live LLM ke liye Vercel server function + Gemini key chahiye (upar "Basir AI" section dekhein).
+- Google ranking/indexing mein 3–14 din lag sakte hain — Search Console submit ke baad sabr rakhein.
+
