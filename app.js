@@ -220,6 +220,13 @@ const KB=[
  {k:['thumbnail','click nahi','ctr'],t:'Thumbnail click barhaye',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'Copyright free music',a:'YouTube Audio Library / Pixabay / Pexels. CC BY par credit lazmi. Licence har track par parhna lazmi hai — warna strike ka khatra.',href:'#guides'},
  {k:['hook','likhna','viral'],t:'Hook likhein',a:'5 بنائیں — سوال / شوکنگ فٹ / کہانی / "غلط نہ کریں" / curiosity gap. سب سے strong چنیں، پہلی line میں مکمل۔ Class 13 Full Guide.',href:'#classes'}
+,
+ {k:['kling','hailuo','pixverse','sora','ai video tools','video tools'],t:'AI video tools — Kaunsa kab',a:'Kling AI: لمبے smooth شاٹ، کردار برقرار۔ Hailuo (MiniMax): حقیقی چہرے، مفت کریڈٹ۔ PixVerse: ایفیکٹ/ٹرانزیشن۔ Sora: لمبی سنیمٹک (رسمی رسائی)۔ Veo: حقیقت پسند۔ ہمیشہ image-to-video پہلے strong still سے شروع کریں۔ Basir AI Models section میں official links ہیں۔',href:'#ai-models'},
+ {k:['flux','midjourney','dalle','dall-e','stable diffusion','ideogram','leonardo','ai image','image tools'],t:'AI image tools — Kaunsa kab',a:'Flux: حقیقت پسند چہرے۔ Midjourney: آرٹسٹک پوسٹر۔ DALL-E (ChatGPT): سادہ زبان۔ Stable Diffusion: اوپن سورس کنٹرول۔ Ideogram: ٹیکسٹ پوسٹر بہترین۔ Leonardo: گیم/آرٹ۔ Nano Banana/Gemini: اپنی فوٹو ایڈٹ۔',href:'#ai-models'},
+ {k:['chatgpt','claude','gemini','script helper','اسکرپٹ'],t:'ChatGPT / Claude / Gemini',a:'ChatGPT: روز کے کام، ہک، پرامپٹ۔ Claude: لمبی اسکرپٹ اور وثیق لکھائی۔ Gemini: ریسرچ + AI امیج/ویڈیو آل ان ون۔ تینوں مفت ٹائر دیتے ہیں — رسمی سائٹ سے اپ گریڈ کریں۔',href:'#ai-models'},
+ {k:['premiere','davinci','after effects','vn','inshot','kinemaster','blender','filmora','canva','photopea','lightroom'],t:'Editing tools — Guide',a:'CapCut سے شروع (فون) → DaVinci (مفت پرو کلر) → Premiere (ڈیسکٹاپ پرو) → After Effects (موشن)۔ VN/InShot/KineMaster موبائل کے لیے۔ Tools section میں ہر ایک کا پورا گائیڈ کھولیں۔',href:'#tools'},
+ {k:['premium','crack','pirated','pro chahiye'],t:'Premium tools legally',a:'Adobe CC مفت ٹرائل رسمی سائٹ سے، DaVinci مفت، CapCut Pro رسمی ایپ میں۔ Cracked کبھی نہ لیں — strike، malware اور account بند ہونے کا خطرہ۔ ہمیشہ official site دیکھیں۔',href:'#tools'},
+ {k:['prompt','copy','picture'],t:'AI picture prompts',a:'Prompts section میں 8 تیار پرامپٹس ہیں — Copy دبائیں، bracket والا حصہ بدلئے۔ فارمولا: Subject + Scene + Light + Camera + Style + Format۔',href:'#prompts'}
 ];
 function aiAnswer(q){
   const s=(q||'').toLowerCase();
@@ -242,4 +249,13 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
   const q=document.getElementById('aiText').value.trim(); if(!q) return;
   addBubble('me', q); const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
   document.getElementById('aiText').value='';
+});
+
+// Copy prompt buttons + guide toggles for dynamically added tool cards (existing handler covers .guide-toggle already)
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const p=btn.parentElement.querySelector('.prompt-text');
+    const text=p.dataset.prompt || p.textContent;
+    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy',1600);}).catch(()=>{}); }
+  });
 });

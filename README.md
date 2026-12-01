@@ -94,3 +94,13 @@ Basir official links share karega to REPLACE:
 - Facebook: https://facebook.com/basirchronicle (placeholder)
 - YouTube: https://youtube.com/@worldcricket99x (placeholder)
 Site mein Connect buttons profile open karte hain (target=_blank).
+
+## Expansion 2026-12-01 — AI Tools + Full Tool Guides + Prompts
+- **AI Tools directory expanded:** Kling AI, Hailuo (MiniMax), PixVerse, Sora, Flux, Midjourney, DALL-E, Stable Diffusion, Ideogram, Leonardo, ChatGPT, Claude, Gemini — with official links and Urdu one-line guidance. Nothing cracked/pirated; use official sites/trials only.
+- **Tools — Full Guides (new #tools section):** CapCut, Premiere Pro, DaVinci Resolve, After Effects, Alight Motion, VN, InShot, KineMaster, Blender, Filmora, Canva Video, Photopea, Lightroom Mobile + Premium Tools (legal) — steps, key features, mistakes, tips and practice each.
+- **Prompts — Copy Ready (new #prompts section):** 8 ready-to-copy prompts with Copy buttons (portrait, desk, reel ideas, documentary, poster, AI video shot, thumbnail, script).
+- **Basir AI KB expanded:** answers now cover Kling/Hailuo/PixVerse/Sora, Flux/Midjourney/DALL-E/Ideogram/Leonardo, ChatGPT/Claude/Gemini, Premiere/DaVinci/AE/VN etc, premium-legal and prompts — with new topic chips in the drawer.
+- **Language:** Urdu script body (Nastaliq, RTL) stays; headings stay English per Basir's standing rule.
+- **Honest limits (unchanged):** Basir AI on this static GitHub Pages site is a **rule-based guided assistant**, not a live LLM. A real live Gemini/OpenAI model needs a small Vercel `/api/chat` proxy holding the key server-side (see "Basir AI — Guided Assistant vs Live LLM" above). Real Google sign-in / email verification needs Supabase Auth + Firebase (see signup section above) — the current Sign Up/Profile/My Classes are a **local device demo (localStorage)**, not a server account. Zoom links are never on public pages.
+- **Social links:** Still placeholders @basir_x07 / @worldcricket99x / basirchronicle — swap in Basir's exact Instagram/Facebook/YouTube URLs when he shares them.
+- Original `https://basirchronicle.sites.tab.bot/` remains untouched.

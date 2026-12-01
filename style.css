@@ -227,3 +227,13 @@ p{margin:0 0 12px}
 .ai-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .ai-input input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px}
 .ai-input button{background:var(--accent);border:0;color:#04150E;font-weight:800;border-radius:10px;padding:0 15px;cursor:pointer}
+
+/* Tools + Prompts (expansion) */
+.g-link{color:#A7F3D0!important;font-weight:700;font-size:13px;display:inline-block;margin-top:8px;text-decoration:none}
+.model .g-link{margin-top:6px}
+.prompts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.prompt-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.prompt-card h3{font-size:16px}
+.prompt-text{color:var(--muted);font-size:13px;min-height:96px}
+.copy-btn{margin-top:8px}
+@media (max-width:960px){.prompts-grid{grid-template-columns:1fr}}
