@@ -1,0 +1,67 @@
+# Basir Tricks — Professional Redesigned Website (Private Editable Package)
+
+> **Status:** Private static reconstruction. Original live site `https://basirchronicle.sites.tab.bot/` is **UNTOUCHED**. Do NOT publish this package publicly until Basir reviews it.
+
+## ⚠️ Name TODO — confirm spelling first
+Basir said **"Basir Address Tricks"** but exact spelling is **unconfirmed**. Working title used everywhere is **"Basir Tricks"** so it can be renamed in 10 seconds:
+- `index.html` → `<title>`, `<a class="brand">`, `<h1 class="hero-title">`, footer
+- Search-replace `Basir Tricks` → final name, then delete the `TODO` comments.
+
+Do NOT assume "Address" is correct. Confirm with Basir: is it **Basir Tricks**, **Basir Address Tricks**, or something else?
+
+## What this package IS
+A **brand-new professional design** inspired by the Basir Chronicle idea — completely different layout, fonts and style from the original (centered hero with glow stats, bento guides grid, 3-column class grid, Inter + Noto Nastaliq Urdu, emerald/teal dark theme). Mobile-first, clean cards, RTL Urdu body with English headings.
+
+**Included:**
+- `index.html` — Home (Hero, Free Guides, Skills/Apps, 14 Zoom Classes, About Basir, TAB profile, Contact/CTA, footer)
+- `style.css` — all styles (responsive, glass/gradient cards, filter chips)
+- `app.js` — mobile menu, class filter (All / Beginner / Intermediate / AI), scroll reveal only
+- **All 14 classes:** 01 Video Editing (CapCut), 02 Vlogging, 03 Motion Graphics (Alight Motion), 04 Graphic Design, 05 AI Tools for Creators, 06 Research & Resources, 07 Thumbnail Design, 08 Color Grading, 09 Sound Design & Audio, 10 Shorts/Reels Strategy, 11 AI Video Generation, 12 AI Image Prompting, 13 Scriptwriting & Storytelling, 14 Mobile Photography
+- Free guides cards (8): Editing Apps, AI Models, Prompts, Grow, Storytelling, World Styles, Free Music, Zoom Classes
+- Skills row: CapCut, Alight Motion, Premiere Pro, Photopea, Canva, DaVinci Resolve, AI Tools
+- About Basir (3 chapters) + portrait slot (`assets/basir.jpg` — original portrait is loaded from the live site URL with fallback; drop your own file in `assets/` and update the `<img>` src)
+- TAB profile + static chat mock (design preview only)
+- Contact CTA: email placeholder (`mailto:hello@example.com`) + Instagram/Facebook/YouTube links to replace
+
+**Language:** Section headings English; body/descriptions simple Pakistani Urdu script (Nastaliq via Noto Nastaliq Urdu, RTL). Class titles kept English.
+
+## What this package is NOT (intentionally left out)
+- ❌ **No login / signup / student dashboard**
+- ❌ **No database, admin panel, or class registration backend**
+- ❌ **No Zoom link storage / email sending** — "Register" buttons go to Contact; Zoom links are never on public pages
+- ❌ **No TAB AI chat backend** — chat box is a static mock
+- ❌ **No Privacy / Terms legal pages** — footer links are placeholders
+- ❌ **No live guides content** — guide cards are links with "Coming soon" behaviour
+- These need a backend (e.g. Supabase Auth + private DB + email service) before any real deployment. Do not fake them with static HTML.
+
+## How to edit (Basir — simple steps)
+1. Open `index.html` in Notepad / VS Code. Everything visible is in this one file + `style.css`.
+2. **Change a class:** find the `<article class="class-card">` with that number, edit `<h3>`, `<p class="cc-desc">` and `<li>` lines.
+3. **Add/remove a class:** duplicate or delete one whole `<article>...</article>` block.
+4. **Change name:** replace `Basir Tricks` everywhere (4 places, see TODO above).
+5. **Change email:** replace `hello@example.com` in the Contact button.
+6. **Change social links:** replace the `href` of Instagram/Facebook/YouTube buttons.
+7. **Change colors:** edit the `:root` variables at the top of `style.css` (`--bg`, `--accent`, etc.).
+8. **Add your photo:** save as `assets/basir.jpg` and change `<img src="...">` in the About section.
+
+## How to preview
+- Double-click `index.html`, or
+- On your computer: `python3 -m http.server 8000` inside this folder → open `http://localhost:8000`
+- Check on mobile: shrink the window / use phone browser. Layout is mobile-first.
+
+## How to deploy (only AFTER Basir confirms name + review)
+1. Pick a free host (Netlify / Vercel / GitHub Pages / Cloudflare Pages).
+2. Drag-and-drop this folder (or push to GitHub) → get a public URL.
+3. Custom domain (e.g. `basirtricks.com`) → connect in host settings + registrar DNS. Keep the original `basirchronicle.sites.tab.bot` running separately.
+
+## Unconfirmed / placeholders (do not treat as final)
+- Site name spelling — TODO above
+- Email address — placeholder `hello@example.com`
+- Social URLs except Instagram `@basir_x07` — placeholders
+- Class schedules/dates/prices — not invented; no dates shown
+- Guide article content — cards are placeholders
+
+## Original vs this build
+- Original: `https://basirchronicle.sites.tab.bot/` — **never edited, untouched**
+- This: `basir-tricks-site/` — fresh private redesign, different visual style, same core idea (portfolio + guides + 14 classes + About + TAB + socials + CTA)
+- Previous clone (9 public pages static copy) is a separate ZIP (`Basir-Chronicle-Static-Clone.zip`) — kept separate on purpose.
