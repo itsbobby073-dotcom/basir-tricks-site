@@ -182,11 +182,12 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   if(pass!==conf){ msg.textContent='Password match nahi hua — dobara likhein.'; msg.style.color=''; return; }
   if(pass.length<6){ msg.textContent='Password kam se kam 6 letters ka hona chahiye.'; msg.style.color=''; return; }
   const profile={
+    user:(document.getElementById('suUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_').toLowerCase(),
     name:document.getElementById('suName').value.trim(),
     email:document.getElementById('suEmail').value.trim(),
     phone:document.getElementById('suPhone').value.trim(),
-    dob:document.getElementById('suDob').value,
-    bio:'', img:'', classes:[]
+    dob:'',
+    bio:'', img:'', classes:[], current:'Video Editing (CapCut)'
   };
   // Password kabhi plain save nahi karte — sirf SHA-256 hash rakhen (demo ke liye)
   profile.passHash = await sha256Hex(pass);
@@ -222,6 +223,50 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   }, backendWebhook() ? 600 : 4600);
 });
 
+
+var CLASS_LIST=[
+ {n:'Video Editing (CapCut)', g:'c1', pdf:'editing-capcut.pdf'},
+ {n:'Vlogging', g:'c2', pdf:''},
+ {n:'Motion Graphics (Alight Motion)', g:'c3', pdf:'editing-alight-motion.pdf'},
+ {n:'Graphic Design', g:'c4', pdf:'editing-photopea.pdf'},
+ {n:'AI Tools for Creators', g:'c5', pdf:''},
+ {n:'Research & Resources', g:'c6', pdf:''},
+ {n:'Thumbnail Design', g:'c7', pdf:''},
+ {n:'Color Grading', g:'c8', pdf:'editing-davinci-resolve.pdf'},
+ {n:'Sound Design & Audio', g:'c9', pdf:''},
+ {n:'Shorts/Reels Strategy', g:'c10', pdf:'editing-capcut.pdf'},
+ {n:'AI Video Generation', g:'c11', pdf:'runway.pdf'},
+ {n:'AI Image Prompting', g:'c12', pdf:'flux.pdf'},
+ {n:'Scriptwriting & Storytelling', g:'c13', pdf:''},
+ {n:'Mobile Photography', g:'c14', pdf:''}
+];
+function renderMyClasses(pr){
+  var mc=document.getElementById('myClasses'); if(!mc) return;
+  var done=pr.classes||[], cur=pr.current||'Video Editing (CapCut)';
+  var html='';
+  CLASS_LIST.forEach(function(c,i){
+    var isDone=done.indexOf(c.n)>-1;
+    var isCur=(!isDone && c.n===cur) || (!isDone && !done.length && i===0);
+    var chip=isDone?'<span class="status-chip done">✓ Le li (Completed)</span>':(isCur?'<span class="status-chip cur">Le rahe ho (In-progress)</span>':'<span class="status-chip next">Available — loge</span>');
+    html+='<div class="myclass-row"><span class="mc-num">'+(i+1)+'</span><b dir="ltr">'+c.n+'</b> '+chip+
+      ' <button class="btn btn-line mc-open" data-g="'+c.g+'" dir="ltr">Open Guide</button>'+
+      (c.pdf?'<a class="g-link" href="pdf-guides/'+c.pdf+'" target="_blank" rel="noopener" dir="ltr">Guide PDF ↗</a>':'')+
+      ' <button class="btn btn-ghost mc-done" data-n="'+c.n.replace(/"/g,'&quot;')+'" dir="ltr">'+(isDone?'Undo':'Mark Done ✓')+'</button></div>';
+  });
+  html+='<p class="cta-note">Ek Sign Up = sab 14 classes open. Kisi bhi class par click karke guide kholein. Zoom link sirf email/WhatsApp par aayega.</p>';
+  mc.innerHTML=html;
+  mc.querySelectorAll('.mc-open').forEach(function(b){ b.addEventListener('click',function(){
+    document.getElementById('classes').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ openGuide(b.dataset.g,true); },450);
+  });});
+  mc.querySelectorAll('.mc-done').forEach(function(b){ b.addEventListener('click',function(){
+    var p=getProfile(); if(!p) return;
+    var arr=p.classes||[]; var ix=arr.indexOf(b.dataset.n);
+    if(ix>-1){ arr.splice(ix,1); } else { arr.push(b.dataset.n); if(p.current===b.dataset.n){ var nx=CLASS_LIST.filter(function(c){return arr.indexOf(c.n)===-1;})[0]; p.current=nx?nx.n:''; } }
+    p.classes=arr; setProfile(p);
+  });});
+}
+
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
@@ -231,23 +276,20 @@ function renderProfile(){
   document.getElementById('profName').textContent=pr.name;
   document.getElementById('profEmail').textContent=pr.email;
   document.getElementById('profPhone').textContent=pr.phone;
-  document.getElementById('profBio').textContent=pr.bio||'';
-  document.getElementById('peName').value=pr.name; document.getElementById('pePhone').value=pr.phone; document.getElementById('peBio').value=pr.bio||'';
+  document.getElementById('peUser').value=pr.user||''; document.getElementById('peName').value=pr.name; document.getElementById('peEmail').value=pr.email; document.getElementById('pePhone').value=pr.phone;
   document.getElementById('profileEdit').hidden=false;
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
-  const mc=document.getElementById('myClasses');
-  mc.innerHTML = '✓ Sign Up ho gaya — sab 14 classes + guides open hain. Kisi bhi class par click karke guide kholo. Zoom link email/WhatsApp par aayega.';
+  renderMyClasses(pr);
 }
 renderProfile();
 
 document.getElementById('saveProfile').addEventListener('click',()=>{
   const pr=getProfile(); if(!pr) return;
+  pr.user=(document.getElementById('peUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_').toLowerCase();
   pr.name=document.getElementById('peName').value.trim()||pr.name;
+  document.getElementById('peEmail') && (pr.email=document.getElementById('peEmail').value.trim()||pr.email);
   pr.phone=document.getElementById('pePhone').value.trim();
-  pr.bio=document.getElementById('peBio').value.trim();
-  pr.user=(document.getElementById('peUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_');
-  pr.loc=document.getElementById('peLoc').value.trim()||'Quetta';
   setProfile(pr);
 });
 document.getElementById('peFile').addEventListener('change',e=>{
@@ -273,21 +315,14 @@ document.getElementById('shareBtn').addEventListener('click',()=>{
   if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:location.href}).catch(()=>{}); }
   else { navigator.clipboard && navigator.clipboard.writeText(location.href); alert('Link copy ho gaya!'); }
 });
-const coverFile=document.getElementById('coverFile');
-if(coverFile) coverFile.addEventListener('change',e=>{
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{ const pr=getProfile(); if(pr){ pr.cover=r.result; setProfile(pr);} }; r.readAsDataURL(f);
-});
-// extend renderProfile: show username/location/cover/about
+// (Cover photo removed — sirf gol/circular profile picture hai, user ki instruction par.)
 const _renderProfile=renderProfile;
 renderProfile=function(){
   _renderProfile();
   const pr=getProfile();
   if(!pr) return;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
-  document.getElementById('profMeta').innerHTML='📍 '+(pr.loc||'Quetta')+' · <span>'+pr.email+'</span> · <span>'+pr.phone+'</span>';
-  document.getElementById('aboutText').textContent=(pr.bio||'—')+' · '+pr.email;
-  if(pr.cover){ const ci=document.getElementById('coverImg'); ci.src=pr.cover; ci.style.display='block'; }
+  document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
 };
 // fill edit fields on render
 const _setProfile=setProfile;

@@ -594,10 +594,6 @@
       <p class="sec-ur">Profile is device mein save hota hai — ek Sign Up par sab classes + guides open۔</p>
     </div>
     <div class="profile-app">
-      <div class="cover" id="coverBox">
-        <img id="coverImg" alt="cover" style="display:none">
-        <span class="cover-hint">Cover photo — Edit Profile mein change karein</span>
-      </div>
       <div class="profile-head">
         <div class="avatar-wrap">
           <img id="profImg" alt="profile" style="display:none">
@@ -606,12 +602,7 @@
         <div class="profile-info">
           <h3 id="profName" dir="ltr">Guest</h3>
           <p class="p-user" dir="ltr" id="profUser">@guest</p>
-          <p id="profBio"></p>
-          <p class="p-meta" id="profMeta" dir="ltr">📍 Quetta · <span id="profEmail"></span> · <span id="profPhone"></span></p>
-          <div class="p-stats">
-            <span><b>0</b> Followers · <b>0</b> Following</span>
-            <span class="demo-tag" dir="ltr">local demo stats — backend par asal numbers aayenge</span>
-          </div>
+          <p class="p-meta" dir="ltr">Email: <span id="profEmail"></span> · WhatsApp: <span id="profPhone"></span></p>
         </div>
         <div class="p-actions">
           <button class="btn btn-primary" id="editToggle" dir="ltr">Edit Profile</button>
@@ -619,24 +610,22 @@
         </div>
       </div>
       <div class="profile-edit" id="profileEdit" hidden>
-        <input id="peName" placeholder="Display name">
-        <input id="peUser" placeholder="@username (e.g. basir123)">
-        <input id="peLoc" placeholder="Location (e.g. Quetta)">
-        <input id="pePhone" placeholder="Phone / number">
-        <input id="peBio" placeholder="Bio (one line)">
-        <label class="file-label">Profile picture <input type="file" id="peFile" accept="image/*"></label>
-        <label class="file-label">Cover photo <input type="file" id="coverFile" accept="image/*"></label>
+        <input id="peUser" placeholder="Username (@basir123 jaisa)">
+        <input id="peName" placeholder="Full name / surname">
+        <input id="peEmail" type="email" placeholder="Email">
+        <input id="pePhone" placeholder="WhatsApp number">
+        <label class="file-label">Profile picture (gol/circular) <input type="file" id="peFile" accept="image/*"></label>
         <div><button class="btn btn-primary" id="saveProfile" dir="ltr">Save Profile</button>
         <button class="btn btn-ghost" id="logout" dir="ltr">Log out (this device)</button></div>
       </div>
       <div class="tabs" id="tabs">
         <button class="tab active" data-tab="classes" dir="ltr">My Classes</button>
         <button class="tab" data-tab="about" dir="ltr">About</button>
-        <button class="tab" data-tab="posts" dir="ltr">Posts</button>
+        <button class="tab" data-tab="posts" dir="ltr">Guides & Prompts</button>
       </div>
-      <div class="tab-panel" id="tab-classes"><h4 dir="ltr">My Classes</h4><div id="myClasses">Abhi koi Sign Up nahi — ek dafa Sign Up karein, phir sab classes open honge.</div></div>
-      <div class="tab-panel" id="tab-about" hidden><p id="aboutText">—</p></div>
-      <div class="tab-panel" id="tab-posts" hidden><p>Abhi koi post nahi hai — server backend aane par yahan posts aayengi (local demo).</p></div>
+      <div class="tab-panel" id="tab-classes"><h4 dir="ltr">My Classes — kaunsi li, kaunsi le rahe ho, kaunsi loge</h4><div id="myClasses">Abhi koi Sign Up nahi — ek dafa Sign Up karein, phir sab classes open honge.</div></div>
+      <div class="tab-panel" id="tab-about" hidden><p id="aboutText">—</p><p class="cta-note">Zoom: link sirf aapke email/WhatsApp par aayega (signed-up students ke liye) — kabhi public page par nahi hota. Ek Sign Up = sab 14 guides open.</p></div>
+      <div class="tab-panel" id="tab-posts" hidden><h4 dir="ltr">Guide PDFs & Prompt Bundles</h4><p><a class="g-link" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">CapCut Full Guide PDF ↗</a> <a class="g-link" href="pdf-guides/runway.pdf" target="_blank" rel="noopener" dir="ltr">Runway Guide PDF ↗</a> <a class="g-link" href="pdf-guides/flux.pdf" target="_blank" rel="noopener" dir="ltr">Flux Guide PDF ↗</a> <a class="g-link" href="pdf-guides/blender-3d.pdf" target="_blank" rel="noopener" dir="ltr">Blender Guide PDF ↗</a></p><p><a class="btn btn-line" href="#prompts" dir="ltr">Prompt Bundles kholein (390 prompts)</a> <a class="btn btn-line" href="#tools" dir="ltr">Editing Tools Guides</a> <a class="btn btn-line" href="#ai-models" dir="ltr">AI Models Guides</a></p></div>
     </div>
     <nav class="bottom-nav" dir="ltr">
       <a href="#top">Home</a><a href="#guides">Explore</a><a href="#classes">Classes</a>
@@ -656,12 +645,12 @@
     </div>
 
     <form id="signupForm" class="reg-form">
-      <input id="suName" placeholder="Full name" required>
+      <input id="suUser" placeholder="Username (@basir123 jaisa, unique)" required>
+      <input id="suName" placeholder="Full name / surname" required>
       <input id="suEmail" type="email" placeholder="Email" required>
-      <input id="suPhone" placeholder="Phone / number" required>
+      <input id="suPhone" placeholder="WhatsApp number" required>
       <input id="suPass" type="password" placeholder="Password" required minlength="6">
       <input id="suConfirm" type="password" placeholder="Confirm password" required>
-      <label style="font-size:13px">Date of birth (optional) <input id="suDob" type="date"></label>
       <label class="agree"><input type="checkbox" id="suTerms" required> I agree to Terms & Privacy — I confirm I accept the site rules.</label>
       <button class="btn btn-primary" type="submit" dir="ltr">Sign Up</button>
       <p class="cta-note" id="suMsg"></p>

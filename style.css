@@ -264,3 +264,8 @@ p{margin:0 0 12px}
 .bundle-head{margin-top:28px}
 .bundle-head h3{font-size:20px;margin-bottom:6px}
 .bundle-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+
+.myclass-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.mc-num{font-weight:700;color:var(--accent)}
+.status-chip{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.status-chip.done{color:#0aa37a}.status-chip.cur{color:#e8a100}.status-chip.next{opacity:.75}
