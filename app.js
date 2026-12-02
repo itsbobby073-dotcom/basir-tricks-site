@@ -187,7 +187,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
     email:document.getElementById('suEmail').value.trim(),
     phone:document.getElementById('suPhone').value.trim(),
     dob:'',
-    bio:'', img:'', classes:[], current:'Video Editing (CapCut)'
+    bio:'', img:'', classes:[], current:'Video Editing (CapCut)', satisfaction:50, progress:{}
   };
   // Password kabhi plain save nahi karte — sirf SHA-256 hash rakhen (demo ke liye)
   profile.passHash = await sha256Hex(pass);
@@ -278,9 +278,9 @@ function renderMyClasses(pr){
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
-  if(!pr){ document.getElementById('profName').textContent='Guest'; document.getElementById('profEmail').textContent='Sign Up karne par naam yahan dikhega'; document.getElementById('profileEdit').hidden=true;
-    document.getElementById('myClasses').textContent='Abhi koi Sign Up nahi — ek dafa Sign Up karein, phir sab classes open honge.'; return; }
-  auth.innerHTML='<p class="cta-note">Welcome, '+pr.name+' — profile neeche edit kar sakte hain.</p>';
+  if(!pr){ document.getElementById('profName').textContent='مہمان'; document.getElementById('profEmail').textContent='سائن اپ کے بعد نام یہاں دکھے گا'; document.getElementById('profileEdit').hidden=true;
+    document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; return; }
+  auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+'، پروفائل نیچے ایڈٹ کر سکتے ہیں۔</p>';
   document.getElementById('profName').textContent=pr.name;
   document.getElementById('profEmail').textContent=pr.email;
   document.getElementById('profPhone').textContent=pr.phone;
@@ -338,7 +338,7 @@ renderProfile=function(){
   var sr=document.getElementById('satRange'), sv=document.getElementById('satVal'), sn=document.getElementById('satNote');
   var sat=(typeof pr.satisfaction!=='undefined')?pr.satisfaction:50;
   if(sr) sr.value=sat; if(sv) sv.textContent=sat+'%';
-  if(sn) sn.textContent=(sat>=70?'Alhamdulillah! Satisfied student — shukriya!':(sat>=40?'Theek hai — aur behtar karenge InshaAllah!':'Feedback note ho gaya — hum behtar karenge!'))+' ('+sat+'/100)';
+  if(sn) sn.textContent=(sat>=70?'الحمدللہ، مطمئن طالب علم، شکریہ!':(sat>=40?'ٹھیک ہے، ان شاء اللہ بہتر کریں گے!':'رائے ہو گئی، ہم بہتر کریں گے!'))+' ('+sat+'/100)';
 };
 // fill edit fields on render
 const _setProfile=setProfile;
