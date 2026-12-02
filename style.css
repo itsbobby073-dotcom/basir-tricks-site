@@ -255,3 +255,8 @@ p{margin:0 0 12px}
 .live-card{padding:16px;border:1px solid #1e293b;border-radius:14px;background:#0f172a}
 .live-card h3{font-size:16px;margin:0 0 6px}
 .live-card p{opacity:.75;margin:0 0 12px;font-size:14px}
+
+/* One-Signup open guides (auto) */
+.class-card{cursor:pointer}
+.live-open{display:inline-flex}
+.guide-body .zoom-tip{margin-top:10px;border-color:#10B98155;color:#A7F3D0}

@@ -21,48 +21,84 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   });
 }));
 
+// Open Guide — Ek Sign Up = sab guides open (koi per-class Register nahi)
+var ZOOM_TIP = 'Zoom: link sirf aapke email/WhatsApp par aayega (signed-up students ke liye) — kabhi public page par nahi hota.';
+function ensureZoomTip(body){
+  if(!body || body.querySelector('.zoom-tip')) return;
+  var zp=document.createElement('p');
+  zp.className='guide-tip zoom-tip';
+  zp.textContent=ZOOM_TIP;
+  body.appendChild(zp);
+}
+function openGuide(id, scroll){
+  var body = id && document.getElementById(id);
+  if(!body) return false;
+  ensureZoomTip(body);
+  var wasHidden = body.hidden;
+  if(wasHidden){
+    body.hidden = false;
+    document.querySelectorAll('.guide-toggle[data-guide="'+id+'"]').forEach(function(b){ b.textContent = b.textContent.replace('▾','▴'); b.setAttribute('aria-expanded','true'); });
+  }
+  if(scroll){ body.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  return true;
+}
 // Guide toggles (guides + classes)
 document.querySelectorAll('.guide-toggle').forEach(btn => {
   btn.addEventListener('click', () => {
     const body = document.getElementById(btn.dataset.guide);
     if (!body) return;
+    ensureZoomTip(body);
     const open = !body.hidden;
     body.hidden = open;
     btn.textContent = open ? btn.textContent.replace('▴','▾') : btn.textContent.replace('▾','▴');
+    btn.setAttribute('aria-expanded', String(!open));
+  });
+});
+// Live cards: Open Guide -> #classes guide auto open
+document.querySelectorAll('.live-open').forEach(a => {
+  a.addEventListener('click', (e) => {
+    var gid = a.getAttribute('data-guide') || a.getAttribute('data-scrollto');
+    if(gid && document.getElementById(gid)){
+      e.preventDefault();
+      document.getElementById('classes').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>{ openGuide(gid, true); }, 450);
+    }
+  });
+});
+// Class card click -> its guide auto open (target links/buttons par click se alag)
+document.querySelectorAll('.class-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if(e.target.closest('a,button,input,select,textarea,label')) return;
+    var tgl = card.querySelector('.guide-toggle');
+    if(tgl && tgl.dataset.guide){ openGuide(tgl.dataset.guide, true); }
   });
 });
 
-// Pre-fill register class when Register clicked
-document.querySelectorAll('.cc-btn').forEach(a => {
-  a.addEventListener('click', () => {
-    const sel = document.getElementById('rfClass');
-    if (sel && a.dataset.class) sel.value = a.dataset.class;
-    document.getElementById('regNote').textContent = 'Class chuni gayi: ' + (a.dataset.class||'') + ' — ab naam/email likh kar Confirm dabayein.';
-  });
-});
-
-// Register form → WhatsApp
+// One-time form -> WhatsApp (koi per-class select nahi; sab classes open)
 const form = document.getElementById('regForm');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('rfName').value.trim();
-  const email = document.getElementById('rfEmail').value.trim();
-  const cls = document.getElementById('rfClass').value;
-  const msg = 'Salam Basir, main ' + name + ' (' + email + ') — class registration: ' + cls + '. Zoom link bhej dein.';
-  window.open('https://wa.me/923379792073?text=' + encodeURIComponent(msg), '_blank');
-});
-document.getElementById('emailBtn').addEventListener('click', () => {
-  const name = document.getElementById('rfName').value.trim();
-  const email = document.getElementById('rfEmail').value.trim();
-  const cls = document.getElementById('rfClass').value;
-  const body = 'Name: ' + name + ' | Email: ' + email + ' | Class: ' + cls;
-  window.location.href = 'mailto:support@basirtricks.com?subject=' + encodeURIComponent('Class Registration: ' + cls) + '&body=' + encodeURIComponent(body);
-});
+if(form){
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('rfName')||{}).value || '';
+    const email = (document.getElementById('rfEmail')||{}).value || '';
+    const msg = 'Salam Basir, main ' + name.trim() + ' (' + email.trim() + ') — Zoom class updates chahiyein (all classes). Zoom link bhej dein.';
+    window.open('https://wa.me/923379792073?text=' + encodeURIComponent(msg), '_blank');
+  });
+}
+var emailBtn = document.getElementById('emailBtn');
+if(emailBtn){
+  emailBtn.addEventListener('click', () => {
+    const name = (document.getElementById('rfName')||{}).value || '';
+    const email = (document.getElementById('rfEmail')||{}).value || '';
+    const body = 'Name: ' + name.trim() + ' | Email: ' + email.trim() + ' | Zoom class updates (all classes)';
+    window.location.href = 'mailto:support@basirtricks.com?subject=' + encodeURIComponent('Zoom class updates (all classes)') + '&body=' + encodeURIComponent(body);
+  });
+}
 
 // Topics — guided answers (static, honest)
 const answers = {
   capcut: ['CapCut cut nahi lagta', 'Beat par seekh lagao → Trim ± → Speed curves سے smooth. Cut یہاں نہیں، فریم ٹائمنگ میں ہوتا ہے: Split کو 1 frame حرکت کراؤ. Guide class 01 دیکھیں.'],
-  zoom: ['Zoom link kahan hai', 'Link صرف رجسٹریشن کے بعد WhatsApp/Email میں جاتا ہے۔ Register فارم بھریں — پھر تصدیق 24 گھنٹے میں. یہ کبھی ویب سائٹ پر پوسٹ نہیں ہوگا.'],
+  zoom: ['Zoom link kahan hai', 'Link صرف Sign Up ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Ek dafa Sign Up karein — phir sab classes open, Zoom update WhatsApp/Email par milega.'],
   monetize: ['Facebook monetize kaise hoga', 'Pro mode ON → Monetization policies پڑھیں → Dashboard میں Eligibility دیکھیں → Content monetization join کریں. اصل فوٹیج ضروری ہے.'],
   music: ['Copyright free music', 'YouTube Audio Library, Pixabay, Pexels. CC BY track پر credit لازمی. Download page screenshot رکھیں.'],
   hook: ['Hook kaise likhun', '5 بنائیں: سوال / شوکنگ فیکٹ / کہانی / "غلی نہ کریں" / Curiosity gap. سب سے true اور strong چنیں.'],
@@ -130,7 +166,6 @@ function isLoggedIn(){ return !!getProfile(); }
 function closeAiDrawer(){ const d=document.getElementById('aiDrawer'); const f=document.getElementById('aiFab'); if(d) d.hidden=true; if(f) f.textContent='✦ Basir AI'; }
 function openSignupModal(){ closeAiDrawer(); const m=document.getElementById('signupModal'); if(m) m.hidden=false; }
 function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
-let pendingClass=null;
 
 if(openSignup) openSignup.addEventListener('click',()=>{
   if(getProfile()){ document.getElementById('profileEdit').hidden=false; document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
@@ -179,13 +214,11 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
     signupModal.hidden=true;
   }
   closeAiDrawer();
-  // Note sirf suMsg mein hai — ab wapis normal message set kar ke profile par scroll karo
+  // Ek Sign Up = sab open: classes par scroll karo, guide click par auto khulegi
   setTimeout(()=>{
-    document.getElementById('profile').scrollIntoView({behavior:'smooth'});
-    if(pendingClass){
-      const pr=getProfile(); if(pr && !pr.classes.includes(pendingClass)){ pr.classes.push(pendingClass); setProfile(pr); }
-      pendingClass=null;
-    }
+    var rn=document.getElementById('regNote');
+    if(rn) rn.textContent='Shukriya! Ek Sign Up ho gaya — sab 14 classes + guides open hain. Kisi bhi class par click karke guide kholein. Zoom link WhatsApp/Email par aayega.';
+    document.getElementById('classes').scrollIntoView({behavior:'smooth'});
   }, backendWebhook() ? 600 : 4600);
 });
 
@@ -193,7 +226,7 @@ function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
   if(!pr){ document.getElementById('profName').textContent='Guest'; document.getElementById('profEmail').textContent='Sign Up karne par naam yahan dikhega'; document.getElementById('profileEdit').hidden=true;
-    document.getElementById('myClasses').textContent='Abhi koi class register nahi hui — Register dabayein, phir Sign Up karein.'; return; }
+    document.getElementById('myClasses').textContent='Abhi koi Sign Up nahi — ek dafa Sign Up karein, phir sab classes open honge.'; return; }
   auth.innerHTML='<p class="cta-note">Welcome, '+pr.name+' — profile neeche edit kar sakte hain.</p>';
   document.getElementById('profName').textContent=pr.name;
   document.getElementById('profEmail').textContent=pr.email;
@@ -204,7 +237,7 @@ function renderProfile(){
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
   const mc=document.getElementById('myClasses');
-  mc.innerHTML = pr.classes.length ? pr.classes.map(c=>'• '+c).join('<br>') : 'Abhi koi class register nahi hui — Register dabayein.';
+  mc.innerHTML = '✓ Sign Up ho gaya — sab 14 classes + guides open hain. Kisi bhi class par click karke guide kholo. Zoom link email/WhatsApp par aayega.';
 }
 renderProfile();
 
@@ -223,19 +256,8 @@ document.getElementById('peFile').addEventListener('change',e=>{
 });
 document.getElementById('logout').addEventListener('click',()=>{ closeAiDrawer(); localStorage.removeItem(KEY); location.reload(); });
 
-// Gate Register buttons: require signup first
-document.querySelectorAll('.cc-btn').forEach(a=>{
-  const orig=a.getAttribute('href');
-  a.addEventListener('click',e=>{
-    const pr=getProfile();
-    if(!pr){ e.preventDefault(); pendingClass=a.dataset.class; openSignupModal();
-      document.getElementById('suMsg').textContent='Pehle Sign Up karein — phir "'+(pendingClass||'')+'" register hogi.';
-      return; }
-    if(!pr.classes.includes(a.dataset.class)){ pr.classes.push(a.dataset.class); setProfile(pr); }
-    a.setAttribute('href','#profile');
-    document.getElementById('regNote').textContent='Shukriya! "'+a.dataset.class+'" aapki My Classes mein add ho gayi. Zoom link WhatsApp/Email par aayega.';
-  });
-});
+// (Per-class Register gate khatm: ek Sign Up ke baad sab guides click par auto open hain.)
+
 
 // Profile app screen: tabs + edit/share + cover/avatar
 document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{
@@ -297,9 +319,9 @@ aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
 document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(false); });
 
 const KB=[
- {k:['capcut','cut nahi','lagta','smooth','speed'],t:'CapCut — cut/motion theek karein',a:'Split ko beat par lagayein, Speed curves (slow-fast-slow) aur Keyframes use karein. Class 01 ka Full Guide dekhein — Register ke baad practice task milega.',href:'#classes'},
- {k:['zoom','link','kahan'],t:'Zoom link kahan hai',a:'Zoom link sirf Register ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Register section se form bharien — 24 ghante mein confirm ho jayega.',href:'#register'},
- {k:['register','sign up','account'],t:'Registration kaise karein',a:'1) Sign Up modal mein naam/email/phone/password bharein. 2) Profile banayein. 3) Class par Register dabayein — My Classes mein save hogi, phir Zoom link intizar karein.',href:'#register'},
+ {k:['capcut','cut nahi','lagta','smooth','speed'],t:'CapCut — cut/motion theek karein',a:'Split ko beat par lagayein, Speed curves (slow-fast-slow) aur Keyframes use karein. Class 01 ka Full Guide dekhein — practice task guide mein hai.',href:'#classes'},
+ {k:['zoom','link','kahan'],t:'Zoom link kahan hai',a:'Zoom link sirf Sign Up ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Ek dafa Sign Up karein — phir sab classes open, Zoom update WhatsApp/Email par milega.',href:'#register'},
+ {k:['register','sign up','account'],t:'Registration kaise karein',a:'1) Ek dafa Sign Up mein naam/email/phone/password bharein. 2) Profile banayein. 3) Sab 14 classes + guides auto open — kisi par click karke guide kholein, Zoom link Email/WhatsApp par intizar karein.',href:'#register'},
  {k:['ai video','video generate','veo','runway'],t:'AI video',a:'Pehle strong still image banayein, phir image-to-video (Veo/Runway). Har prompt mein same character words rakhein. Basir AI Models section aur Class 11 dekhein.',href:'#ai-models'},
  {k:['thumbnail','click nahi','ctr'],t:'Thumbnail click barhaye',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'Copyright free music',a:'YouTube Audio Library / Pixabay / Pexels. CC BY par credit lazmi. Licence har track par parhna lazmi hai — warna strike ka khatra.',href:'#guides'},
@@ -316,7 +338,7 @@ function aiAnswer(q){
   const s=(q||'').toLowerCase();
   const hit=KB.find(e=>e.k.some(k=>s.includes(k)));
   if(hit) return hit;
-  return {t:'Samajh gaya', a:'Ye topic ke liye — Class 01 CapCut guide se shuru karein, aur Register karein taake Zoom class mein seedha poochh sakein. Agar kuch aur chahiye to WhatsApp lein: +92 337 9792073', href:'#register'};
+  return {t:'Samajh gaya', a:'Ye topic ke liye — Class 01 CapCut guide se shuru karein (ek Sign Up par sab guides open hain). Zoom sawal ho to WhatsApp lein: +92 337 9792073', href:'#register'};
 }
 function addBubble(who, text, href){
   const body=document.getElementById('aiBody');
