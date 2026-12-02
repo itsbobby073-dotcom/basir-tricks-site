@@ -358,10 +358,31 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
 });
 
 // Copy prompt buttons + guide toggles for dynamically added tool cards (existing handler covers .guide-toggle already)
-document.querySelectorAll('.copy-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const p=btn.parentElement.querySelector('.prompt-text');
-    const text=p.dataset.prompt || p.textContent;
-    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy',1600);}).catch(()=>{}); }
+// Copy buttons (static + dynamic bundle cards) — delegation
+document.addEventListener('click',(e)=>{
+  const btn=e.target.closest('.copy-btn'); if(!btn) return;
+  const p=btn.parentElement.querySelector('.prompt-text');
+  const text=p.dataset.prompt || p.textContent;
+  if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy',1600);}).catch(()=>{}); }
+});
+// Prompt bundles render + filter
+function renderBundles(which){
+  var grid=document.getElementById('bundleGrid'); if(!grid || !window.PROMPT_BUNDLES) return;
+  var html='', total=0;
+  window.PROMPT_BUNDLES.forEach(function(b){
+    if(which!=='all' && b.key!==which) return;
+    b.items.forEach(function(it){
+      total++;
+      html+='<div class="prompt-card"><h3 dir="ltr">'+it.t+'</h3><p class="prompt-text" data-prompt="'+it.p.replace(/"/g,'&quot;')+'">'+it.p+'</p><button class="btn btn-line copy-btn" dir="ltr">Copy</button></div>';
+    });
+  });
+  grid.innerHTML=html;
+  var c=document.getElementById('bundleCount'); if(c) c.textContent=total+' ready prompts (Copy dabayein)';
+}
+if(window.PROMPT_BUNDLES){ renderBundles('all'); }
+document.querySelectorAll('#bundleChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('#bundleChips .chip').forEach(function(x){x.classList.remove('active');});
+    ch.classList.add('active'); renderBundles(ch.dataset.bundle);
   });
 });

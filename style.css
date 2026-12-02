@@ -260,3 +260,7 @@ p{margin:0 0 12px}
 .class-card{cursor:pointer}
 .live-open{display:inline-flex}
 .guide-body .zoom-tip{margin-top:10px;border-color:#10B98155;color:#A7F3D0}
+
+.bundle-head{margin-top:28px}
+.bundle-head h3{font-size:20px;margin-bottom:6px}
+.bundle-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
