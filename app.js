@@ -322,6 +322,8 @@ renderProfile=function(){
   const pr=getProfile();
   if(!pr) return;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
+  var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
+  if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
 };
 // fill edit fields on render
