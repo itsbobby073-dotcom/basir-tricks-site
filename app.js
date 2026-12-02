@@ -248,7 +248,10 @@ function renderMyClasses(pr){
     var isDone=done.indexOf(c.n)>-1;
     var isCur=(!isDone && c.n===cur) || (!isDone && !done.length && i===0);
     var chip=isDone?'<span class="status-chip done">✓ Le li (Completed)</span>':(isCur?'<span class="status-chip cur">Le rahe ho (In-progress)</span>':'<span class="status-chip next">Available — loge</span>');
+    var prog=(pr.progress && typeof pr.progress[c.n]!=='undefined') ? pr.progress[c.n] : (isDone?100:(isCur?40:0));
     html+='<div class="myclass-row"><span class="mc-num">'+(i+1)+'</span><b dir="ltr">'+c.n+'</b> '+chip+
+      ' <span class="mc-prog"><span class="mc-bar"><i style="width:'+prog+'%"></i></span><b class="mc-pct" dir="ltr">'+prog+'%</b></span>'+
+      ' <input type="range" class="mc-range" min="0" max="100" value="'+prog+'" data-n="'+c.n.replace(/"/g,'&quot;')+'" dir="ltr" aria-label="Progress percent">'+
       ' <button class="btn btn-line mc-open" data-g="'+c.g+'" dir="ltr">Open Guide</button>'+
       (c.pdf?'<a class="g-link" href="pdf-guides/'+c.pdf+'" target="_blank" rel="noopener" dir="ltr">Guide PDF ↗</a>':'')+
       ' <button class="btn btn-ghost mc-done" data-n="'+c.n.replace(/"/g,'&quot;')+'" dir="ltr">'+(isDone?'Undo':'Mark Done ✓')+'</button></div>';
@@ -258,6 +261,11 @@ function renderMyClasses(pr){
   mc.querySelectorAll('.mc-open').forEach(function(b){ b.addEventListener('click',function(){
     document.getElementById('classes').scrollIntoView({behavior:'smooth'});
     setTimeout(function(){ openGuide(b.dataset.g,true); },450);
+  });});
+  mc.querySelectorAll('.mc-range').forEach(function(r){ r.addEventListener('change',function(){
+    var p=getProfile(); if(!p) return; p.progress=p.progress||{}; p.progress[r.dataset.n]=parseInt(r.value,10);
+    if(parseInt(r.value,10)>=100 && (p.classes||[]).indexOf(r.dataset.n)===-1){ p.classes=(p.classes||[]).concat([r.dataset.n]); }
+    setProfile(p);
   });});
   mc.querySelectorAll('.mc-done').forEach(function(b){ b.addEventListener('click',function(){
     var p=getProfile(); if(!p) return;
@@ -325,10 +333,20 @@ renderProfile=function(){
   var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
   if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
+  var sr=document.getElementById('satRange'), sv=document.getElementById('satVal'), sn=document.getElementById('satNote');
+  var sat=(typeof pr.satisfaction!=='undefined')?pr.satisfaction:50;
+  if(sr) sr.value=sat; if(sv) sv.textContent=sat+'%';
+  if(sn) sn.textContent=(sat>=70?'Alhamdulillah! Satisfied student — shukriya!':(sat>=40?'Theek hai — aur behtar karenge InshaAllah!':'Feedback note ho gaya — hum behtar karenge!'))+' ('+sat+'/100)';
 };
 // fill edit fields on render
 const _setProfile=setProfile;
 setProfile=function(p){ _setProfile(p); };
+
+var satRangeEl=document.getElementById('satRange');
+if(satRangeEl) satRangeEl.addEventListener('change',function(){
+  var p=getProfile(); if(!p){ alert('Pehle Sign Up karein, phir satisfaction set ho sakta hai.'); return; }
+  p.satisfaction=parseInt(satRangeEl.value,10); setProfile(p);
+});
 
 // Basir AI — Guide Assistant (local KB, honest "Guided answers")
 const aiFab=document.getElementById('aiFab');
