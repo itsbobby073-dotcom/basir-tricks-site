@@ -88,6 +88,40 @@ document.querySelectorAll('.class-card, .gcard, .model').forEach(el => {
 
 // Sign Up + Profile (local demo, no server)
 const KEY='basirProfile';
+
+// ---- Backend sync (Google Sheet Apps Script) ----
+function backendWebhook(){ try{ return (window.BASIR_BACKEND && window.BASIR_BACKEND.SHEET_WEBHOOK_URL || "").trim(); }catch(e){ return ""; } }
+function backendEnabled(){ try{ return !!(window.BASIR_BACKEND && window.BASIR_BACKEND.SYNC_ENABLED); }catch(e){ return false; } }
+function setSuMsg(txt, ok){
+  var m=document.getElementById('suMsg'); if(!m) return;
+  m.textContent=txt;
+  m.style.color= ok ? '#A7F3D0' : '#FCA5A5';
+  m.style.fontWeight='700';
+}
+async function sha256Hex(s){
+  try{
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){ return 'hash-unavailable'; }
+}
+async function syncSignupToSheet(payload){
+  const url = backendWebhook();
+  const enabled = backendEnabled();
+  if(!enabled || !url){
+    setSuMsg('Signup is device mein save ho gaya — owner Sheet sync abhi set nahi, is liye mujhe nahi dikhega. Sheet setup README dekhein.', false);
+    return {ok:false, reason:'no-webhook'};
+  }
+  try{
+    await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    setSuMsg('Signup save + Sheet sync ho gaya!', true);
+    return {ok:true};
+  }catch(err){
+    setSuMsg('Signup is device mein save ho gaya, lekin Sheet sync fail hua — README se Webhook URL check karein.', false);
+    return {ok:false, reason:'fetch-failed'};
+  }
+}
+// Guest ki IP fix karne ke liye nahi — IP inspect karein
+
 const signupModal=document.getElementById('signupModal');
 const openSignup=document.getElementById('openSignup');
 const closeSignup=document.getElementById('closeSignup');
@@ -105,27 +139,54 @@ if(openSignup) openSignup.addEventListener('click',()=>{
 if(closeSignup) closeSignup.addEventListener('click',()=> signupModal.hidden=true);
 signupModal.addEventListener('click',e=>{ if(e.target===signupModal) signupModal.hidden=true; });
 
-document.getElementById('signupForm').addEventListener('submit',e=>{
+document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   e.preventDefault();
   const pass=document.getElementById('suPass').value;
   const conf=document.getElementById('suConfirm').value;
   const msg=document.getElementById('suMsg');
-  if(pass!==conf){ msg.textContent='Password match nahi hua — dobara likhein.'; return; }
-  if(pass.length<6){ msg.textContent='Password kam se kam 6 letters ka hona chahiye.'; return; }
-  setProfile({
+  if(pass!==conf){ msg.textContent='Password match nahi hua — dobara likhein.'; msg.style.color=''; return; }
+  if(pass.length<6){ msg.textContent='Password kam se kam 6 letters ka hona chahiye.'; msg.style.color=''; return; }
+  const profile={
     name:document.getElementById('suName').value.trim(),
     email:document.getElementById('suEmail').value.trim(),
     phone:document.getElementById('suPhone').value.trim(),
     dob:document.getElementById('suDob').value,
     bio:'', img:'', classes:[]
-  });
-  signupModal.hidden=true;
-  closeAiDrawer();
-  document.getElementById('profile').scrollIntoView({behavior:'smooth'});
-  if(pendingClass){
-    const pr=getProfile(); pr.classes.push(pendingClass); setProfile(pr);
-    pendingClass=null;
+  };
+  // Password kabhi plain save nahi karte — sirf SHA-256 hash rakhen (demo ke liye)
+  profile.passHash = await sha256Hex(pass);
+  profile.createdAt = new Date().toISOString();
+  setProfile(profile);
+  // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
+  const syncPayload={
+    event:'signup',
+    name:profile.name,
+    email:profile.email,
+    phone:profile.phone,
+    dob:profile.dob,
+    createdAt:profile.createdAt,
+    source: location.href
+  };
+  const syncRes = await syncSignupToSheet(syncPayload);
+  // Modal band tab karna hai — lekin agar webhook missing hai to pehle note dikhao
+  if(!syncRes.ok && backendWebhook()){
+    // webhook hai lekin fail — phir bhi profile page par jao
+    signupModal.hidden=true;
+  } else if(!backendWebhook()){
+    // Owner sync nahi, to note modal mein hai — thori der mein band karo
+    setTimeout(()=>{ signupModal.hidden=true; }, 4500);
+  } else {
+    signupModal.hidden=true;
   }
+  closeAiDrawer();
+  // Note sirf suMsg mein hai — ab wapis normal message set kar ke profile par scroll karo
+  setTimeout(()=>{
+    document.getElementById('profile').scrollIntoView({behavior:'smooth'});
+    if(pendingClass){
+      const pr=getProfile(); if(pr && !pr.classes.includes(pendingClass)){ pr.classes.push(pendingClass); setProfile(pr); }
+      pendingClass=null;
+    }
+  }, backendWebhook() ? 600 : 4600);
 });
 
 function renderProfile(){

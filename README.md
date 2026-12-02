@@ -171,3 +171,36 @@ Har class weekly 1 session (60–90 min), order: CapCut → Vlogging → Motion 
 - Basir AI **rule-based guided answers** dega (static GitHub Pages) — asl live LLM ke liye Vercel server function + Gemini key chahiye (upar "Basir AI" section dekhein).
 - Google ranking/indexing mein 3–14 din lag sakte hain — Search Console submit ke baad sabr rakhein.
 
+
+---
+
+## Signup Backend Setup (Free — Google Sheet Sync)
+
+**Abhi ka status (2 Dec 2026 push):**
+- Site ab `config.js` mein `SHEET_WEBHOOK_URL` dekhti hai.
+- Agar URL khali hai → signup sirf usi phone/browser ke `localStorage` mein save hota hai, owner ko nahi dikhega. UI mein saf note aata hai: "Signup is device mein save ho gaya — owner Sheet sync abhi set nahi."
+- Password kabhi plain save nahi hota. Ab site password ka SHA-256 hash rakhti hai, aur Sheet mein password bhejti hi nahi — sirf naam/email/phone/dob/time.
+
+**Owner ko 5 min mein Sheets sync lagane ke liye (Urdu steps):**
+
+1. drive.google.com → New → Google Sheet → naam do: `Basir Tricks Signups`
+2. Sheet kholo → upar menu **Extensions → Apps Script**
+3. Editor mein jo code hai usay mitakar repo ki `apps-script/Code.gs` file ka poora code paste karo → Save (Ctrl+S)
+4. Upar **Deploy → New deployment → Web app** select karo
+   - Description: `Basir Tricks Signup`
+   - Execute as: **Me**
+   - Who has access: **Anyone** (yeh zaroori hai, warna bahar wale logon ka signup nahi jayega)
+5. Deploy dabao → Authorize → apna Gmail (itsbobby073@gmail.com) select karo → Advanced → Go to project (unsafe) → Allow
+6. Jo URL mile (aakhir mein `/exec` hoga) usay copy karo. Woh aisa hoga:
+   `https://script.google.com/macros/s/AKfyc.../exec`
+7. GitHub repo mein `config.js` kholo → `SHEET_WEBHOOK_URL: ""` ki jagah woh URL paste karo → Commit + Push
+8. Live site par Sign Up test karo → Sheet mein naya row aana chahiye (Time, Event, Name, Email, Phone, DOB, Class, Source)
+
+**Kaise check karein kis ne signup kiya:**
+- Google Sheet kholo — har signup ek nayi row hai.
+- Wabi (Main) bhi usi Sheet ko Gmail/Drive se parh kar bata sakta hai ke kaun kab aaya — Basir bas mujhe Sheet ka naam/link de de ga (private rakhein, public link mat banayein).
+
+**Supabase/Firebase zaroori nahi abhi:**
+- Upar wala Sheet sync free aur kaafi hai. Agar baad mein 100+ students aur login/logout/email verification chahiye ho to phir Supabase Auth lagayenge — uske liye alag free Supabase project chahiye hoga, README ke upar wale checklist se.
+
+**Note:** GitHub Pages sirf static files serve karta hai — server code khud nahi chalata. Is liye Sheet sync ke liye yeh Apps Script webhook best free rasta hai.
