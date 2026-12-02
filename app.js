@@ -320,8 +320,9 @@ if(editToggle) editToggle.addEventListener('click',()=>{
   const pe=document.getElementById('profileEdit'); pe.hidden=!pe.hidden;
 });
 document.getElementById('shareBtn').addEventListener('click',()=>{
-  if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:location.href}).catch(()=>{}); }
-  else { navigator.clipboard && navigator.clipboard.writeText(location.href); alert('Link copy ho gaya!'); }
+  var pubUrl=location.href.split('#')[0]+'#profile';
+  if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:pubUrl}).catch(()=>{}); }
+  else { navigator.clipboard && navigator.clipboard.writeText(pubUrl); alert('Public profile link copy ho gaya!'); }
 });
 // (Cover photo removed — sirf gol/circular profile picture hai, user ki instruction par.)
 const _renderProfile=renderProfile;
@@ -330,6 +331,7 @@ renderProfile=function(){
   const pr=getProfile();
   if(!pr) return;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
+  var hh=document.getElementById('headerHi'); if(hh){ var fn=(pr.name||'').trim().split(' ')[0]; hh.textContent=fn?('Hi, '+fn):''; hh.style.display=fn?'inline':'none'; }
   var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
   if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
