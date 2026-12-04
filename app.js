@@ -423,6 +423,7 @@ function setAiDrawer(open){
   var sm=document.getElementById('signupModal');
   if(open && sm && !sm.hidden){ aiDrawer.hidden=true; if(aiFab) aiFab.textContent='✦ Basir AI'; return; }
   aiDrawer.hidden=!open;
+  if(!open){ try{ aiVoiceCleanup(); }catch(e){} }
   if(aiFab) aiFab.textContent=open?'✕ Close':'✦ Basir AI';
 }
 aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
@@ -473,8 +474,15 @@ function addBubble(who, text, href){
   const body=document.getElementById('aiBody');
   const d=document.createElement('div'); d.className='bubble '+who; d.textContent=text; body.appendChild(d);
   if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ Guide kholein'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
+  if(who==='tab'){
+    var rb=document.createElement('button'); rb.type='button'; rb.className='ai-replay'; rb.textContent='🔊 Sunen'; rb.setAttribute('aria-label','Voice mein sunen'); rb.title='Voice mein sunen';
+    rb.addEventListener('click',function(){ aiSpeakText(text); });
+    body.appendChild(rb);
+    if(aiSpeakOn) aiSpeakText(text);
+  }
   body.scrollTop=body.scrollHeight;
 }
+function aiRespond(q){ aiTyping(true); setTimeout(function(){ aiTyping(false); const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href); }, 650); }
 document.querySelectorAll('#aiTopics button').forEach(b=>b.addEventListener('click',()=>{
   addBubble('me', b.dataset.q);
   const r=aiAnswer(b.dataset.q); addBubble('tab', r.t+': '+r.a, r.href);
@@ -551,14 +559,148 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
     var extra=(names?('File mil gayi: '+names+'. '):'')+(link?('Link mil gaya: '+link+' . '):'');
     addBubble('tab', extra+'Ye abhi sirf confirm hai — asal AI analysis (picture/video/link parhna) ke liye secure server key chahiye, jo abhi frontend mein nahi hai. Text wala sawal ho to likhein, main guide karunga.');
   }
-  if(q){
-    aiTyping(true);
-    setTimeout(function(){
-      aiTyping(false);
-      const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
-    }, 650);
-  }
+  if(q){ aiRespond(q); }
   document.getElementById('aiText').value='';
+});
+
+
+// Basir AI — Voice (browser Web Speech APIs only, koi server/API key nahi).
+// Mic: bolna -> transcript + voice-note (MediaRecorder audio, bubble mein play).
+// Speaker: Basir AI ke local guided answers SpeechSynthesis se bol kar sunata hai.
+// Honest limit: ye browser ki built-in voice hai — asal AI analysis ka dawa nahi;
+// sirf local guided answers voice mein bolenge. Support na ho to button disabled + hint.
+var aiSpeakOn=true;
+var aiRecLang='en-PK'; // 'EN' -> en-PK (fallback en-US), 'UR' -> ur-PK
+var aiSR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var aiTtsOK=('speechSynthesis' in window);
+var aiMicOK=!!(aiSR||(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia));
+var aiMicBtn=document.getElementById('aiMicBtn'), aiSpeakBtn=document.getElementById('aiSpeakBtn'),
+    aiSpeakHead=document.getElementById('aiSpeakHead'), aiVoiceBar=document.getElementById('aiVoiceBar'),
+    aiVoiceHint=document.getElementById('aiVoiceHint'), aiRecTime=document.getElementById('aiRecTime'),
+    aiLangBtn=document.getElementById('aiLangBtn'), aiRecCancel=document.getElementById('aiRecCancel'),
+    aiRecSend=document.getElementById('aiRecSend');
+function aiPickVoice(){
+  if(!aiTtsOK) return null;
+  var vs=[]; try{ vs=window.speechSynthesis.getVoices()||[]; }catch(e){}
+  if(!vs.length) return null;
+  var female=/female|zira|samantha|victoria|karen|moira|fiona|veena|susan|catherine|serena|aria|jenny|google us english/i;
+  function f(list){ return list.filter(function(v){ return female.test(v.name||''); }); }
+  var ur=vs.filter(function(v){ return /^ur/i.test(v.lang||''); });
+  if(ur.length){ var fu=f(ur); return fu[0]||ur[0]; }
+  var ff=f(vs); if(ff.length) return ff[0];
+  var en=vs.filter(function(v){ return /^en/i.test(v.lang||''); });
+  return en[0]||vs[0];
+}
+function aiSpeakText(text){
+  if(!aiTtsOK||!text) return;
+  try{
+    window.speechSynthesis.cancel();
+    var clean=String(text).replace(/\s+/g,' ').trim().slice(0,600);
+    if(!clean) return;
+    var u=new SpeechSynthesisUtterance(clean);
+    var v=aiPickVoice();
+    if(v){ u.voice=v; u.lang=v.lang||'en-PK'; }
+    else u.lang=/[\u0600-\u06FF]/.test(clean)?'ur-PK':'en-PK';
+    u.rate=1; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function aiSpeakUI(){
+  [aiSpeakBtn,aiSpeakHead].forEach(function(btn){
+    if(!btn) return;
+    btn.textContent=aiSpeakOn?'🔊':'🔇';
+    btn.classList.toggle('on',aiSpeakOn);
+    btn.setAttribute('aria-pressed',aiSpeakOn?'true':'false');
+    btn.title=aiSpeakOn?'Voice replies ON — tap to mute':'Voice replies OFF — tap to speak';
+  });
+}
+function aiToggleSpeak(){
+  aiSpeakOn=!aiSpeakOn;
+  if(!aiSpeakOn&&aiTtsOK){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  aiSpeakUI();
+}
+if(aiSpeakBtn) aiSpeakBtn.addEventListener('click',aiToggleSpeak);
+if(aiSpeakHead) aiSpeakHead.addEventListener('click',aiToggleSpeak);
+if(!aiTtsOK){ [aiSpeakBtn,aiSpeakHead].forEach(function(b){ if(b){ b.disabled=true; b.title='Is browser mein voice support nahi'; b.textContent='🔇'; b.classList.remove('on'); } }); }
+if(!aiMicOK){
+  if(aiMicBtn){ aiMicBtn.disabled=true; aiMicBtn.title='Is browser mein voice support nahi'; }
+  if(aiVoiceHint) aiVoiceHint.hidden=false;
+}
+aiSpeakUI();
+var aiRec={active:false,rec:null,chunks:[],stream:null,sr:null,transcript:'',timer:null,secs:0,cancelled:false};
+function aiFmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function aiRecUI(on){
+  if(aiVoiceBar) aiVoiceBar.hidden=!on;
+  if(aiMicBtn){ aiMicBtn.classList.toggle('rec',on); aiMicBtn.textContent=on?'⏹':'🎙'; aiMicBtn.setAttribute('aria-pressed',on?'true':'false'); }
+}
+async function aiStartRec(){
+  if(aiRec.active) return;
+  aiRec={active:true,rec:null,chunks:[],stream:null,sr:null,transcript:'',timer:null,secs:0,cancelled:false};
+  aiRecUI(true);
+  if(aiLangBtn) aiLangBtn.textContent=(aiRecLang==='ur-PK')?'UR':'EN';
+  if(aiRecTime) aiRecTime.textContent='0:00';
+  if(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    try{
+      aiRec.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      var mime='';
+      ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].forEach(function(m){ if(!mime&&window.MediaRecorder.isTypeSupported(m)) mime=m; });
+      aiRec.rec=new MediaRecorder(aiRec.stream,mime?{mimeType:mime}:undefined);
+      aiRec.rec.ondataavailable=function(e){ if(e.data&&e.data.size) aiRec.chunks.push(e.data); };
+      aiRec.rec.start();
+    }catch(e){
+      aiRec.stream=null; aiRec.rec=null;
+      if(!aiSR){ aiRec.active=false; aiRecUI(false); addBubble('tab','Mic permission nahi mili — browser settings mein mic allow karein, phir dobara try karein.'); return; }
+    }
+  }
+  if(aiSR){
+    try{
+      var r=new aiSR();
+      r.lang=aiRecLang; r.interimResults=true; r.continuous=true; r.maxAlternatives=1;
+      r.onresult=function(ev){
+        var fin='',inter='';
+        for(var i=0;i<ev.results.length;i++){ var t=ev.results[i][0].transcript; if(ev.results[i].isFinal) fin+=t; else inter+=t; }
+        aiRec.transcript=(fin||inter).trim();
+      };
+      r.onend=function(){ if(aiRec.active&&aiRec.sr===r){ try{ r.start(); }catch(e){} } };
+      aiRec.sr=r; r.start();
+    }catch(e){ aiRec.sr=null; }
+  }
+  if(!aiRec.rec&&!aiRec.sr){ aiRec.active=false; aiRecUI(false); addBubble('tab','Voice is waqt start nahi ho payi — dobara try karein.'); return; }
+  aiRec.timer=setInterval(function(){ aiRec.secs++; if(aiRecTime) aiRecTime.textContent=aiFmt(aiRec.secs); if(aiRec.secs>=60) aiStopRec(true); },1000);
+}
+function aiStopRec(send){
+  if(!aiRec.active) return;
+  aiRec.active=false; aiRec.cancelled=!send;
+  if(aiRec.timer) clearInterval(aiRec.timer);
+  if(aiRec.sr){ var sr=aiRec.sr; aiRec.sr=null; try{ sr.onend=null; sr.stop(); }catch(e){} }
+  var done=function(blobUrl){
+    aiRecUI(false);
+    if(aiRec.cancelled){ if(blobUrl){ try{ URL.revokeObjectURL(blobUrl); }catch(e){} } return; }
+    var transcript=(aiRec.transcript||'').trim(), dur=aiRec.secs, body=document.getElementById('aiBody');
+    if(blobUrl&&body){
+      var mb=document.createElement('div'); mb.className='bubble me ai-voice-msg';
+      var au=document.createElement('audio'); au.src=blobUrl; au.controls=true; mb.appendChild(au);
+      var cap=document.createElement('span'); cap.className='ai-voice-cap'; cap.textContent='🎙 Voice · '+aiFmt(dur); mb.appendChild(cap);
+      body.appendChild(mb); body.scrollTop=body.scrollHeight;
+    }
+    if(transcript){ addBubble('me',transcript); aiRespond(transcript); }
+    else if(blobUrl){ addBubble('tab','Voice message mil gaya ('+aiFmt(dur)+') — is browser mein bolna text mein nahi badla. Text mein bhi likhein taake main guide karun.'); }
+  };
+  if(aiRec.stream){ aiRec.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); aiRec.stream=null; }
+  if(aiRec.rec&&aiRec.rec.state!=='inactive'){
+    var keep=aiRec;
+    aiRec.rec.onstop=function(){ var blob=new Blob(keep.chunks,{type:(keep.rec&&keep.rec.mimeType)||'audio/webm'}); done(URL.createObjectURL(blob)); };
+    try{ aiRec.rec.stop(); }catch(e){ done(null); }
+  } else done(null);
+}
+function aiVoiceCleanup(){ if(aiRec.active) aiStopRec(false); if(aiTtsOK){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+if(aiMicBtn) aiMicBtn.addEventListener('click',function(){ if(aiRec.active) aiStopRec(true); else aiStartRec(); });
+if(aiRecCancel) aiRecCancel.addEventListener('click',function(){ aiStopRec(false); });
+if(aiRecSend) aiRecSend.addEventListener('click',function(){ aiStopRec(true); });
+if(aiLangBtn) aiLangBtn.addEventListener('click',function(){
+  aiRecLang=(aiRecLang==='ur-PK')?'en-PK':'ur-PK';
+  aiLangBtn.textContent=(aiRecLang==='ur-PK')?'UR':'EN';
+  aiLangBtn.title='Bolne ki language: '+(aiRecLang==='ur-PK'?'Urdu':'English')+' (agle voice note se lagu)';
 });
 
 // Basir AI Add sheet — Camera / All Photos / Create video-image-widget-poll / Attach file

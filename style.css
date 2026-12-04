@@ -589,3 +589,24 @@ html,body{max-width:100%;overflow-x:hidden}
   .p-stats{margin-left:0;gap:14px}
   .p-btns .btn{flex:1}
 }
+
+/* Basir AI — Voice (mic + speaker + voice-note recording bar) */
+.ai-input .ai-voice-btn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;line-height:1;padding:0;cursor:pointer}
+.ai-input .ai-voice-btn.on{background:linear-gradient(135deg,#E879F9,#A855F7);color:#fff;border-color:transparent}
+.ai-input .ai-voice-btn.rec{background:#DC2626;color:#fff;border-color:transparent;animation:aiBlink 1s infinite}
+.ai-input .ai-voice-btn:disabled{opacity:.35;cursor:not-allowed}
+.ai-head .ai-head-speak{margin-inline-start:auto}
+.ai-head .ai-head-speak.on{border-color:#E879F9;color:#E879F9}
+.ai-head .ai-head-speak:disabled{opacity:.35;cursor:not-allowed}
+.ai-voice-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:rgba(220,38,38,.08)}
+.ai-rec-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#EF4444;animation:aiBlink 1s infinite}
+.ai-rec-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px}
+.ai-rec-label{flex:1;font-size:12px;color:var(--muted)}
+.ai-lang-btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.ai-rec-cancel{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.ai-rec-send{border:0;background:linear-gradient(135deg,#E879F9,#A855F7);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.ai-voice-hint{padding:6px 12px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.ai-replay{align-self:flex-start;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;margin-top:-4px}
+.ai-voice-msg{display:flex;flex-direction:column;gap:6px}
+.ai-voice-msg audio{max-width:220px}
+.ai-voice-cap{font-size:11px;opacity:.8}

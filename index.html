@@ -753,7 +753,7 @@
 <!-- Basir AI — Guide Assistant (floating button + drawer) -->
 <button id="aiFab" dir="ltr">✦ Basir AI</button>
 <div class="ai-drawer" id="aiDrawer" hidden>
-  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button id="aiClose" aria-label="Close chat">✕</button></div>
+  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button type="button" class="ai-head-speak on" id="aiSpeakHead" aria-label="Voice replies on/off" title="Voice replies on/off" aria-pressed="true">🔊</button><button id="aiClose" aria-label="Close chat">✕</button></div>
   <div class="ai-body" id="aiBody">
     <div class="bubble tab">Salam! Problem ka topic chunein ya likhein — main guide karunga. Picture, video, file ya link bhej sakte hain.</div>
   </div>
@@ -772,8 +772,19 @@
   </div>
   <div class="ai-preview" id="aiPreview" hidden></div>
   <div class="ai-typing" id="aiTyping" hidden><span></span><span></span><span></span><small dir="ltr">Typing…</small></div>
+  <div class="ai-voice-bar" id="aiVoiceBar" hidden>
+    <span class="ai-rec-dot" aria-hidden="true"></span>
+    <span class="ai-rec-time" id="aiRecTime">0:00</span>
+    <span class="ai-rec-label" dir="ltr">Recording… bolen</span>
+    <button type="button" id="aiLangBtn" class="ai-lang-btn" title="Bolne ki language (EN/UR)" aria-label="Recognition language">EN</button>
+    <button type="button" id="aiRecCancel" class="ai-rec-cancel">Cancel</button>
+    <button type="button" id="aiRecSend" class="ai-rec-send">Send ✓</button>
+  </div>
+  <div class="ai-voice-hint" id="aiVoiceHint" hidden dir="ltr">Is browser mein voice support nahi — text chat use karein.</div>
   <form class="ai-input" id="aiForm">
     <button type="button" class="ai-attach" id="aiAttachBtn" aria-label="Attach picture, video or file" title="Attach picture, video or file">+</button>
+    <button type="button" class="ai-voice-btn" id="aiMicBtn" aria-label="Voice message (mic)" title="Voice message (mic)">🎙</button>
+    <button type="button" class="ai-voice-btn on" id="aiSpeakBtn" aria-label="Voice replies on/off" title="Voice replies on/off" aria-pressed="true">🔊</button>
     <input type="file" id="aiFile" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.doc,.docx" multiple hidden>
     <textarea id="aiText" rows="1" placeholder="Problem likhein… ya link paste karein"></textarea>
     <button dir="ltr">Send</button>
