@@ -752,7 +752,14 @@
     <button data-q="premiere davinci after effects">Premiere/DaVinci</button>
     <button data-q="chatgpt claude gemini">ChatGPT/Claude/Gemini</button>
   </div>
-  <form class="ai-input" id="aiForm"><input id="aiText" placeholder="Problem likhein…"><button dir="ltr">Send</button></form>
+  <div class="ai-preview" id="aiPreview" hidden></div>
+  <div class="ai-typing" id="aiTyping" hidden><span></span><span></span><span></span><small dir="ltr">Typing…</small></div>
+  <form class="ai-input" id="aiForm">
+    <button type="button" class="ai-attach" id="aiAttachBtn" aria-label="Attach picture, video or file" title="Attach picture, video or file">+</button>
+    <input type="file" id="aiFile" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.doc,.docx" multiple hidden>
+    <input id="aiText" placeholder="Problem likhein… ya link paste karein">
+    <button dir="ltr">Send</button>
+  </form>
 </div>
 <nav class="app-nav" dir="ltr" aria-label="App">
   <a href="#top"><span aria-hidden="true">🏠</span><small>Home</small></a>

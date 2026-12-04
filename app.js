@@ -434,10 +434,75 @@ document.querySelectorAll('#aiTopics button').forEach(b=>b.addEventListener('cli
   addBubble('me', b.dataset.q);
   const r=aiAnswer(b.dataset.q); addBubble('tab', r.t+': '+r.a, r.href);
 }));
+// Basir AI — Wabi-style chat UI: attach (picture/video/audio/file) + link paste.
+// Honest limit: attachments are only confirmed by name/type here. Real AI
+// analysis of pictures/videos needs a secure server key (not in frontend).
+var aiPending=[]; // {name, kind, size, url}
+var aiLink='';
+function aiSize(n){ if(n<1024) return n+' B'; if(n<1048576) return Math.round(n/1024)+' KB'; return (n/1048576).toFixed(1)+' MB'; }
+function aiKind(f){ if(f.type.indexOf('image/')===0) return 'image'; if(f.type.indexOf('video/')===0) return 'video'; if(f.type.indexOf('audio/')===0) return 'audio'; return 'file'; }
+function aiRenderPreview(){
+  var box=document.getElementById('aiPreview'); if(!box) return;
+  box.innerHTML=''; box.hidden = !(aiPending.length || aiLink);
+  aiPending.forEach(function(a,i){
+    var chip=document.createElement('span'); chip.className='ai-chip';
+    if(a.kind==='image'){ var im=document.createElement('img'); im.src=a.url; im.alt=''; chip.appendChild(im); }
+    else if(a.kind==='video'){ var v=document.createElement('video'); v.src=a.url; v.muted=true; chip.appendChild(v); }
+    else { var ic=document.createElement('span'); ic.className='ai-ic'; ic.textContent=a.kind==='audio'?'🎵':'📄'; chip.appendChild(ic); }
+    var tx=document.createElement('span'); tx.textContent=a.name+' · '+aiSize(a.size); chip.appendChild(tx);
+    var rm=document.createElement('button'); rm.type='button'; rm.textContent='✕'; rm.setAttribute('aria-label','Remove attachment');
+    rm.addEventListener('click',function(){ try{URL.revokeObjectURL(a.url);}catch(e){} aiPending.splice(i,1); aiRenderPreview(); });
+    chip.appendChild(rm); box.appendChild(chip);
+  });
+  if(aiLink){
+    var host='link'; try{ host=new URL(aiLink).hostname; }catch(e){}
+    var lc=document.createElement('span'); lc.className='ai-chip ai-link-chip';
+    var li=document.createElement('span'); li.textContent='🔗 '+host; lc.appendChild(li);
+    var lr=document.createElement('button'); lr.type='button'; lr.textContent='✕'; lr.setAttribute('aria-label','Remove link');
+    lr.addEventListener('click',function(){ aiLink=''; var t=document.getElementById('aiText'); if(t) t.value=t.value.replace(/https?:\/\/\S+/,'').trim(); aiRenderPreview(); });
+    lc.appendChild(lr); box.appendChild(lc);
+  }
+}
+function aiScanLink(){
+  var t=document.getElementById('aiText'); if(!t) return;
+  var m=t.value.match(/https?:\/\/[^\s]+/);
+  var nl=m?m[0]:'';
+  if(nl!==aiLink){ aiLink=nl; aiRenderPreview(); }
+}
+var aiAttachBtn=document.getElementById('aiAttachBtn'), aiFile=document.getElementById('aiFile');
+if(aiAttachBtn && aiFile){
+  aiAttachBtn.addEventListener('click',function(){ aiFile.click(); });
+  aiFile.addEventListener('change',function(){
+    Array.prototype.forEach.call(aiFile.files,function(f){
+      aiPending.push({name:f.name, kind:aiKind(f), size:f.size, url:URL.createObjectURL(f)});
+    });
+    aiFile.value=''; aiRenderPreview();
+  });
+}
+var aiTextEl=document.getElementById('aiText');
+if(aiTextEl) aiTextEl.addEventListener('input', aiScanLink);
+function aiTyping(show){ var t=document.getElementById('aiTyping'); if(t) t.hidden=!show; var b=document.getElementById('aiBody'); if(b) b.scrollTop=b.scrollHeight; }
 document.getElementById('aiForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const q=document.getElementById('aiText').value.trim(); if(!q) return;
-  addBubble('me', q); const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
+  const q=document.getElementById('aiText').value.trim();
+  if(!q && !aiPending.length && !aiLink) return;
+  var files=aiPending.slice(); var link=aiLink;
+  aiPending.forEach(function(a){ try{URL.revokeObjectURL(a.url);}catch(err){} });
+  aiPending=[]; aiLink=''; aiRenderPreview();
+  var label=q||'(attachment)';
+  addBubble('me', label);
+  if(files.length || link){
+    var names=files.map(function(a){ return a.name+' ('+a.kind+', '+aiSize(a.size)+')'; }).join(', ');
+    var extra=(names?('File mil gayi: '+names+'. '):'')+(link?('Link mil gaya: '+link+' . '):'');
+    addBubble('tab', extra+'Ye abhi sirf confirm hai — asal AI analysis (picture/video/link parhna) ke liye secure server key chahiye, jo abhi frontend mein nahi hai. Text wala sawal ho to likhein, main guide karunga.');
+  }
+  if(q){
+    aiTyping(true);
+    setTimeout(function(){
+      aiTyping(false);
+      const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
+    }, 650);
+  }
   document.getElementById('aiText').value='';
 });
 
