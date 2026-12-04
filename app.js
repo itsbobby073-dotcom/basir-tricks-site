@@ -195,24 +195,24 @@ function ensureXP(pr,a){
   return a;
 }
 function fmtXP(n){
-  if(n>=1000){ var v=(n/1000); return (Math.round(v*10)/10).toString().replace('.0','')+'K XP'; }
-  return n+' XP';
+  if(n>=1000){ var v=(n/1000); return (Math.round(v*10)/10).toString().replace('.0','')+'K ایکسپی'; }
+  return n+' ایکسپی';
 }
 function levelForXP(xp){
-  if(xp>=3000) return 'Level 4 Pro';
-  if(xp>=1500) return 'Level 3 Creator';
-  if(xp>=500) return 'Level 2 Learner';
-  return 'Level 1 Beginner';
+  if(xp>=3000) return 'لیول 4 ماہر';
+  if(xp>=1500) return 'لیول 3 تخلیق کار';
+  if(xp>=500) return 'لیول 2 سیکھنے والا';
+  return 'لیول 1 نیا سیکھنے والا';
 }
 function computeStats(pr){
-  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'Level 1 Beginner', days:[]};
+  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'لیول 1 نیا سیکھنے والا', days:[]};
   var a=touchActivity(); ensureXP(pr,a); a=getActivity();
   var done=(pr.classes||[]).length;
   var xp=a.xp||0;
   return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), days:a.days||[]};
 }
 function levelInfo(xp){
-  var steps=[{at:0,name:'Level 1 Beginner'},{at:500,name:'Level 2 Learner'},{at:1500,name:'Level 3 Creator'},{at:3000,name:'Level 4 Pro'}];
+  var steps=[{at:0,name:'لیول 1 نیا سیکھنے والا'},{at:500,name:'لیول 2 سیکھنے والا'},{at:1500,name:'لیول 3 تخلیق کار'},{at:3000,name:'لیول 4 ماہر'}];
   var i=0; for(var k=0;k<steps.length;k++){ if(xp>=steps[k].at) i=k; }
   var cur=steps[i].at, next=(i+1<steps.length)?steps[i+1].at:null;
   var pct= next? Math.max(0,Math.min(1,(xp-cur)/(next-cur))) : 1;
@@ -495,18 +495,28 @@ if(aiDrawer) aiDrawer.hidden=true;
 function setAiDrawer(open){
   if(!aiDrawer) return;
   // Basir AI guest bhi khol sakta hai — koi login gate nahi.
-  // Sign Up modal khula ho to drawer uske upar kabhi nahi aayega.
+  // PHONE FIX: agar Sign Up modal khula ho to use band karke drawer kholo,
+  // kabhi aise return nahi karna ke tap bekaar jaaye.
   var sm=document.getElementById('signupModal');
-  if(open && sm && !sm.hidden){ aiDrawer.hidden=true; if(aiFab) aiFab.textContent='✦ Basir AI'; return; }
+  if(open && sm && !sm.hidden){ sm.hidden=true; try{ sm.style.display='none'; }catch(e){} }
   aiDrawer.hidden=!open;
   if(!open){ try{ aiVoiceCleanup(); }catch(e){} }
-  else { try{ aiRefreshView(); }catch(e){} }
+  else { try{ aiRefreshView(); }catch(e){} try{ var t=document.getElementById('aiText'); }catch(e){} }
   if(aiFab) aiFab.textContent=open?'✕ Close':'✦ Basir AI';
 }
-aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
-// App v2: bottom nav Basir AI -> same login-gated drawer path
+function toggleBasirAI(){ if(!aiDrawer) return; setAiDrawer(aiDrawer.hidden); }
+try{ window.openBasirAI=function(){ setAiDrawer(true); }; window.toggleBasirAI=toggleBasirAI; }catch(e){}
+function _bindAI(el){
+  if(!el || el.__ai_bound) return; el.__ai_bound=true;
+  el.style.pointerEvents='auto'; el.style.touchAction='manipulation'; el.style.webkitTapHighlightColor='transparent';
+  el.addEventListener('click',function(ev){ try{ ev.preventDefault(); ev.stopPropagation(); }catch(e){} toggleBasirAI(); },true);
+  el.addEventListener('touchend',function(){}, {passive:true});
+}
+if(aiFab) _bindAI(aiFab);
 var aiNavBtn=document.getElementById('aiNavBtn');
-if(aiNavBtn) aiNavBtn.addEventListener('click',function(){ setAiDrawer(aiDrawer ? aiDrawer.hidden : true); });
+if(aiNavBtn) _bindAI(aiNavBtn);
+// PHONE FIX backup: DOMContentLoaded par dobara bind (agar script jaldi chala ho to)
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ var f=document.getElementById('aiFab'); if(f) _bindAI(f); var n=document.getElementById('aiNavBtn'); if(n) _bindAI(n); }); }
 // App v2: Discover swipe carousel dots + arrows
 (function(){
   var track=document.getElementById('discoverTrack'); if(!track) return;
@@ -1153,31 +1163,31 @@ function renderLeaderboard(){
   rows.sort(function(p,q){ return q.xp-p.xp; });
   var h='';
   rows.forEach(function(r,i){
-    h+='<div class="lb-row'+(r.me?' me':'')+'"><span class="lb-pos">#'+(i+1)+'</span><span class="lb-xp">'+r.xp+' XP</span>'+(r.me?'<span class="lb-you-tag">Tum</span>':'')+'</div>';
+    h+='<div class="lb-row'+(r.me?' me':'')+'"><span class="lb-pos">#'+(i+1)+'</span><span class="lb-xp">'+r.xp+' ایکسپی</span>'+(r.me?'<span class="lb-you-tag">تم</span>':'')+'</div>';
   });
   lbList.innerHTML=h;
-  function pod(id,idx){ var el=document.getElementById(id); if(el) el.textContent=(rows[idx]?rows[idx].xp:0)+' XP'; }
+  function pod(id,idx){ var el=document.getElementById(id); if(el) el.textContent=(rows[idx]?rows[idx].xp:0)+' ایکسپی'; }
   pod('pod1XP',0); pod('pod2XP',1); pod('pod3XP',2);
-  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='ہفتے کا آغاز: '+weekKeyOf()+' (Monday Reset)';
+  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='ہفتے کا آغاز: '+weekKeyOf()+' (پیر سے نیا رینک)';
   var yr=document.getElementById('lbYouRank'), yx=document.getElementById('lbYouXP');
-  if(yr) yr.textContent= pr? ('تم — Rank #'+weeklyRank()) : 'Guest — Sign Up کرو';
-  if(yx) yx.textContent= wx+' XP اس ہفتے';
+  if(yr) yr.textContent= pr? ('تم — رینک #'+weeklyRank()) : 'مہمان — سائن اپ کرو';
+  if(yx) yx.textContent= wx+' ایکسپی اس ہفتے';
   var wl=document.getElementById('wallList');
   if(wl){
     var wall=a.winnersWall||[];
     if(!wall.length) wl.innerHTML='<p class="wall-empty">ابھی کوئی پرانا Winner نہیں — پہلا Winner اس ہفتے بنے گا!</p>';
     else wl.innerHTML=wall.slice().reverse().map(function(w){
-      return '<div class="wall-row"><b>'+w.week+'</b><span>1st '+w.top3[0]+' XP · 2nd '+w.top3[1]+' XP · 3rd '+w.top3[2]+' XP</span></div>';
+      return '<div class="wall-row"><b>'+w.week+'</b><span>پہلا '+w.top3[0]+' ایکسپی · دوسرا '+w.top3[1]+' ایکسپی · تیسرا '+w.top3[2]+' ایکسپی</span></div>';
     }).join('');
   }
   try{ renderBoard({xp:wx}, weeklyRank()); }catch(e){}
   try{ var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+weeklyRank(); }catch(e){}
 }
 var REWARDS=[
-  {id:'free-guide', t:'Free Guide Gift', d:'ایک Top Guide Unlock', cost:500, link:'pdf-guides/editing-capcut.pdf'},
-  {id:'prompt-pack', t:'Prompt Pack', d:'100+ تیار Prompts', cost:800, link:'#prompts'},
-  {id:'template-pack', t:'Template Pack', d:'Reels Templates کا سیٹ', cost:1000, link:'#guides'},
-  {id:'pro-badge', t:'Pro Badge', d:'Profile پر Pro Badge', cost:1500, link:'#profile'}
+  {id:'free-guide', t:'مفت گائیڈ تحفہ', d:'ایک بہترین گائیڈ کھولو', cost:500, link:'pdf-guides/editing-capcut.pdf'},
+  {id:'prompt-pack', t:'پرامپٹ پیک', d:'100+ تیار پرامپٹ', cost:800, link:'#prompts'},
+  {id:'template-pack', t:'ٹیمپلیٹ پیک', d:'ریلز ٹیمپلیٹ کا سیٹ', cost:1000, link:'#guides'},
+  {id:'pro-badge', t:'ماہر بیج', d:'پروفائل پر ماہر بیج', cost:1500, link:'#profile'}
 ];
 var MISSIONS=[
   {id:'open', t:'ایپ کھولو', d:'آج ایپ کھولو', xp:20},
@@ -1205,7 +1215,7 @@ function renderRewards(){
   REWARDS.forEach(function(r){
     var owned=a.rewards[r.id];
     var can=st.xp>=r.cost && !owned;
-    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'لیا ہوا ✓':r.cost+' XP')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'کھل گیا':'Unlock کرو')+'</button></div>';
+    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'لیا ہوا ✓':r.cost+' ایکسپی')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'کھل گیا':'کھولو')+'</button></div>';
   });
   g.innerHTML=h;
 }
@@ -1221,7 +1231,7 @@ function renderMissions(){
     var can = (m.id==='open')||(m.id==='guide'?canGuide:true);
     // share can be claimed after clicking share (handled via a.missions.shareReady)
     if(m.id==='share') can = !!(a.missions && a.missions.shareReady);
-    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' XP</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'ہو گیا ✓':'Claim')+'</button></div>';
+    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' ایکسپی</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'ہو گیا ✓':'لیں')+'</button></div>';
   });
   ml.innerHTML=h;
 }
@@ -1240,12 +1250,12 @@ function drawShareCard(){
   ctx.fillStyle='rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(900,180,260,0,7); ctx.fill();
   ctx.fillStyle='#fff'; ctx.textAlign='center';
   ctx.font='800 64px Inter, sans-serif'; ctx.fillText('Basir Tricks',540,140);
-  ctx.font='700 42px Inter, sans-serif'; ctx.fillText('My Rank Card',540,205);
+  ctx.font='700 42px Inter, sans-serif'; ctx.font='800 46px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('میرا رینک کارڈ',540,205);
   ctx.font='800 120px Inter, sans-serif'; ctx.fillText('#'+rk,540,420);
   ctx.font='700 54px Inter, sans-serif'; ctx.fillText(fmtXP(st.xp)+'  ·  '+st.level,540,510);
   ctx.font='500 44px Inter, sans-serif'; ctx.fillText((pr?pr.name:'Guest')+'  ·  @'+(pr?pr.user:'guest'),540,590);
-  ctx.font='500 36px Inter, sans-serif'; ctx.fillText(st.streak+' Day Streak  ·  '+st.guides+'/14 Guides',540,655);
-  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.font='800 36px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('اس ہفتے Top Active بنو — Free Guide Gift پاؤ!',540,780);
+  ctx.font='500 36px Inter, sans-serif'; ctx.fillText(st.streak+' دن اسٹریک  ·  '+st.guides+'/14 گائیڈز',540,655);
+  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.font='800 36px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('اس ہفتے سب سے فعال بنو — مفت گائیڈ تحفہ پاؤ!',540,780);
   ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='500 30px Inter, sans-serif';
   ctx.fillText('itsbobby073-dotcom.github.io/basir-tricks-site',540,850);
   ctx.fillText(new Date().toLocaleDateString(),540,910);
@@ -1273,7 +1283,7 @@ function toastNew(msg){ profToast(msg); }
       var a=getRewardsState(); var t=_todayStr();
       if(a.missions.date!==t) a.missions={date:t, claimed:{}};
       a.missions.claimed=a.missions.claimed||{}; a.missions.claimed[m.id]=1; saveA2(a);
-      addXP(m.xp); toastNew(m.t+' complete! +'+m.xp+' XP');
+      addXP(m.xp); toastNew(m.t+' complete! +'+m.xp+' ایکسپی');
       return;
     }
   });
@@ -1287,18 +1297,18 @@ function toastNew(msg){ profToast(msg); }
     var txt='Basir Tricks par video editing seekho — free guides + live classes! '+link;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
     var a=getRewardsState(); a.inviteCount=(a.inviteCount||0)+1; saveA2(a);
-    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' دوست Invite کیے';
-    addXP(50); toastNew('Dost ke liye link ready! +50 XP');
+    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' دوست دعوت دیے';
+    addXP(50); toastNew('دوست کے لیے لنک تیار! +50 XP');
   });
-  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' دوست Invite کیے';
+  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' دوست دعوت دیے';
   // Live class countdown + join
   var liveDate=new Date('2026-12-05T17:00:00+05:00');
   function tick(){
     var el=document.getElementById('liveCountdown'); if(!el) return;
     var diff=liveDate-new Date();
-    if(diff<=0){ el.textContent='Live chal raha hai / shuru hone wala hai!'; return; }
+    if(diff<=0){ el.textContent='لائیو چل رہا ہے / شروع ہونے والا ہے!'; return; }
     var s=Math.floor(diff/1000); var d=Math.floor(s/86400); s%=86400; var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
-    el.textContent='شروع ہونے میں: '+d+'d '+h+'h '+m+'m '+s+'s';
+    el.textContent='شروع ہونے میں: '+d+' دن '+h+' گھنٹے '+m+' منٹ '+s+' سیکنڈ';
   }
   tick(); setInterval(tick,1000);
   var lb=document.getElementById('liveJoinBtn');
@@ -1308,7 +1318,7 @@ function toastNew(msg){ profToast(msg); }
     if(a.liveJoined[key]){ toastNew('Is class ki attendance pehle se ho gayi'); return; }
     a.liveJoined[key]=1; saveA2(a);
     a=getA2(); a.liveAttended=(a.liveAttended||0)+1; saveA2(a);
-    addXP(30); toastNew('Live attendance! +30 XP — Zoom link WhatsApp par aayega');
+    addXP(30); toastNew('لائیو حاضری! +30 XP — Zoom link WhatsApp par aayega');
   });
   // Share card
   var sc=document.getElementById('shareCardBtn');
@@ -1320,10 +1330,10 @@ function toastNew(msg){ profToast(msg); }
   var sw=document.getElementById('shareWaBtn');
   if(sw) sw.addEventListener('click', function(){
     var pr=getProfile(); var st=computeStats(pr); var rk=weeklyRank();
-    var txt='Main Basir Tricks par Rank #'+rk+' par hoon ('+fmtXP(st.xp)+') — apna rank banao! '+base;
+    var txt='میں Basir Tricks پر رینک #'+rk+' پر ہوں ('+fmtXP(st.xp)+') — اپنا رینک بناؤ! '+base;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
     var aa=getRewardsState(); aa.missions.shareReady=1; saveA2(aa);
-    addXP(20); toastNew('Rank card share! +20 XP');
+    addXP(20); toastNew('رینک کارڈ شیئر! +20 XP');
   });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', renderAllNew);
   else renderAllNew();

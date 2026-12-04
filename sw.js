@@ -1,5 +1,5 @@
 /* Basir Tricks PWA service worker — subpath safe (GitHub Pages /basir-tricks-site/) */
-const CACHE_NAME = 'basir-tricks-v3';
+const CACHE_NAME = 'basir-tricks-v4';
 const CORE = [
   './',
   './index.html',
