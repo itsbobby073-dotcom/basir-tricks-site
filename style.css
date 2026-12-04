@@ -251,6 +251,10 @@ p{margin:0 0 12px}
 .live-note p,.live-note li{font-family:'Noto Nastaliq Urdu',serif;font-size:15px}
 .live-note ol{margin:8px 0;padding-inline-start:22px}
 .live-note-small{opacity:.75;font-size:13px;margin-top:10px}
+.next-class-banner{margin:18px 0 22px;padding:20px 18px;border:1px solid rgba(147,51,234,.45);border-radius:16px;background:linear-gradient(135deg,#1e1b4b,#831843 55%,#0f172a);text-align:center;box-shadow:0 12px 36px rgba(147,51,234,.25)}
+.next-class-banner h3{font-size:22px;margin:6px 0 8px}
+.next-class-title{opacity:.9;font-size:15px;margin:0 0 10px;font-weight:700}
+.next-class-ur{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1;font-size:15px;margin:0 0 14px}
 .live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 22px}
 .live-card{padding:16px;border:1px solid #1e293b;border-radius:14px;background:#0f172a}
 .live-card h3{font-size:16px;margin:0 0 6px}

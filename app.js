@@ -193,6 +193,10 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   profile.passHash = await sha256Hex(pass);
   profile.createdAt = new Date().toISOString();
   setProfile(profile);
+  // WhatsApp notify Basir — password kabhi nahi jata, sirf naam/email/phone
+  var waText = 'New Sign Up — Name: ' + profile.name + ' | Email: ' + profile.email + ' | Phone: ' + profile.phone + ' | Class: Live Class Kal 5 PM (CapCut), Zoom link bhej dein.';
+  window.open('https://wa.me/923379792073?text=' + encodeURIComponent(waText), '_blank');
+  setSuMsg('Shukriya! Basir ko WhatsApp notification chali gayi hai — Zoom link tumhare WhatsApp number par aayega. Kal shaam 5:00 PM join karna!', true);
   // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
   const syncPayload={
     event:'signup',
@@ -218,7 +222,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   // Ek Sign Up = sab open: classes par scroll karo, guide click par auto khulegi
   setTimeout(()=>{
     var rn=document.getElementById('regNote');
-    if(rn) rn.textContent='Shukriya! Ek Sign Up ho gaya — sab 14 classes + guides open hain. Kisi bhi class par click karke guide kholein. Zoom link WhatsApp/Email par aayega.';
+    if(rn) rn.textContent='Shukriya! Basir ko WhatsApp notification chali gayi hai — Zoom link tumhare WhatsApp number par aayega. Kal shaam 5:00 PM join karna. Ek Sign Up = sab 14 classes + guides open.';
     document.getElementById('classes').scrollIntoView({behavior:'smooth'});
   }, backendWebhook() ? 600 : 4600);
 });
