@@ -279,15 +279,15 @@ function renderBoard(st,rk){
   var h='';
   shown.forEach(function(r){
     var pos=rows.indexOf(r)+1;
-    h+='<div class="brow'+(r.me?' me':'')+'"><span class="rk">#'+pos+'</span><span class="bxp">'+fmtXP(r.xp)+(r.me?' · Tum':'')+'</span></div>';
+    h+='<div class="brow'+(r.me?' me':'')+'"><span class="rk">#'+pos+'</span><span class="bxp">'+fmtXP(r.xp)+(r.me?' · تم':'')+'</span></div>';
   });
   el.innerHTML=h;
   if(by&&pr) by.textContent='#'+rk+' · '+fmtXP(st.xp);
 }
 function renderGift(rk){
   var g=document.getElementById('giftStrip'), gt=document.getElementById('giftText'); if(!g||!gt) return;
-  if(rk<=3){ g.classList.add('on'); gt.textContent='Free Guide Gift Unlocked! Top 3 mein ho'; }
-  else { g.classList.remove('on'); gt.textContent='Next week top 3 bano — Free Guide Gift pao'; }
+  if(rk<=3){ g.classList.add('on'); gt.textContent='Free Guide Gift Unlock ہو گیا! Top 3 میں ہو'; }
+  else { g.classList.remove('on'); gt.textContent='اگلے ہفتے Top 3 بنو — Free Guide Gift پاؤ'; }
 }
 function updateProfileStats(){
   var pr=getProfile();
@@ -494,15 +494,7 @@ const aiDrawer=document.getElementById('aiDrawer');
 if(aiDrawer) aiDrawer.hidden=true;
 function setAiDrawer(open){
   if(!aiDrawer) return;
-  if(open && !isLoggedIn()){
-    // Signup/login se pehle drawer nahi khulta — pehle Sign Up, phir guide.
-    aiDrawer.hidden=true;
-    if(aiFab) aiFab.textContent='✦ Basir AI';
-    openSignupModal();
-    var m=document.getElementById('suMsg');
-    if(m) m.textContent='پہلے سائن اپ / لاگ ان کریں — اس کے بعد سائیڈ کارنر پر بصیر اے آئی ٹیپ کر کے گائیڈ پوچھ سکتے ہیں۔';
-    return;
-  }
+  // Basir AI guest bhi khol sakta hai — koi login gate nahi.
   // Sign Up modal khula ho to drawer uske upar kabhi nahi aayega.
   var sm=document.getElementById('signupModal');
   if(open && sm && !sm.hidden){ aiDrawer.hidden=true; if(aiFab) aiFab.textContent='✦ Basir AI'; return; }
@@ -1166,14 +1158,14 @@ function renderLeaderboard(){
   lbList.innerHTML=h;
   function pod(id,idx){ var el=document.getElementById(id); if(el) el.textContent=(rows[idx]?rows[idx].xp:0)+' XP'; }
   pod('pod1XP',0); pod('pod2XP',1); pod('pod3XP',2);
-  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='Hafta shuru: '+weekKeyOf()+' (Monday reset)';
+  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='ہفتے کا آغاز: '+weekKeyOf()+' (Monday Reset)';
   var yr=document.getElementById('lbYouRank'), yx=document.getElementById('lbYouXP');
-  if(yr) yr.textContent= pr? ('Tum — Rank #'+weeklyRank()) : 'Guest — Sign Up karo';
-  if(yx) yx.textContent= wx+' XP is hafte';
+  if(yr) yr.textContent= pr? ('تم — Rank #'+weeklyRank()) : 'Guest — Sign Up کرو';
+  if(yx) yx.textContent= wx+' XP اس ہفتے';
   var wl=document.getElementById('wallList');
   if(wl){
     var wall=a.winnersWall||[];
-    if(!wall.length) wl.innerHTML='<p class="wall-empty">Abhi koi purana winner nahi — pehla winner is hafte banega!</p>';
+    if(!wall.length) wl.innerHTML='<p class="wall-empty">ابھی کوئی پرانا Winner نہیں — پہلا Winner اس ہفتے بنے گا!</p>';
     else wl.innerHTML=wall.slice().reverse().map(function(w){
       return '<div class="wall-row"><b>'+w.week+'</b><span>1st '+w.top3[0]+' XP · 2nd '+w.top3[1]+' XP · 3rd '+w.top3[2]+' XP</span></div>';
     }).join('');
@@ -1182,15 +1174,15 @@ function renderLeaderboard(){
   try{ var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+weeklyRank(); }catch(e){}
 }
 var REWARDS=[
-  {id:'free-guide', t:'Free Guide Gift', d:'Ek top guide unlock', cost:500, link:'pdf-guides/editing-capcut.pdf'},
-  {id:'prompt-pack', t:'Prompt Pack', d:'100+ ready prompts', cost:800, link:'#prompts'},
-  {id:'template-pack', t:'Template Pack', d:'Reels templates set', cost:1000, link:'#guides'},
-  {id:'pro-badge', t:'Pro Badge', d:'Profile par Pro badge', cost:1500, link:'#profile'}
+  {id:'free-guide', t:'Free Guide Gift', d:'ایک Top Guide Unlock', cost:500, link:'pdf-guides/editing-capcut.pdf'},
+  {id:'prompt-pack', t:'Prompt Pack', d:'100+ تیار Prompts', cost:800, link:'#prompts'},
+  {id:'template-pack', t:'Template Pack', d:'Reels Templates کا سیٹ', cost:1000, link:'#guides'},
+  {id:'pro-badge', t:'Pro Badge', d:'Profile پر Pro Badge', cost:1500, link:'#profile'}
 ];
 var MISSIONS=[
-  {id:'open', t:'App kholo', d:'Aaj app kholo', xp:20},
-  {id:'guide', t:'1 guide padho', d:'Aaj ek guide complete karo', xp:30},
-  {id:'share', t:'Profile share karo', d:'Rank card ya link share karo', xp:20}
+  {id:'open', t:'ایپ کھولو', d:'آج ایپ کھولو', xp:20},
+  {id:'guide', t:'ایک Guide پڑھو', d:'آج ایک Guide مکمل کرو', xp:30},
+  {id:'share', t:'Profile Share کرو', d:'Rank Card یا لنک Share کرو', xp:20}
 ];
 function getRewardsState(){
   var a=ensureWeek();
@@ -1213,7 +1205,7 @@ function renderRewards(){
   REWARDS.forEach(function(r){
     var owned=a.rewards[r.id];
     var can=st.xp>=r.cost && !owned;
-    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'Owned ✓':r.cost+' XP')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'Khul gaya':'Unlock karo')+'</button></div>';
+    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'لیا ہوا ✓':r.cost+' XP')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'کھل گیا':'Unlock کرو')+'</button></div>';
   });
   g.innerHTML=h;
 }
@@ -1229,7 +1221,7 @@ function renderMissions(){
     var can = (m.id==='open')||(m.id==='guide'?canGuide:true);
     // share can be claimed after clicking share (handled via a.missions.shareReady)
     if(m.id==='share') can = !!(a.missions && a.missions.shareReady);
-    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' XP</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'Ho gaya ✓':'Claim')+'</button></div>';
+    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' XP</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'ہو گیا ✓':'Claim')+'</button></div>';
   });
   ml.innerHTML=h;
 }
@@ -1253,7 +1245,7 @@ function drawShareCard(){
   ctx.font='700 54px Inter, sans-serif'; ctx.fillText(fmtXP(st.xp)+'  ·  '+st.level,540,510);
   ctx.font='500 44px Inter, sans-serif'; ctx.fillText((pr?pr.name:'Guest')+'  ·  @'+(pr?pr.user:'guest'),540,590);
   ctx.font='500 36px Inter, sans-serif'; ctx.fillText(st.streak+' Day Streak  ·  '+st.guides+'/14 Guides',540,655);
-  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.fillText('Is hafte top active bano — Free Guide Gift pao!',540,780);
+  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.font='800 36px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('اس ہفتے Top Active بنو — Free Guide Gift پاؤ!',540,780);
   ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='500 30px Inter, sans-serif';
   ctx.fillText('itsbobby073-dotcom.github.io/basir-tricks-site',540,850);
   ctx.fillText(new Date().toLocaleDateString(),540,910);
@@ -1270,7 +1262,7 @@ function toastNew(msg){ profToast(msg); }
       var a=getRewardsState(); var st=computeStats(pr);
       if(st.xp<r.cost) return;
       a.xp=(a.xp||0)-r.cost; a.weeklyXP=Math.max(0,(a.weeklyXP||0)-r.cost); a.rewards[r.id]=1; saveA2(a);
-      toastNew(r.t+' unlock ho gaya! XP kharch hue: '+r.cost);
+      toastNew(r.t+' Unlock ہو گیا! XP خرچ ہوئے: '+r.cost);
       if(r.link && r.link.charAt(0)==='#') location.hash=r.link; else if(r.link) window.open(r.link,'_blank');
       renderAllNew(); try{ updateProfileStats(); }catch(ex){}
       return;
