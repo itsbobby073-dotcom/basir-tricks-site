@@ -480,7 +480,7 @@ if(aiAttachBtn && aiFile){
   });
 }
 var aiTextEl=document.getElementById('aiText');
-if(aiTextEl) aiTextEl.addEventListener('input', aiScanLink);
+if(aiTextEl){ aiTextEl.addEventListener('input', function(){ aiScanLink(); aiTextEl.style.height='auto'; aiTextEl.style.height=Math.min(120, aiTextEl.scrollHeight)+'px'; }); }
 function aiTyping(show){ var t=document.getElementById('aiTyping'); if(t) t.hidden=!show; var b=document.getElementById('aiBody'); if(b) b.scrollTop=b.scrollHeight; }
 document.getElementById('aiForm').addEventListener('submit',e=>{
   e.preventDefault();
@@ -490,6 +490,16 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
   aiPending.forEach(function(a){ try{URL.revokeObjectURL(a.url);}catch(err){} });
   aiPending=[]; aiLink=''; aiRenderPreview();
   var label=q||'(attachment)';
+  if(files.length){
+    var mb=document.createElement('div'); mb.className='bubble me';
+    files.forEach(function(a){
+      if(a.kind==='image'){ var im2=document.createElement('img'); im2.src=a.url; im2.alt=a.name; mb.appendChild(im2); }
+      else if(a.kind==='video'){ var vv=document.createElement('video'); vv.src=a.url; vv.controls=true; mb.appendChild(vv); }
+      else { var ff=document.createElement('span'); ff.textContent='📎 '+a.name; mb.appendChild(ff); }
+    });
+    document.getElementById('aiBody').appendChild(mb);
+    document.getElementById('aiBody').scrollTop=document.getElementById('aiBody').scrollHeight;
+  }
   addBubble('me', label);
   if(files.length || link){
     var names=files.map(function(a){ return a.name+' ('+a.kind+', '+aiSize(a.size)+')'; }).join(', ');
@@ -505,6 +515,31 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
   }
   document.getElementById('aiText').value='';
 });
+
+// Basir AI Add sheet — Camera / All Photos / Create video-image-widget-poll / Attach file
+(function(){
+  var wrap=document.getElementById('aiSheetWrap'); if(!wrap) return;
+  function openSheet(){ wrap.hidden=false; } function closeSheet(){ wrap.hidden=true; }
+  var ab=document.getElementById('aiAttachBtn');
+  if(ab) ab.addEventListener('click', openSheet);
+  var sb=document.getElementById('aiSheetBack'); if(sb) sb.addEventListener('click', closeSheet);
+  var sc=document.getElementById('aiSheetClose'); if(sc) sc.addEventListener('click', closeSheet);
+  function pick(id){ var f=document.getElementById(id); if(f) f.click(); }
+  function bindPick(id){ var f=document.getElementById(id); if(!f) return;
+    f.addEventListener('change', function(){
+      Array.prototype.forEach.call(f.files, function(file){ aiPending.push({name:file.name, kind:aiKind(file), size:file.size, url:URL.createObjectURL(file)}); });
+      f.value=''; aiRenderPreview(); closeSheet();
+    }); }
+  bindPick('aiCameraFile'); bindPick('aiGalleryFile'); bindPick('aiVideoFile'); bindPick('aiImageFile');
+  function note(txt){ closeSheet(); addBubble('tab', txt); }
+  var c=document.getElementById('addCamera'); if(c) c.addEventListener('click', function(){ pick('aiCameraFile'); });
+  var g=document.getElementById('addGallery'); if(g) g.addEventListener('click', function(){ pick('aiGalleryFile'); });
+  var af=document.getElementById('addAttachFile'); if(af) af.addEventListener('click', function(){ var f=document.getElementById('aiFile'); if(f) f.click(); closeSheet(); });
+  var cv=document.getElementById('addCreateVideo'); if(cv) cv.addEventListener('click', function(){ note('Create video — jald aa raha hai. Abhi apni video + se attach kar ke bhej dein, main guide karunga.'); });
+  var ci=document.getElementById('addCreateImage'); if(ci) ci.addEventListener('click', function(){ note('Create image — jald aa raha hai. Abhi apni picture + se attach kar ke bhej dein, main guide karunga.'); });
+  var cw=document.getElementById('addCreateWidget'); if(cw) cw.addEventListener('click', function(){ note('Create widget — jald aa raha hai. Abhi topic likhein, main guide karunga.'); });
+  var cp=document.getElementById('addCreatePoll'); if(cp) cp.addEventListener('click', function(){ note('Create poll — jald aa raha hai. Abhi apna sawal likhein, main guide karunga.'); });
+})();
 
 // Copy prompt buttons + guide toggles for dynamically added tool cards (existing handler covers .guide-toggle already)
 // Copy buttons (static + dynamic bundle cards) — delegation

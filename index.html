@@ -735,9 +735,9 @@
 <!-- Basir AI — Guide Assistant (floating button + drawer) -->
 <button id="aiFab" dir="ltr">✦ Basir AI</button>
 <div class="ai-drawer" id="aiDrawer" hidden>
-  <div class="ai-head"><b dir="ltr">Basir AI — Guide Assistant</b><span class="wabi-sub" dir="ltr">Wabi · My Personal AI Assistant & Researcher</span><button id="aiClose" aria-label="Close">✕</button></div>
+  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button id="aiClose" aria-label="Close chat">✕</button></div>
   <div class="ai-body" id="aiBody">
-    <div class="bubble tab">Salam! Problem ka topic chunein ya likhein — main guide karunga. Ye Guided answers hain (local) — live AI ke liye server/API chahiye (README dekhein).</div>
+    <div class="bubble tab">Salam! Problem ka topic chunein ya likhein — main guide karunga. Picture, video, file ya link bhej sakte hain.</div>
   </div>
   <div class="ai-topics" id="aiTopics" dir="ltr">
     <button data-q="capcut cut nahi lagta">CapCut cut</button>
@@ -757,9 +757,29 @@
   <form class="ai-input" id="aiForm">
     <button type="button" class="ai-attach" id="aiAttachBtn" aria-label="Attach picture, video or file" title="Attach picture, video or file">+</button>
     <input type="file" id="aiFile" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.doc,.docx" multiple hidden>
-    <input id="aiText" placeholder="Problem likhein… ya link paste karein">
+    <textarea id="aiText" rows="1" placeholder="Problem likhein… ya link paste karein"></textarea>
     <button dir="ltr">Send</button>
   </form>
+<div class="ai-sheet-wrap" id="aiSheetWrap" hidden>
+  <div class="ai-sheet-back" id="aiSheetBack"></div>
+  <div class="ai-sheet" id="aiSheet" role="dialog" aria-label="Add">
+    <div class="ai-sheet-grip" aria-hidden="true"></div>
+    <div class="ai-sheet-head"><b>Add</b><button type="button" id="aiSheetClose" aria-label="Close add sheet">✕</button></div>
+    <div class="ai-sheet-grid">
+      <button type="button" id="addCamera" class="ai-add-tile"><span aria-hidden="true">📷</span>Camera</button>
+      <button type="button" id="addGallery" class="ai-add-tile"><span aria-hidden="true">🖼</span>All Photos</button>
+      <button type="button" id="addCreateVideo" class="ai-add-tile"><span aria-hidden="true">🎬</span>Create video</button>
+      <button type="button" id="addCreateWidget" class="ai-add-tile"><span aria-hidden="true">▣</span>Create widget</button>
+      <button type="button" id="addCreateImage" class="ai-add-tile"><span aria-hidden="true">🖼</span>Create image</button>
+      <button type="button" id="addCreatePoll" class="ai-add-tile"><span aria-hidden="true">📊</span>Create poll</button>
+      <button type="button" id="addAttachFile" class="ai-add-tile"><span aria-hidden="true">📄</span>Attach file</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="aiCameraFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="aiGalleryFile" accept="image/*,video/*" multiple hidden>
+<input type="file" id="aiVideoFile" accept="video/*" multiple hidden>
+<input type="file" id="aiImageFile" accept="image/*" multiple hidden>
 </div>
 <nav class="app-nav" dir="ltr" aria-label="App">
   <a href="#top"><span aria-hidden="true">🏠</span><small>Home</small></a>
