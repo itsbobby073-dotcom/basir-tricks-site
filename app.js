@@ -336,6 +336,10 @@ renderProfile=function(){
   if(!pr) return;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
   var hh=document.getElementById('headerHi'); if(hh){ var fn=(pr.name||'').trim().split(' ')[0]; hh.textContent=fn?('Hi, '+fn):''; hh.style.display=fn?'inline':'none'; }
+  var ah=document.getElementById('appHi'), asub=document.getElementById('appHiSub'), aimg=document.getElementById('appAvaImg'), aph2=document.getElementById('appAvaPh');
+  if(ah) ah.textContent='Hi, '+((pr.name||'').trim().split(' ')[0]||'Guest');
+  if(asub) asub.textContent='Apni profile tayyar hai — neeche classes dekhein';
+  if(aimg){ if(pr.img){ aimg.src=pr.img; aimg.style.display='block'; if(aph2) aph2.style.display='none'; } else { aimg.style.display='none'; if(aph2){ aph2.style.display='grid'; aph2.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
   if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
@@ -377,6 +381,25 @@ function setAiDrawer(open){
   if(aiFab) aiFab.textContent=open?'✕ Close':'✦ Basir AI';
 }
 aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
+// App v2: bottom nav Basir AI -> same login-gated drawer path
+var aiNavBtn=document.getElementById('aiNavBtn');
+if(aiNavBtn) aiNavBtn.addEventListener('click',function(){ setAiDrawer(aiDrawer ? aiDrawer.hidden : true); });
+// App v2: Discover swipe carousel dots + arrows
+(function(){
+  var track=document.getElementById('discoverTrack'); if(!track) return;
+  var dots=document.getElementById('discoverDots');
+  var cards=track.children, n=cards.length;
+  function step(){ return cards[0] ? (cards[0].offsetWidth+12) : 300; }
+  function cur(){ var s=step(); return Math.max(0, Math.min(n-1, Math.round(track.scrollLeft/s))); }
+  function mark(){ if(!dots) return; var c=cur(); for(var i=0;i<dots.children.length;i++){ dots.children[i].className = i===c ? 'on' : ''; } }
+  if(dots){ for(var d=0;d<n;d++){ (function(i){ var el=document.createElement('i'); if(i===0) el.className='on'; el.addEventListener('click',function(){ track.scrollTo({left:i*step(),behavior:'smooth'}); }); dots.appendChild(el); })(d); } }
+  var prev=document.getElementById('carPrev'), next=document.getElementById('carNext');
+  if(prev) prev.addEventListener('click',function(){ track.scrollTo({left:Math.max(0,cur()-1)*step(),behavior:'smooth'}); });
+  if(next) next.addEventListener('click',function(){ track.scrollTo({left:Math.min(n-1,cur()+1)*step(),behavior:'smooth'}); });
+  track.addEventListener('scroll',function(){ mark(); },{passive:true});
+  mark();
+})();
+document.querySelectorAll('.app-chips a').forEach(function(ch){ ch.addEventListener('click',function(){ document.querySelectorAll('.app-chips a').forEach(function(x){x.classList.remove('active');}); ch.classList.add('active'); }); });
 document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(false); });
 
 const KB=[

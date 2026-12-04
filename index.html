@@ -85,42 +85,44 @@
 
 <section id="app" class="section app-section">
   <div class="wrap">
+    <div class="app-topbar">
+      <a href="#profile" class="app-ava" aria-label="My Profile"><img id="appAvaImg" alt="My Profile" style="display:none"><span id="appAvaPh">🎬</span></a>
+      <div class="app-hi"><b id="appHi" dir="ltr">Hi, Guest</b><small id="appHiSub" class="sec-ur" dir="rtl">Sign Up kar ke apni profile banao</small></div>
+      <span class="app-top-icons"><a href="#guides" aria-label="Search guides">🔍</a><a href="#live-classes" aria-label="Live classes">🔔</a></span>
+    </div>
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Basir Tricks App</span>
-      <h2 class="sec-title" dir="ltr">Basir Tricks App</h2>
-      <p class="sec-ur">پانچ بڑے آئیکنز — جس کو چاہیے اس پر ٹیپ کریں، کلاسیں، گائیڈز، AI ماڈل، پرومپٹس اور پروفائل فوراً کھلیں گے۔ ایپ انسٹال کر کے ہوم اسکرین پر رکھیں، بغیر ایڈریس بار کے پوری اسکرین میں چلتی ہے۔</p>
+      <h2 class="sec-title" dir="ltr">Home</h2>
+      <p class="sec-ur">اپنی کلاسیں، گائیڈز، AI ماڈل اور پرومپٹس یہاں سے فوراً کھولیں — نیچے والی پٹی سے بھی جا سکتے ہیں۔</p>
     </div>
-    <div class="app-grid">
-      <a class="app-tile" href="#classes">
-        <span class="app-tile-icon" aria-hidden="true">🎬</span>
-        <span class="app-tile-title" dir="ltr">Classes</span>
-        <span class="app-tile-ur" dir="rtl">کلاسیں</span>
-        <span class="app-tile-sub" dir="ltr">14 Classes</span>
-      </a>
-      <a class="app-tile" href="#guides">
-        <span class="app-tile-icon" aria-hidden="true">📘</span>
-        <span class="app-tile-title" dir="ltr">Guides</span>
-        <span class="app-tile-ur" dir="rtl">گائیڈز</span>
-        <span class="app-tile-sub" dir="ltr">Free Guides</span>
-      </a>
-      <a class="app-tile" href="#ai-models">
-        <span class="app-tile-icon" aria-hidden="true">🤖</span>
-        <span class="app-tile-title" dir="ltr">AI Models</span>
-        <span class="app-tile-ur" dir="rtl">AI ماڈل</span>
-        <span class="app-tile-sub" dir="ltr">AI Tools</span>
-      </a>
-      <a class="app-tile" href="#prompts">
-        <span class="app-tile-icon" aria-hidden="true">✦</span>
-        <span class="app-tile-title" dir="ltr">Prompts</span>
-        <span class="app-tile-ur" dir="rtl">پرومپٹس</span>
-        <span class="app-tile-sub" dir="ltr">390 Prompts</span>
-      </a>
-      <a class="app-tile" href="#profile">
-        <span class="app-tile-icon" aria-hidden="true">👤</span>
-        <span class="app-tile-title" dir="ltr">Profile</span>
-        <span class="app-tile-ur" dir="rtl">پروفائل</span>
-        <span class="app-tile-sub" dir="ltr">My Profile</span>
-      </a>
+    <nav class="app-chips" dir="ltr" aria-label="Sections">
+      <a class="chip active" href="#top">All</a><a class="chip" href="#live-classes">Live Class</a><a class="chip" href="#guides">Free Guides</a><a class="chip" href="#ai-models">AI</a><a class="chip" href="#prompts">Prompts</a>
+    </nav>
+    <div class="discover-head"><h3 dir="ltr">Discover weekly</h3><span class="discover-arrows"><button id="carPrev" type="button" aria-label="Previous class">⬅</button><button id="carNext" type="button" aria-label="Next class">➡</button></span></div>
+    <div class="discover-track" id="discoverTrack" dir="ltr">
+<article class="discover-card is-next"><div class="dc-body"><span class="dc-badge">NEXT · LIVE · 01</span><h4 dir="ltr">Video Editing (CapCut)</h4><p class="dc-date" dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT</p><p class="dc-desc" dir="rtl">فون سے پروفیشنل ریلز بنانا سیکھیں۔</p><div class="dc-btns"><a href="#register" dir="ltr">Sign Up</a><a class="ghost" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">Guide PDF</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">02</span><h4 dir="ltr">Vlogging</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">03</span><h4 dir="ltr">Motion Graphics (Alight Motion)</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-alight-motion.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">04</span><h4 dir="ltr">Graphic Design</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-photopea.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">05</span><h4 dir="ltr">AI Tools for Creators</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">06</span><h4 dir="ltr">Research & Resources</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">07</span><h4 dir="ltr">Thumbnail Design</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">08</span><h4 dir="ltr">Color Grading</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-davinci-resolve.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">09</span><h4 dir="ltr">Sound Design & Audio</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">10</span><h4 dir="ltr">Shorts/Reels Strategy</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">11</span><h4 dir="ltr">AI Video Generation</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/runway.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">12</span><h4 dir="ltr">AI Image Prompting</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/flux.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">13</span><h4 dir="ltr">Scriptwriting & Storytelling</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card"><div class="dc-body"><span class="dc-badge">14</span><h4 dir="ltr">Mobile Photography</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+    </div>
+    <div class="discover-dots" id="discoverDots"></div>
+    <div class="discover-head"><h3 dir="ltr">Selected for you</h3><a class="g-link" href="#classes" dir="ltr">See all</a></div>
+    <div class="sel-list">
+      <a class="sel-row" href="#classes"><span class="sel-thumb">🎬</span><span class="sel-text"><b dir="ltr">14 Classes</b><small dir="ltr">14 Classes · Zoom</small></span><span class="sel-go">▶</span></a>
+      <a class="sel-row" href="#tools"><span class="sel-thumb">📱</span><span class="sel-text"><b dir="ltr">23 Editing Apps</b><small dir="ltr">Free guides</small></span><span class="sel-go">▶</span></a>
+      <a class="sel-row" href="#ai-models"><span class="sel-thumb">🤖</span><span class="sel-text"><b dir="ltr">AI Models</b><small dir="ltr">Veo, Runway...</small></span><span class="sel-go">▶</span></a>
+      <a class="sel-row" href="#prompts"><span class="sel-thumb">✦</span><span class="sel-text"><b dir="ltr">390 Prompts • boxes</b><small dir="ltr">Prompt bundles</small></span><span class="sel-go">▶</span></a>
+      <a class="sel-row" href="#profile"><span class="sel-thumb">👤</span><span class="sel-text"><b dir="ltr">My Classes</b><small dir="ltr">Progress</small></span><span class="sel-go">▶</span></a>
     </div>
     <div class="install-card">
       <span class="install-icon" aria-hidden="true">📱</span>
@@ -755,9 +757,9 @@
 <nav class="app-nav" dir="ltr" aria-label="App">
   <a href="#top"><span aria-hidden="true">🏠</span><small>Home</small></a>
   <a href="#classes"><span aria-hidden="true">🎬</span><small>Classes</small></a>
-  <a href="#guides"><span aria-hidden="true">📘</span><small>Guides</small></a>
-  <a href="#ai-models"><span aria-hidden="true">✨</span><small>AI</small></a>
+  <a href="#ai-models"><span aria-hidden="true">✨</span><small>AI Models</small></a>
   <a href="#profile"><span aria-hidden="true">👤</span><small>Profile</small></a>
+  <button id="aiNavBtn" type="button"><span aria-hidden="true">✦</span><small>Basir AI</small></button>
 </nav>
 <footer class="footer">
   <div class="wrap foot-in">
