@@ -684,3 +684,12 @@ html,body{max-width:100%;overflow-x:hidden}
 #statStreak{display:inline-block;animation:flamePulse 1.6s ease-in-out infinite}
 @keyframes flamePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(max-width:560px){.xp-avatar-col{min-width:112px}.xp-ring-wrap,.xp-ring{width:112px;height:112px}}
+
+.p-stats,.xp-next,.ach-row{direction:ltr}
+@media(max-width:560px){
+  .p-top{align-items:flex-start}
+  .p-stats{width:100%;margin-left:0;justify-content:space-between;gap:8px}
+  .p-stat{flex:1;min-width:0}
+  .p-stat span{font-size:10px;line-height:1.3}
+  .p-stat b{font-size:18px}
+}
