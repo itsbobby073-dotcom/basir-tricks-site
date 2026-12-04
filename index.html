@@ -676,37 +676,51 @@
             <svg class="xp-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="xpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E879F9"/><stop offset="0.55" stop-color="#A855F7"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><circle class="xp-ring-track" cx="50" cy="50" r="45"/><circle class="xp-ring-fill" id="xpRingFill" cx="50" cy="50" r="45"/></svg>
             <div class="avatar-wrap p-ava">
               <img id="profImg" alt="profile" style="display:none">
-              <div class="avatar-placeholder" id="avatarPh">🎬</div>
+              <div class="avatar-placeholder" id="avatarPh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 10l2.5-5.5 3 1L6 11M9.5 10l2.5-5.5 3 1L12.5 11M16 10l2.5-5.5 3 1L19 11"/></svg></div>
             </div>
           </div>
-          <div class="level-badge" id="levelBadge" dir="ltr">Level 1 Beginner</div>
         </div>
         <div class="p-stats">
           <div class="p-stat"><b dir="ltr" id="statXP">0 XP</b><span id="statXPSub">XP Points</span></div>
-          <div class="p-stat"><b dir="ltr" id="statStreak">0 🔥</b><span id="statStreakSub">Day Streak · 0 Live</span></div>
-          <div class="p-stat"><b dir="ltr" id="statGuides">0/14</b><span id="statLevel">Level 1 Beginner</span></div>
+          <div class="p-stat"><b dir="ltr" id="statStreak">0</b><span id="statStreakSub">Day Streak</span></div>
+          <div class="p-stat"><b dir="ltr" id="statGuides">0/14</b><span id="statLevel">Guides Done</span></div>
         </div>
+      </div>
+      <div class="p-id">
+        <h3><span id="profName">مہمان</span><span class="badge-verified" title="Basir Tricks Student">✓</span> <span class="level-chip" id="levelBadge" dir="ltr">Level 1 Beginner</span> <span class="rank-chip" id="rankChip" dir="ltr">Rank #8</span></h3>
+        <p class="p-user" dir="ltr" id="profUser">@guest</p>
+        <p class="p-bio" id="profBio">Video editing seekho — free guides aur live Zoom classes.</p>
+        <p class="p-meta">ای میل: <span id="profEmail"></span> <button type="button" class="eye-btn" id="eyeEmail" dir="ltr" title="Sirf aap dekh sakte hain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> · واٹس ایپ: <span id="profPhone"></span> <button type="button" class="eye-btn" id="eyePhone" dir="ltr" title="Sirf aap dekh sakte hain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></p>
+        <p class="p-priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> آپ کا ای میل اور نمبر صرف آپ کو پوری طرح دکھیں گے — دوسروں کو کبھی پورا نہیں دکھے گا۔</p>
+      </div>
+      <div class="today-strip" dir="ltr">
+        <div class="week-dots" id="weekDots" aria-hidden="true"></div>
+        <span class="task-line" id="taskLine">Aaj ka task: 1 guide padho → +50 XP</span>
+        <span class="live-chip" id="liveChip"><i class="live-dot"></i><span id="liveChipText">0 Live</span></span>
+      </div>
+      <div class="p-btns">
+        <button class="btn btn-grad" id="editBtn" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3.5l3.5 3.5L8.5 19l-4.5 1 1-4.5L17 3.5z"/></svg> Edit Profile</button>
+        <button class="btn btn-ghost" id="shareBtn">Share</button>
+      </div>
+      <div class="board" dir="ltr">
+        <p class="board-head"><span>Top Active</span><span id="boardYou">#5 · 1.2K XP</span></p>
+        <div class="board-rows" id="boardRows"></div>
+      </div>
+      <div class="gift-strip" id="giftStrip" dir="ltr"><span class="gift-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-3 0-4-1.5-4-3 0-1.5 1.5-2 2.5-1C11.5 4.8 12 8 12 8zM12 8c3 0 4-1.5 4-3 0-1.5-1.5-2-2.5-1C12.5 4.8 12 8 12 8z"/></svg></span><span id="giftText">Next week top 3 bano — Free Guide Gift pao</span></div>
+      <div class="p-tabs" dir="ltr">
+        <button type="button" class="p-tab active" id="tabBtnGuides">Guides</button>
+        <button type="button" class="p-tab" id="tabBtnBadges">Badges</button>
+      </div>
+      <div class="tab-panel" id="tabGuides">
+        <p class="grid-count" id="gridCount" dir="ltr">0/14 Done</p>
+        <div class="prof-guides-grid" id="profGuidesGrid"></div>
+      </div>
+      <div class="tab-panel" id="tabBadges" hidden>
+        <div class="badges-grid" id="badgesGrid"></div>
       </div>
       <div class="xp-next">
         <div class="xp-next-head"><span id="nextLevelText" dir="ltr">Next level: 500 XP aur</span><span id="xpNowText" dir="ltr">0 / 500 XP</span></div>
         <div class="xp-next-bar"><i id="nextLevelFill"></i></div>
-      </div>
-      <div class="ach-row" id="achRow">
-        <div class="ach" id="achFirst" title="1 guide complete karo"><i>📖</i><span>First Guide</span></div>
-        <div class="ach" id="achStreak" title="3 din streak banao"><i>🔥</i><span>Streak Hero</span></div>
-        <div class="ach" id="achEditor" title="5 guides complete karo"><i>🎬</i><span>Editor</span></div>
-        <div class="ach" id="achPro" title="1500 XP kamao"><i>👑</i><span>Creator Pro</span></div>
-      </div>
-      <div class="p-id">
-        <h3><span id="profName">مہمان</span><span class="badge-verified" title="Basir Tricks Student">✓</span></h3>
-        <p class="p-user" dir="ltr" id="profUser">@guest</p>
-        <p class="p-bio" id="profBio">Video editing seekho — free guides aur live Zoom classes.</p>
-        <p class="p-meta">ای میل: <span id="profEmail"></span> <button type="button" class="eye-btn" id="eyeEmail" dir="ltr" title="Sirf aap dekh sakte hain">👁</button> · واٹس ایپ: <span id="profPhone"></span> <button type="button" class="eye-btn" id="eyePhone" dir="ltr" title="Sirf aap dekh sakte hain">👁</button></p>
-        <p class="p-priv">🔒 آپ کا ای میل اور نمبر صرف آپ کو پوری طرح دکھیں گے — دوسروں کو کبھی پورا نہیں دکھے گا۔</p>
-      </div>
-      <div class="p-btns">
-        <a class="btn btn-ghost" id="waMsgBtn" href="https://wa.me/923379792073" target="_blank" rel="noopener" dir="ltr">💬 WhatsApp Message</a>
-        <button class="btn btn-ghost" id="shareBtn">Share</button>
       </div>
       <div class="p-guest" id="guestCta" hidden>
         <b dir="ltr">Join Basir Tricks — Free</b>
@@ -719,6 +733,26 @@
     </nav>
   </div>
 </section>
+
+
+<!-- Edit Profile bottom sheet -->
+<div class="sheet" id="editSheet" hidden>
+  <div class="sheet-scrim" id="edScrim"></div>
+  <div class="sheet-card">
+    <div class="sheet-grip"></div>
+    <h3 dir="ltr">Edit Profile</h3>
+    <img class="ed-ava" id="edPreview" alt="profile preview" style="display:none">
+    <label class="ed-lab" dir="ltr">Photo<input type="file" id="edPhoto" accept="image/*"></label>
+    <label class="ed-lab" dir="ltr">Name<input id="edName" dir="ltr" autocomplete="off"></label>
+    <label class="ed-lab" dir="ltr">Username<input id="edUser" dir="ltr" autocomplete="off"></label>
+    <label class="ed-lab" dir="ltr">Bio<input id="edBio" dir="ltr" autocomplete="off"></label>
+    <label class="ed-lab" dir="ltr">Email<input id="edEmail" dir="ltr" type="email" autocomplete="off"></label>
+    <label class="ed-lab" dir="ltr">WhatsApp<input id="edPhone" dir="ltr" type="tel" autocomplete="off"></label>
+    <div class="ed-btns"><button class="btn btn-grad" id="edSave" dir="ltr">Save</button><button class="btn btn-ghost" id="edCancel" dir="ltr">Cancel</button></div>
+    <p class="ed-note">Email aur number sirf aap dekh sakenge — profile par masked (blur) rahenge.</p>
+  </div>
+</div>
+<div class="prof-toast" id="profToast" hidden></div>
 
 <!-- Sign Up Modal -->
 <div class="modal" id="signupModal" hidden>

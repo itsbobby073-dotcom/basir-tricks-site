@@ -170,13 +170,29 @@ function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfi
 const ACTKEY='basirActivity';
 function _todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function _yestStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function getActivity(){ try{ return JSON.parse(localStorage.getItem(ACTKEY)) || {lastActive:'', streak:0, liveAttended:0}; }catch(e){ return {lastActive:'', streak:0, liveAttended:0}; } }
+function getActivity(){ try{ return JSON.parse(localStorage.getItem(ACTKEY)) || {lastActive:'', streak:0, liveAttended:0, days:[]}; }catch(e){ return {lastActive:'', streak:0, liveAttended:0, days:[]}; } }
 function saveActivity(a){ try{ localStorage.setItem(ACTKEY, JSON.stringify(a)); }catch(e){} }
 function touchActivity(){
   var a=getActivity(); var t=_todayStr();
   if(a.lastActive===t) return a;
   if(a.lastActive===_yestStr()) a.streak=(a.streak||0)+1; else a.streak=1;
-  a.lastActive=t; saveActivity(a); return a;
+  a.lastActive=t;
+  a.days=a.days||[]; if(a.days.indexOf(t)===-1) a.days.push(t);
+  if(typeof a.xp==='number'){ var wd=new Date().getDay(); a.xp += (wd===0||wd===6) ? 20 : 10; } // daily open +10, WEEKEND +20 double (streak tootne par XP nahi kata)
+  saveActivity(a); return a;
+}
+function ensureXP(pr,a){
+  // XP accumulator: daily open +10 (touchActivity), guide complete +50 (naya class)
+  if(typeof a.xp!=='number'){
+    var d=(pr&&pr.classes||[]).length, o=Object.keys((pr&&pr.progress)||{}).length;
+    a.xp=d*100+o*50+(a.streak||0)*25; // purane formula se ek dafa migrate
+    a.xpGuides=(pr&&pr.classes||[]).slice();
+    saveActivity(a);
+  }
+  var known=a.xpGuides||[]; var added=0;
+  (pr&&pr.classes||[]).forEach(function(c){ if(known.indexOf(c)===-1){ added++; known.push(c);} });
+  if(added){ a.xp=(a.xp||0)+added*50; a.xpGuides=known; saveActivity(a); }
+  return a;
 }
 function fmtXP(n){
   if(n>=1000){ var v=(n/1000); return (Math.round(v*10)/10).toString().replace('.0','')+'K XP'; }
@@ -189,12 +205,11 @@ function levelForXP(xp){
   return 'Level 1 Beginner';
 }
 function computeStats(pr){
-  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'Level 1 Beginner'};
-  var a=touchActivity();
+  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'Level 1 Beginner', days:[]};
+  var a=touchActivity(); ensureXP(pr,a); a=getActivity();
   var done=(pr.classes||[]).length;
-  var opened=Object.keys(pr.progress||{}).length;
-  var xp=done*100 + opened*50 + (a.streak||0)*25;
-  return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), opened:opened};
+  var xp=a.xp||0;
+  return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), days:a.days||[]};
 }
 function levelInfo(xp){
   var steps=[{at:0,name:'Level 1 Beginner'},{at:500,name:'Level 2 Learner'},{at:1500,name:'Level 3 Creator'},{at:3000,name:'Level 4 Pro'}];
@@ -203,15 +218,87 @@ function levelInfo(xp){
   var pct= next? Math.max(0,Math.min(1,(xp-cur)/(next-cur))) : 1;
   return {name:steps[i].name, cur:cur, next:next, pct:pct};
 }
+
+var ICO={
+flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.2-1.6 4.6-3 6.1C7.6 9.6 7 11.1 7 12.6a5 5 0 0 0 10 0C17 9.2 13.8 7 12 2z"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>',
+clapper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 10l2.5-5.5 3 1L6 11M9.5 10l2.5-5.5 3 1L12.5 11M16 10l2.5-5.5 3 1L19 11"/></svg>',
+calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-6 5 6 4-4-1.5 10h-15L3 8z"/></svg>'
+};
+var GUIDES=[
+ {t:'Video Editing (CapCut)',pdf:'pdf-guides/editing-capcut.pdf'},
+ {t:'Vlogging',pdf:''},
+ {t:'Motion Graphics (Alight Motion)',pdf:'pdf-guides/editing-alight-motion.pdf'},
+ {t:'Graphic Design',pdf:'pdf-guides/editing-photopea.pdf'},
+ {t:'AI Tools for Creators',pdf:''},
+ {t:'Research & Resources',pdf:''},
+ {t:'Thumbnail Design',pdf:''},
+ {t:'Color Grading',pdf:'pdf-guides/editing-davinci-resolve.pdf'},
+ {t:'Sound Design & Audio',pdf:''},
+ {t:'Shorts/Reels Strategy',pdf:'pdf-guides/editing-capcut.pdf'},
+ {t:'AI Video Generation',pdf:'pdf-guides/runway.pdf'},
+ {t:'AI Image Prompting',pdf:'pdf-guides/flux.pdf'},
+ {t:'Scriptwriting & Storytelling',pdf:''},
+ {t:'Mobile Photography',pdf:''}
+];
+var GPAL=[['#E879F9','#A855F7'],['#FB923C','#F472B6'],['#A855F7','#6366F1'],['#F472B6','#FB923C'],['#6366F1','#06B6D4'],['#06B6D4','#A855F7'],['#FB923C','#E879F9'],['#F472B6','#A855F7']];
+var BADGES=[
+ {n:'First Guide',d:'1 guide complete',ic:'book',ok:function(st){return st.guides>=1;}},
+ {n:'Streak Hero',d:'3 din streak',ic:'flame',ok:function(st){return st.streak>=3;}},
+ {n:'Editor',d:'5 guides complete',ic:'clapper',ok:function(st){return st.guides>=5;}},
+ {n:'Weekend Warrior',d:'Sat + Sun active',ic:'calendar',ok:function(st){return weekendPair(st.days||[]);}},
+ {n:'Creator',d:'1.5K XP',ic:'star',ok:function(st){return st.xp>=1500;}},
+ {n:'Pro',d:'3K XP',ic:'crown',ok:function(st){return st.xp>=3000;}}
+];
+
+var PEERS=[2400,1800,1500,1350,900,600,300]; // anonymous demo board — sirf XP numbers, koi fake identity/follower nahi
+function weekendPair(days){
+  var set={}; (days||[]).forEach(function(d){ set[d]=1; });
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  for(var dstr in set){
+    var d=new Date(dstr+'T12:00:00'); var dow=d.getDay();
+    if(dow===6){ var s=new Date(d); s.setDate(d.getDate()+1); if(set[iso(s)]) return true; }
+    if(dow===0){ var s2=new Date(d); s2.setDate(d.getDate()-1); if(set[iso(s2)]) return true; }
+  }
+  return false;
+}
+function rankFor(xp){ var r=1; PEERS.forEach(function(x){ if(x>xp) r++; }); return r; }
+function renderBoard(st,rk){
+  var el=document.getElementById('boardRows'), by=document.getElementById('boardYou'); if(!el) return;
+  var pr=getProfile();
+  var rows=PEERS.map(function(x){ return {xp:x,me:false}; });
+  if(pr) rows.push({xp:st.xp,me:true});
+  rows.sort(function(p,q){ return q.xp-p.xp; });
+  var shown=rows.slice(0,3);
+  var meRow=rows.filter(function(r){ return r.me; })[0];
+  if(meRow && shown.indexOf(meRow)===-1) shown.push(meRow);
+  var h='';
+  shown.forEach(function(r){
+    var pos=rows.indexOf(r)+1;
+    h+='<div class="brow'+(r.me?' me':'')+'"><span class="rk">#'+pos+'</span><span class="bxp">'+fmtXP(r.xp)+(r.me?' · Tum':'')+'</span></div>';
+  });
+  el.innerHTML=h;
+  if(by&&pr) by.textContent='#'+rk+' · '+fmtXP(st.xp);
+}
+function renderGift(rk){
+  var g=document.getElementById('giftStrip'), gt=document.getElementById('giftText'); if(!g||!gt) return;
+  if(rk<=3){ g.classList.add('on'); gt.textContent='Free Guide Gift Unlocked! Top 3 mein ho'; }
+  else { g.classList.remove('on'); gt.textContent='Next week top 3 bano — Free Guide Gift pao'; }
+}
 function updateProfileStats(){
   var pr=getProfile();
   var st=computeStats(pr);
   var li=levelInfo(st.xp);
+  var tot=li.next? Math.max(0,Math.min(1,(st.xp||0)/li.next)) : 1; // 1.2K/1.5K = 80% total-to-next
   var e1=document.getElementById('statXP'), e2=document.getElementById('statStreak'), e3=document.getElementById('statGuides');
   var s1=document.getElementById('statXPSub'), s2=document.getElementById('statStreakSub'), s3=document.getElementById('statLevel');
   if(s1) s1.textContent='XP Points';
-  if(s2) s2.textContent='Day Streak · '+st.live+' Live';
-  if(s3) s3.textContent=st.level;
+  if(s2) s2.textContent='Day Streak';
+  if(s3) s3.textContent='Guides Done';
   if(e3) e3.textContent=st.guides+'/14';
   // Animated count-up (1s) — level-up feel on load
   if(e1){
@@ -227,27 +314,29 @@ function updateProfileStats(){
     var sTarget=st.streak, s0=performance.now();
     function sStep(t){
       var p=Math.min(1,(t-s0)/1000); var eased=1-Math.pow(1-p,3);
-      e2.textContent=Math.round(sTarget*eased)+' 🔥';
-      if(p<1) requestAnimationFrame(sStep); else e2.textContent=sTarget+' 🔥';
+      e2.innerHTML=Math.round(sTarget*eased)+ICO.flame;
+      if(p<1) requestAnimationFrame(sStep); else e2.innerHTML=sTarget+ICO.flame;
     }
     requestAnimationFrame(sStep);
   }
+  var lc0=document.getElementById('liveChipText'); if(lc0) lc0.textContent=st.live+' Live';
   // Glowing XP ring fill (283 = 2*pi*45)
   var ring=document.getElementById('xpRingFill');
-  if(ring){ ring.style.strokeDashoffset='283'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ ring.style.strokeDashoffset=String(283*(1-li.pct)); }); }); }
+  if(ring){ ring.style.strokeDashoffset='283'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ ring.style.strokeDashoffset=String(283*(1-tot)); }); }); }
   // Level badge pill under avatar
   var lb=document.getElementById('levelBadge'); if(lb) lb.textContent=st.level;
   // Next level progress bar + text
   var nl=document.getElementById('nextLevelText'), nw=document.getElementById('xpNowText'), nf=document.getElementById('nextLevelFill');
-  if(nl) nl.textContent= li.next? ('Next level: '+(li.next-st.xp)+' XP aur') : 'Max Level — Pro! 👑';
+  if(nl) nl.textContent= li.next? ('Next level: '+(li.next-st.xp)+' XP aur') : 'Max Level — Pro!';
   if(nw) nw.textContent= fmtXP(st.xp)+' / '+(li.next?fmtXP(li.next):fmtXP(st.xp));
-  if(nf){ nf.style.width='0%'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ nf.style.width=(li.pct*100)+'%'; }); }); }
-  // Mini achievements — locked/unlocked sirf asal activity se
-  function ach(id,on){ var el=document.getElementById(id); if(el) el.classList.toggle('unlocked', !!on); }
-  ach('achFirst', st.guides>=1);
-  ach('achStreak', st.streak>=3);
-  ach('achEditor', st.guides>=5);
-  ach('achPro', st.xp>=1500);
+  if(nf){ nf.style.width='0%'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ nf.style.width=(tot*100)+'%'; }); }); }
+  try{ renderWeekDots(getActivity()); }catch(e){}
+  try{ renderGuidesGrid(); }catch(e){}
+  try{ renderBadges(st); }catch(e){}
+  var rk=rankFor(st.xp);
+  var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+rk;
+  try{ renderBoard(st, rk); }catch(e){}
+  try{ renderGift(rk); }catch(e){}
 }
 
 
@@ -918,4 +1007,112 @@ document.querySelectorAll('#bundleChips .chip').forEach(function(ch){
     });
   }
   console.log(tag, 'ready');
+})();
+
+/* ===== Winner profile: week strip, guides grid, badges, edit sheet ===== */
+function renderWeekDots(a){
+  var el=document.getElementById('weekDots'); if(!el) return;
+  var now=new Date(); var dow=(now.getDay()+6)%7; // Mon=0
+  var mon=new Date(now); mon.setDate(now.getDate()-dow);
+  var days=(a&&a.days)||[];
+  var h='';
+  for(var i=0;i<7;i++){
+    var d=new Date(mon); d.setDate(mon.getDate()+i);
+    var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    h+='<span class="wdot'+(i>=5?' wk':'')+(days.indexOf(ds)>-1?' on':'')+(i===dow?' today':'')+'" title="'+ds+'"></span>';
+  }
+  el.innerHTML=h;
+}
+function renderGuidesGrid(){
+  var el=document.getElementById('profGuidesGrid'); if(!el) return;
+  var pr=getProfile(); var ds={}; (pr&&pr.classes||[]).forEach(function(c){ ds[c]=1; });
+  var gdone=0; GUIDES.forEach(function(g){ if(ds[g.t]) gdone++; });
+  var nextIdx=-1; for(var i=0;i<GUIDES.length;i++){ if(!ds[GUIDES[i].t]){ nextIdx=i; break; } }
+  var h='';
+  GUIDES.forEach(function(g,i){
+    var pal=GPAL[i%GPAL.length];
+    var style='background:linear-gradient(135deg,'+pal[0]+','+pal[1]+')';
+    var num=('0'+(i+1)).slice(-2);
+    if(ds[g.t]){
+      h+='<a class="g-cell done" style="'+style+'" '+(g.pdf?('href="'+g.pdf+'" target="_blank" rel="noopener"'):'href="#classes"')+'><span class="g-num">'+num+'</span><span class="g-title">'+g.t+'</span><span class="g-ck">'+ICO.check+'</span></a>';
+    } else if(i===nextIdx){
+      var pdfAttr=g.pdf?('href="'+g.pdf+'" target="_blank" rel="noopener"'):'href="#classes"';
+      h+='<div class="g-cell next" style="'+style+'"><a '+pdfAttr+' style="position:absolute;inset:0;text-decoration:none"><span class="g-num">'+num+'</span><span class="g-title" style="position:absolute;left:8px;bottom:28px;right:8px">'+g.t+'</span></a><span class="g-tag">NEXT</span><button type="button" class="g-done-btn" data-i="'+i+'">✓ Complete · +50 XP</button></div>';
+    } else {
+      h+='<div class="g-cell locked" data-lock="1" style="'+style+'"><span class="g-num">'+num+'</span><span class="g-title">'+g.t+'</span><span class="g-lock">'+ICO.lock+'</span></div>';
+    }
+  });
+  el.innerHTML=h;
+  var gc=document.getElementById('gridCount'); if(gc) gc.textContent=gdone+'/14 Done';
+}
+function renderBadges(st){
+  var el=document.getElementById('badgesGrid'); if(!el||!st) return;
+  el.innerHTML=BADGES.map(function(b){ return '<div class="bdg'+(b.ok(st)?' unlocked':'')+'">'+ICO[b.ic]+'<b>'+b.n+'</b><span>'+b.d+'</span></div>'; }).join('');
+}
+function profToast(msg){
+  var t=document.getElementById('profToast'); if(!t) return;
+  t.textContent=msg; t.hidden=false;
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; }, 2300);
+}
+(function wireWinner(){
+  var gg=document.getElementById('guidesGrid');
+  if(gg) gg.addEventListener('click',function(e){
+    var b=e.target.closest('.g-done-btn');
+    if(b){
+      var pr=getProfile();
+      if(!pr){ openSignupModal(); return; }
+      var title=GUIDES[+b.dataset.i].t;
+      pr.classes=pr.classes||[];
+      if(pr.classes.indexOf(title)===-1){ pr.classes.push(title); setProfile(pr); profToast(title+' complete! +50 XP'); }
+      return;
+    }
+    var lock=e.target.closest('.g-cell.locked');
+    if(lock){ profToast('Pehle pichle guides complete karo — order mein XP milega'); }
+  });
+  var tg=document.getElementById('tabBtnGuides'), tb=document.getElementById('tabBtnBadges');
+  if(tg) tg.addEventListener('click',function(){ tg.classList.add('active'); tb.classList.remove('active'); document.getElementById('tabGuides').hidden=false; document.getElementById('tabBadges').hidden=true; });
+  if(tb) tb.addEventListener('click',function(){ tb.classList.add('active'); tg.classList.remove('active'); document.getElementById('tabGuides').hidden=true; document.getElementById('tabBadges').hidden=false; });
+  // Edit Profile bottom sheet
+  var sheet=document.getElementById('editSheet');
+  var newImg='';
+  function openSheet(){
+    var pr=getProfile();
+    if(!pr){ openSignupModal(); return; }
+    newImg='';
+    document.getElementById('edName').value=pr.name||'';
+    document.getElementById('edUser').value=pr.user||'';
+    document.getElementById('edBio').value=pr.bio||'';
+    document.getElementById('edEmail').value=pr.email||'';
+    document.getElementById('edPhone').value=pr.phone||'';
+    var pv=document.getElementById('edPreview');
+    if(pr.img){ pv.src=pr.img; pv.style.display='block'; } else { pv.style.display='none'; }
+    sheet.hidden=false;
+  }
+  var eb=document.getElementById('editBtn');
+  if(eb) eb.addEventListener('click', openSheet);
+  var c1=document.getElementById('edCancel'), sc=document.getElementById('edScrim');
+  if(c1) c1.addEventListener('click', function(){ sheet.hidden=true; });
+  if(sc) sc.addEventListener('click', function(){ sheet.hidden=true; });
+  var ph=document.getElementById('edPhoto');
+  if(ph) ph.addEventListener('change', function(){
+    var f=ph.files&&ph.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ newImg=r.result; var pv=document.getElementById('edPreview'); pv.src=newImg; pv.style.display='block'; };
+    r.readAsDataURL(f);
+  });
+  var sv=document.getElementById('edSave');
+  if(sv) sv.addEventListener('click', function(){
+    var pr=getProfile(); if(!pr) return;
+    var nm=document.getElementById('edName').value.trim();
+    if(!nm){ profToast('Naam likhna zaroori hai'); return; }
+    pr.name=nm;
+    pr.user=document.getElementById('edUser').value.trim().replace(/^@/,'')||pr.user;
+    pr.bio=document.getElementById('edBio').value.trim();
+    pr.email=document.getElementById('edEmail').value.trim();
+    pr.phone=document.getElementById('edPhone').value.trim();
+    if(newImg) pr.img=newImg;
+    setProfile(pr);
+    sheet.hidden=true;
+    profToast('Profile save ho gaya!');
+  });
 })();
