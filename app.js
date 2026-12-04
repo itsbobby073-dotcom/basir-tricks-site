@@ -1120,7 +1120,7 @@ function profToast(msg){
 })();
 
 /* ===== Leaderboard + Rewards/Missions system (weekly XP, localStorage) ===== */
-var PEERS_W=[900,750,600,450,300,200,100]; // weekly demo peers (anonymous XP only)
+var PEERS_W=[3600,2750,1900,1200,800,450,200]; // weekly demo peers — 1st 3600, 2nd 2750, 3rd 1900
 function weekKeyOf(d){
   d=d||new Date(); var dow=(d.getDay()+6)%7; var mon=new Date(d); mon.setDate(d.getDate()-dow);
   return mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
@@ -1152,15 +1152,15 @@ function addXP(n){
 }
 function weeklyRank(){
   var a=ensureWeek(); var wx=a.weeklyXP||0; var r=1;
-  PEERS_W.forEach(function(x){ if(x>wx) r++; });
+  PEERS_W.forEach(function(x){ if(x>wx || x===wx) r++; });
   return r;
 }
 function renderLeaderboard(){
   var lbList=document.getElementById('lbList'); if(!lbList) return;
   var pr=getProfile(); var a=ensureWeek(); var wx=a.weeklyXP||0;
-  var rows=PEERS_W.map(function(x){ return {xp:x,me:false}; });
-  if(pr) rows.push({xp:wx,me:true});
-  rows.sort(function(p,q){ return q.xp-p.xp; });
+  var rows=PEERS_W.map(function(x,i){ return {xp:x,me:false,at:i*1000}; }); // pehle hasil karne wala upar
+  if(pr) rows.push({xp:wx,me:true,at:Date.now()});
+  rows.sort(function(p,q){ return (q.xp-p.xp) || ((p.at||0)-(q.at||0)); });
   var h='';
   rows.forEach(function(r,i){
     h+='<div class="lb-row'+(r.me?' me':'')+'"><span class="lb-pos">#'+(i+1)+'</span><span class="lb-xp">'+r.xp+' ایکسپی</span>'+(r.me?'<span class="lb-you-tag">تم</span>':'')+'</div>';
