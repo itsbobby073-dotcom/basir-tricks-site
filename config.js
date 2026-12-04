@@ -8,5 +8,5 @@ window.BASIR_BACKEND = {
   // Register (class) sync ke liye bhi isi URL par event=register jayega.
   SYNC_ENABLED: true,
   // Basir AI realistic server (Gemini proxy). Khali = free realistic endpoint, phir local fallback.
-  AI_SERVER_URL: ""
+  AI_SERVER_URL: "https://basir-ai.itsbobby073.workers.dev"
 };
