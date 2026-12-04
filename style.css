@@ -660,3 +660,27 @@ html,body{max-width:100%;overflow-x:hidden}
 .ai-head .wabi-sub{display:none}
 .ai-head-actions{flex:0 0 auto}
 .ai-head #aiClose{margin-inline-start:2px}
+
+/* ===== Profile XP mind-blowing: glowing ring, level badge, next-level bar, achievements ===== */
+.xp-avatar-col{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 auto;min-width:124px}
+.xp-ring-wrap{position:relative;width:124px;height:124px;display:grid;place-items:center}
+.xp-ring-wrap .avatar-wrap{margin-top:0}
+.xp-ring{position:absolute;inset:0;width:124px;height:124px;transform:rotate(-90deg);filter:drop-shadow(0 0 10px rgba(232,121,249,.5))}
+.xp-ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.xp-ring-track{stroke:rgba(255,255,255,.10)}
+.xp-ring-fill{stroke:url(#xpGrad);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.level-badge{border:1.5px solid #E879F9;background:linear-gradient(135deg,rgba(232,121,249,.18),rgba(168,85,247,.14) 55%,rgba(251,146,60,.14));color:var(--ink);font-weight:800;font-size:12px;padding:6px 14px;border-radius:999px;box-shadow:0 0 16px rgba(232,121,249,.45),inset 0 0 10px rgba(232,121,249,.15);white-space:nowrap}
+.xp-next{margin:14px 22px 0}
+.xp-next-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);font-weight:700}
+#nextLevelText{color:var(--ink)}
+.xp-next-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.xp-next-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E879F9,#A855F7,#FB923C);border-radius:999px;transition:width 1s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px rgba(232,121,249,.6)}
+.ach-row{display:flex;gap:10px;padding:14px 22px 2px;flex-wrap:wrap}
+.ach{flex:1;min-width:68px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:10px 6px;background:rgba(255,255,255,.03);filter:grayscale(1);opacity:.45;transition:all .4s ease}
+.ach i{font-size:22px;display:block;font-style:normal;line-height:1.2}
+.ach span{font-size:11px;font-weight:700;color:var(--muted)}
+.ach.unlocked{filter:none;opacity:1;border-color:rgba(232,121,249,.55);background:linear-gradient(135deg,rgba(232,121,249,.14),rgba(251,146,60,.10));box-shadow:0 0 14px rgba(232,121,249,.25)}
+.ach.unlocked span{color:var(--ink)}
+#statStreak{display:inline-block;animation:flamePulse 1.6s ease-in-out infinite}
+@keyframes flamePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:560px){.xp-avatar-col{min-width:112px}.xp-ring-wrap,.xp-ring{width:112px;height:112px}}

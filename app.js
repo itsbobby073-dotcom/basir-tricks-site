@@ -196,17 +196,58 @@ function computeStats(pr){
   var xp=done*100 + opened*50 + (a.streak||0)*25;
   return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), opened:opened};
 }
+function levelInfo(xp){
+  var steps=[{at:0,name:'Level 1 Beginner'},{at:500,name:'Level 2 Learner'},{at:1500,name:'Level 3 Creator'},{at:3000,name:'Level 4 Pro'}];
+  var i=0; for(var k=0;k<steps.length;k++){ if(xp>=steps[k].at) i=k; }
+  var cur=steps[i].at, next=(i+1<steps.length)?steps[i+1].at:null;
+  var pct= next? Math.max(0,Math.min(1,(xp-cur)/(next-cur))) : 1;
+  return {name:steps[i].name, cur:cur, next:next, pct:pct};
+}
 function updateProfileStats(){
   var pr=getProfile();
   var st=computeStats(pr);
+  var li=levelInfo(st.xp);
   var e1=document.getElementById('statXP'), e2=document.getElementById('statStreak'), e3=document.getElementById('statGuides');
   var s1=document.getElementById('statXPSub'), s2=document.getElementById('statStreakSub'), s3=document.getElementById('statLevel');
-  if(e1) e1.textContent=fmtXP(st.xp);
-  if(e2) e2.textContent=st.streak+' 🔥';
-  if(e3) e3.textContent=st.guides+'/14';
   if(s1) s1.textContent='XP Points';
   if(s2) s2.textContent='Day Streak · '+st.live+' Live';
   if(s3) s3.textContent=st.level;
+  if(e3) e3.textContent=st.guides+'/14';
+  // Animated count-up (1s) — level-up feel on load
+  if(e1){
+    var target=st.xp, t0=performance.now();
+    function step(t){
+      var p=Math.min(1,(t-t0)/1000); var eased=1-Math.pow(1-p,3);
+      e1.textContent=fmtXP(Math.round(target*eased));
+      if(p<1) requestAnimationFrame(step); else e1.textContent=fmtXP(target);
+    }
+    requestAnimationFrame(step);
+  }
+  if(e2){
+    var sTarget=st.streak, s0=performance.now();
+    function sStep(t){
+      var p=Math.min(1,(t-s0)/1000); var eased=1-Math.pow(1-p,3);
+      e2.textContent=Math.round(sTarget*eased)+' 🔥';
+      if(p<1) requestAnimationFrame(sStep); else e2.textContent=sTarget+' 🔥';
+    }
+    requestAnimationFrame(sStep);
+  }
+  // Glowing XP ring fill (283 = 2*pi*45)
+  var ring=document.getElementById('xpRingFill');
+  if(ring){ ring.style.strokeDashoffset='283'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ ring.style.strokeDashoffset=String(283*(1-li.pct)); }); }); }
+  // Level badge pill under avatar
+  var lb=document.getElementById('levelBadge'); if(lb) lb.textContent=st.level;
+  // Next level progress bar + text
+  var nl=document.getElementById('nextLevelText'), nw=document.getElementById('xpNowText'), nf=document.getElementById('nextLevelFill');
+  if(nl) nl.textContent= li.next? ('Next level: '+(li.next-st.xp)+' XP aur') : 'Max Level — Pro! 👑';
+  if(nw) nw.textContent= fmtXP(st.xp)+' / '+(li.next?fmtXP(li.next):fmtXP(st.xp));
+  if(nf){ nf.style.width='0%'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ nf.style.width=(li.pct*100)+'%'; }); }); }
+  // Mini achievements — locked/unlocked sirf asal activity se
+  function ach(id,on){ var el=document.getElementById(id); if(el) el.classList.toggle('unlocked', !!on); }
+  ach('achFirst', st.guides>=1);
+  ach('achStreak', st.streak>=3);
+  ach('achEditor', st.guides>=5);
+  ach('achPro', st.xp>=1500);
 }
 
 
