@@ -1287,10 +1287,10 @@ function toastNew(msg){ profToast(msg); }
     var txt='Basir Tricks par video editing seekho — free guides + live classes! '+link;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
     var a=getRewardsState(); a.inviteCount=(a.inviteCount||0)+1; saveA2(a);
-    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' dost invite kiye';
+    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' دوست Invite کیے';
     addXP(50); toastNew('Dost ke liye link ready! +50 XP');
   });
-  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' dost invite kiye';
+  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' دوست Invite کیے';
   // Live class countdown + join
   var liveDate=new Date('2026-12-05T17:00:00+05:00');
   function tick(){
@@ -1298,7 +1298,7 @@ function toastNew(msg){ profToast(msg); }
     var diff=liveDate-new Date();
     if(diff<=0){ el.textContent='Live chal raha hai / shuru hone wala hai!'; return; }
     var s=Math.floor(diff/1000); var d=Math.floor(s/86400); s%=86400; var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
-    el.textContent='Shuru hone mein: '+d+'d '+h+'h '+m+'m '+s+'s';
+    el.textContent='شروع ہونے میں: '+d+'d '+h+'h '+m+'m '+s+'s';
   }
   tick(); setInterval(tick,1000);
   var lb=document.getElementById('liveJoinBtn');
