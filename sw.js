@@ -1,5 +1,5 @@
 /* Basir Tricks PWA service worker — subpath safe (GitHub Pages /basir-tricks-site/) */
-const CACHE_NAME = 'basir-tricks-v2';
+const CACHE_NAME = 'basir-tricks-v3';
 const CORE = [
   './',
   './index.html',
@@ -50,17 +50,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Other same-origin assets: cache-first, then network and cache it
+  // Other same-origin assets (app.js, style.css, ...): network-first so updates
+  // reach phones on the next load; fall back to cache only when offline.
   event.respondWith(
-    caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => caches.match('./index.html'));
-    })
+    fetch(req).then((res) => {
+      if (res && res.status === 200) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });
