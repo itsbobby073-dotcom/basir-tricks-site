@@ -166,6 +166,49 @@ function isLoggedIn(){ return !!getProfile(); }
 function closeAiDrawer(){ const d=document.getElementById('aiDrawer'); const f=document.getElementById('aiFab'); if(d) d.hidden=true; if(f) f.textContent='✦ Basir AI'; }
 function openSignupModal(){ closeAiDrawer(); const m=document.getElementById('signupModal'); if(m) m.hidden=false; }
 function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
+// ---- Personal activity: XP / Streak / Level (asal activity se, nakli numbers nahi) ----
+const ACTKEY='basirActivity';
+function _todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function _yestStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function getActivity(){ try{ return JSON.parse(localStorage.getItem(ACTKEY)) || {lastActive:'', streak:0, liveAttended:0}; }catch(e){ return {lastActive:'', streak:0, liveAttended:0}; } }
+function saveActivity(a){ try{ localStorage.setItem(ACTKEY, JSON.stringify(a)); }catch(e){} }
+function touchActivity(){
+  var a=getActivity(); var t=_todayStr();
+  if(a.lastActive===t) return a;
+  if(a.lastActive===_yestStr()) a.streak=(a.streak||0)+1; else a.streak=1;
+  a.lastActive=t; saveActivity(a); return a;
+}
+function fmtXP(n){
+  if(n>=1000){ var v=(n/1000); return (Math.round(v*10)/10).toString().replace('.0','')+'K XP'; }
+  return n+' XP';
+}
+function levelForXP(xp){
+  if(xp>=3000) return 'Level 4 Pro';
+  if(xp>=1500) return 'Level 3 Creator';
+  if(xp>=500) return 'Level 2 Learner';
+  return 'Level 1 Beginner';
+}
+function computeStats(pr){
+  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'Level 1 Beginner'};
+  var a=touchActivity();
+  var done=(pr.classes||[]).length;
+  var opened=Object.keys(pr.progress||{}).length;
+  var xp=done*100 + opened*50 + (a.streak||0)*25;
+  return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), opened:opened};
+}
+function updateProfileStats(){
+  var pr=getProfile();
+  var st=computeStats(pr);
+  var e1=document.getElementById('statXP'), e2=document.getElementById('statStreak'), e3=document.getElementById('statGuides');
+  var s1=document.getElementById('statXPSub'), s2=document.getElementById('statStreakSub'), s3=document.getElementById('statLevel');
+  if(e1) e1.textContent=fmtXP(st.xp);
+  if(e2) e2.textContent=st.streak+' 🔥';
+  if(e3) e3.textContent=st.guides+'/14';
+  if(s1) s1.textContent='XP Points';
+  if(s2) s2.textContent='Day Streak · '+st.live+' Live';
+  if(s3) s3.textContent=st.level;
+}
+
 
 if(openSignup) openSignup.addEventListener('click',()=>{
   if(getProfile()){ document.getElementById('profileEdit').hidden=false; document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
@@ -313,7 +356,7 @@ function renderMyClasses(pr){
   mc.querySelectorAll('.mc-done').forEach(function(b){ b.addEventListener('click',function(){
     var p=getProfile(); if(!p) return;
     var arr=p.classes||[]; var ix=arr.indexOf(b.dataset.n);
-    if(ix>-1){ arr.splice(ix,1); } else { arr.push(b.dataset.n); if(p.current===b.dataset.n){ var nx=CLASS_LIST.filter(function(c){return arr.indexOf(c.n)===-1;})[0]; p.current=nx?nx.n:''; } }
+    if(ix>-1){ arr.splice(ix,1); } else { arr.push(b.dataset.n); var _a=getActivity(); _a.liveAttended=(_a.liveAttended||0)+1; saveActivity(_a); if(p.current===b.dataset.n){ var nx=CLASS_LIST.filter(function(c){return arr.indexOf(c.n)===-1;})[0]; p.current=nx?nx.n:''; } }
     p.classes=arr; setProfile(p);
   });});
 }
@@ -322,7 +365,7 @@ function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
   if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; document.getElementById('profileEdit').hidden=true;
-    document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; return; }
+    document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; try{ updateProfileStats(); }catch(e){} return; }
   var _gcta1=document.getElementById('guestCta'); if(_gcta1) _gcta1.hidden=true;
   auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+'، پروفائل نیچے ایڈٹ کر سکتے ہیں۔</p>';
   document.getElementById('profName').textContent=pr.name;
@@ -333,6 +376,7 @@ function renderProfile(){
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
   renderMyClasses(pr);
+  try{ updateProfileStats(); }catch(e){}
 }
 renderProfile();
 
