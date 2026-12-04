@@ -55,6 +55,8 @@
       <a href="#assistant">Wabi</a>
       <a href="#register">Sign Up</a>
       <a href="#profile">My Profile</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#rewards">Rewards</a>
     </nav>
     <a href="#register" class="btn btn-primary nav-cta">Sign Up Free</a>
     <a href="#profile" class="header-profile" id="headerProfile" title="My Profile" aria-label="My Profile"><span class="hp-hi" id="headerHi" style="display:none"></span><img id="headerProfImg" alt="My Profile" style="display:none"><span id="headerProfPh">🎬</span></a>
@@ -703,7 +705,7 @@
         <button class="btn btn-ghost" id="shareBtn">Share</button>
       </div>
       <div class="board" dir="ltr">
-        <p class="board-head"><span>Top Active</span><span id="boardYou">#5 · 1.2K XP</span></p>
+        <p class="board-head"><span>Top Active</span><span id="boardYou">#5 · 1.2K XP</span></p><a class="board-more" href="#leaderboard" dir="ltr">Poora Leaderboard dekho →</a>
         <div class="board-rows" id="boardRows"></div>
       </div>
       <div class="gift-strip" id="giftStrip" dir="ltr"><span class="gift-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-3 0-4-1.5-4-3 0-1.5 1.5-2 2.5-1C11.5 4.8 12 8 12 8zM12 8c3 0 4-1.5 4-3 0-1.5-1.5-2-2.5-1C12.5 4.8 12 8 12 8z"/></svg></span><span id="giftText">Next week top 3 bano — Free Guide Gift pao</span></div>
@@ -729,8 +731,70 @@
       </div>
     </div>
     <nav class="bottom-nav" dir="ltr">
-      <a href="#top">Home</a><a href="#classes">Classes</a><a href="#guides">Guides</a><a href="#ai-models">AI</a><a href="#profile" class="active">Profile</a>
+      <a href="#top">Home</a><a href="#classes">Classes</a><a href="#leaderboard">Rank</a><a href="#guides">Guides</a><a href="#ai-models">AI</a><a href="#profile">Profile</a>
     </nav>
+  </div>
+</section>
+
+
+
+<section id="leaderboard" class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker" dir="ltr">Top Ranking</span>
+      <h2 class="sec-title" dir="ltr">Leaderboard</h2>
+      <p class="sec-ur">Is hafte ke sab se zyada active students — XP se rank banta hai, nakli followers nahi. Har Monday nayi ranking shuru hoti hai, purane winners deewar par rehte hain.</p>
+    </div>
+    <div class="lb-you" id="lbYou" dir="ltr">
+      <b id="lbYouRank">Rank —</b>
+      <span id="lbYouXP">0 XP this week</span>
+      <small id="lbWeek">This week</small>
+    </div>
+    <div class="podium" dir="ltr" id="podium">
+      <div class="pod pod2"><span class="pod-num">2</span><b id="pod2XP">750 XP</b><small>Runner-up</small></div>
+      <div class="pod pod1"><span class="pod-crown" aria-hidden="true">👑</span><span class="pod-num">1</span><b id="pod1XP">900 XP</b><small>Is hafte ka winner</small></div>
+      <div class="pod pod3"><span class="pod-num">3</span><b id="pod3XP">600 XP</b><small>Third</small></div>
+    </div>
+    <div class="lb-list" id="lbList" dir="ltr"></div>
+    <div class="wall" dir="ltr">
+      <h3>Winners Wall — purane winners</h3>
+      <div id="wallList"></div>
+      <p class="wall-note">Har Monday top 3 yahan save hote hain. XP sirf activity se milta hai — streak tootne par XP kabhi nahi kata jata.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rewards" class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker" dir="ltr">Rewards & Missions</span>
+      <h2 class="sec-title" dir="ltr">XP Shop</h2>
+      <p class="sec-ur">XP kamao, rewards kholo. Roz ke chhote missions, doston ko dawat, live class par waqt par aao — sab par XP.</p>
+    </div>
+    <div class="xp-balance" dir="ltr"><b id="rwBalance">0 XP</b><span id="rwLevel">Level 1 Beginner</span></div>
+    <h3 class="rw-h" dir="ltr">Daily Missions — aaj ke kaam</h3>
+    <div class="mission-list" id="missionList" dir="ltr"></div>
+    <h3 class="rw-h" dir="ltr">Rewards — XP se kholo</h3>
+    <div class="rewards-grid" id="rewardsGrid" dir="ltr"></div>
+    <h3 class="rw-h" dir="ltr">Doston ko invite karo — +50 XP per dost</h3>
+    <div class="invite-card" dir="ltr">
+      <p>Apna link doston ko bhejo, har dost par +50 XP. Link browser mein copy ho jayega, dost wahan se Sign Up karega.</p>
+      <div class="invite-btns"><button type="button" class="btn btn-grad" id="inviteBtn">Link copy + WhatsApp share</button><span id="inviteCount" class="invite-count">0 dost invite kiye</span></div>
+      <input id="inviteLink" dir="ltr" readonly value="">
+    </div>
+    <h3 class="rw-h" dir="ltr">Live Class XP — waqt par aao +30 XP</h3>
+    <div class="live-xp-card" dir="ltr">
+      <b>Next Live: Video Editing (CapCut)</b>
+      <span dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT</span>
+      <span class="countdown" id="liveCountdown">—</span>
+      <button type="button" class="btn btn-primary" id="liveJoinBtn">Live join karo · +30 XP</button>
+      <small class="sec-ur" dir="rtl">Zoom link sirf Sign Up ke baad WhatsApp par aayega — yeh button attendance XP ke liye hai.</small>
+    </div>
+    <h3 class="rw-h" dir="ltr">Apna Rank Card share karo</h3>
+    <div class="share-card-box" dir="ltr">
+      <canvas id="shareCanvas" width="1080" height="1080" class="share-canvas"></canvas>
+      <div class="share-btns"><button type="button" class="btn btn-grad" id="shareCardBtn">Rank Card download karo</button><button type="button" class="btn btn-ghost" id="shareWaBtn">WhatsApp par bhejo · +20 XP</button></div>
+    </div>
   </div>
 </section>
 
@@ -869,6 +933,7 @@
 <nav class="app-nav" dir="ltr" aria-label="App">
   <a href="#top"><span aria-hidden="true">🏠</span><small>Home</small></a>
   <a href="#classes"><span aria-hidden="true">🎬</span><small>Classes</small></a>
+  <a href="#leaderboard"><span aria-hidden="true">🏆</span><small>Rank</small></a>
   <a href="#ai-models"><span aria-hidden="true">✨</span><small>AI Models</small></a>
   <a href="#profile"><span aria-hidden="true">👤</span><small>Profile</small></a>
   <button id="aiNavBtn" type="button"><span aria-hidden="true">✦</span><small>Basir AI</small></button>

@@ -1116,3 +1116,223 @@ function profToast(msg){
     profToast('Profile save ho gaya!');
   });
 })();
+
+/* ===== Leaderboard + Rewards/Missions system (weekly XP, localStorage) ===== */
+var PEERS_W=[900,750,600,450,300,200,100]; // weekly demo peers (anonymous XP only)
+function weekKeyOf(d){
+  d=d||new Date(); var dow=(d.getDay()+6)%7; var mon=new Date(d); mon.setDate(d.getDate()-dow);
+  return mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
+}
+function getA2(){ var a=getActivity(); return a; }
+function saveA2(a){ saveActivity(a); }
+function ensureWeek(){
+  var a=getA2(); var wk=weekKeyOf();
+  if(a.weekKey!==wk){
+    if(a.weekKey && (a.weeklyXP||0)>0){
+      a.winnersWall=a.winnersWall||[];
+      var top=PEERS_W.slice(0,3).concat([]);
+      if(getProfile()) top.push(a.weeklyXP||0);
+      top.sort(function(x,y){return y-x;});
+      a.winnersWall.push({week:a.weekKey, top3:top.slice(0,3)});
+      if(a.winnersWall.length>12) a.winnersWall=a.winnersWall.slice(-12);
+    }
+    a.weekKey=wk; a.weeklyXP=0;
+    saveA2(a);
+  }
+  if(typeof a.weeklyXP!=='number'){ a.weeklyXP=0; saveA2(a); }
+  return getA2();
+}
+function addXP(n){
+  var a=ensureWeek(); a.xp=(a.xp||0)+n; a.weeklyXP=(a.weeklyXP||0)+n; saveA2(a);
+  try{ updateProfileStats(); }catch(e){}
+  renderAllNew();
+  return a;
+}
+function weeklyRank(){
+  var a=ensureWeek(); var wx=a.weeklyXP||0; var r=1;
+  PEERS_W.forEach(function(x){ if(x>wx) r++; });
+  return r;
+}
+function renderLeaderboard(){
+  var lbList=document.getElementById('lbList'); if(!lbList) return;
+  var pr=getProfile(); var a=ensureWeek(); var wx=a.weeklyXP||0;
+  var rows=PEERS_W.map(function(x){ return {xp:x,me:false}; });
+  if(pr) rows.push({xp:wx,me:true});
+  rows.sort(function(p,q){ return q.xp-p.xp; });
+  var h='';
+  rows.forEach(function(r,i){
+    h+='<div class="lb-row'+(r.me?' me':'')+'"><span class="lb-pos">#'+(i+1)+'</span><span class="lb-xp">'+r.xp+' XP</span>'+(r.me?'<span class="lb-you-tag">Tum</span>':'')+'</div>';
+  });
+  lbList.innerHTML=h;
+  function pod(id,idx){ var el=document.getElementById(id); if(el) el.textContent=(rows[idx]?rows[idx].xp:0)+' XP'; }
+  pod('pod1XP',0); pod('pod2XP',1); pod('pod3XP',2);
+  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='Hafta shuru: '+weekKeyOf()+' (Monday reset)';
+  var yr=document.getElementById('lbYouRank'), yx=document.getElementById('lbYouXP');
+  if(yr) yr.textContent= pr? ('Tum — Rank #'+weeklyRank()) : 'Guest — Sign Up karo';
+  if(yx) yx.textContent= wx+' XP is hafte';
+  var wl=document.getElementById('wallList');
+  if(wl){
+    var wall=a.winnersWall||[];
+    if(!wall.length) wl.innerHTML='<p class="wall-empty">Abhi koi purana winner nahi — pehla winner is hafte banega!</p>';
+    else wl.innerHTML=wall.slice().reverse().map(function(w){
+      return '<div class="wall-row"><b>'+w.week+'</b><span>1st '+w.top3[0]+' XP · 2nd '+w.top3[1]+' XP · 3rd '+w.top3[2]+' XP</span></div>';
+    }).join('');
+  }
+  try{ renderBoard({xp:wx}, weeklyRank()); }catch(e){}
+  try{ var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+weeklyRank(); }catch(e){}
+}
+var REWARDS=[
+  {id:'free-guide', t:'Free Guide Gift', d:'Ek top guide unlock', cost:500, link:'pdf-guides/editing-capcut.pdf'},
+  {id:'prompt-pack', t:'Prompt Pack', d:'100+ ready prompts', cost:800, link:'#prompts'},
+  {id:'template-pack', t:'Template Pack', d:'Reels templates set', cost:1000, link:'#guides'},
+  {id:'pro-badge', t:'Pro Badge', d:'Profile par Pro badge', cost:1500, link:'#profile'}
+];
+var MISSIONS=[
+  {id:'open', t:'App kholo', d:'Aaj app kholo', xp:20},
+  {id:'guide', t:'1 guide padho', d:'Aaj ek guide complete karo', xp:30},
+  {id:'share', t:'Profile share karo', d:'Rank card ya link share karo', xp:20}
+];
+function getRewardsState(){
+  var a=ensureWeek();
+  a.rewards=a.rewards||{}; a.missions=a.missions||{}; a.inviteCount=a.inviteCount||0;
+  return a;
+}
+function missionDoneToday(a, id){
+  var t=_todayStr(); a.missions[a.missions.date||''] = a.missions[a.missions.date||'']||{};
+  // missions stored as {date, claimed:{id:1}}
+  if(a.missions.date!==t){ a.missions={date:t, claimed:{}}; }
+  return !!(a.missions.claimed && a.missions.claimed[id]);
+}
+function renderRewards(){
+  var g=document.getElementById('rewardsGrid'); if(!g) return;
+  var pr=getProfile(); var a=getRewardsState(); var st=computeStats(pr);
+  var b=document.getElementById('rwBalance'), lv=document.getElementById('rwLevel');
+  if(b) b.textContent=fmtXP(st.xp);
+  if(lv) lv.textContent=st.level;
+  var h='';
+  REWARDS.forEach(function(r){
+    var owned=a.rewards[r.id];
+    var can=st.xp>=r.cost && !owned;
+    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'Owned ✓':r.cost+' XP')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'Khul gaya':'Unlock karo')+'</button></div>';
+  });
+  g.innerHTML=h;
+}
+function renderMissions(){
+  var ml=document.getElementById('missionList'); if(!ml) return;
+  var pr=getProfile(); var a=getRewardsState();
+  var canOpen=true; // touchActivity already ran
+  var canGuide=(pr&&pr.classes||[]).length>0 || (a.days||[]).indexOf(_todayStr())>-1;
+  // share mission auto when invite/share clicked sets flag
+  var h='';
+  MISSIONS.forEach(function(m){
+    var done=missionDoneToday(a,m.id);
+    var can = (m.id==='open')||(m.id==='guide'?canGuide:true);
+    // share can be claimed after clicking share (handled via a.missions.shareReady)
+    if(m.id==='share') can = !!(a.missions && a.missions.shareReady);
+    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' XP</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'Ho gaya ✓':'Claim')+'</button></div>';
+  });
+  ml.innerHTML=h;
+}
+function renderAllNew(){
+  try{ renderLeaderboard(); }catch(e){}
+  try{ renderRewards(); }catch(e){}
+  try{ renderMissions(); }catch(e){}
+  try{ drawShareCard(); }catch(e){}
+}
+function drawShareCard(){
+  var cv=document.getElementById('shareCanvas'); if(!cv) return;
+  var ctx=cv.getContext('2d'); var pr=getProfile();
+  var st=computeStats(pr); var rk=weeklyRank();
+  var g=ctx.createLinearGradient(0,0,1080,1080); g.addColorStop(0,'#3B0764'); g.addColorStop(.55,'#7C3AED'); g.addColorStop(1,'#DB2777');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
+  ctx.fillStyle='rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(900,180,260,0,7); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.textAlign='center';
+  ctx.font='800 64px Inter, sans-serif'; ctx.fillText('Basir Tricks',540,140);
+  ctx.font='700 42px Inter, sans-serif'; ctx.fillText('My Rank Card',540,205);
+  ctx.font='800 120px Inter, sans-serif'; ctx.fillText('#'+rk,540,420);
+  ctx.font='700 54px Inter, sans-serif'; ctx.fillText(fmtXP(st.xp)+'  ·  '+st.level,540,510);
+  ctx.font='500 44px Inter, sans-serif'; ctx.fillText((pr?pr.name:'Guest')+'  ·  @'+(pr?pr.user:'guest'),540,590);
+  ctx.font='500 36px Inter, sans-serif'; ctx.fillText(st.streak+' Day Streak  ·  '+st.guides+'/14 Guides',540,655);
+  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.fillText('Is hafte top active bano — Free Guide Gift pao!',540,780);
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='500 30px Inter, sans-serif';
+  ctx.fillText('itsbobby073-dotcom.github.io/basir-tricks-site',540,850);
+  ctx.fillText(new Date().toLocaleDateString(),540,910);
+}
+function toastNew(msg){ profToast(msg); }
+// wire new features
+(function(){
+  ensureWeek();
+  document.addEventListener('click', function(e){
+    var rb=e.target.closest('[data-reward]');
+    if(rb && !rb.disabled){
+      var r=REWARDS.filter(function(x){return x.id===rb.dataset.reward;})[0]; if(!r) return;
+      var pr=getProfile(); if(!pr){ openSignupModal(); return; }
+      var a=getRewardsState(); var st=computeStats(pr);
+      if(st.xp<r.cost) return;
+      a.xp=(a.xp||0)-r.cost; a.weeklyXP=Math.max(0,(a.weeklyXP||0)-r.cost); a.rewards[r.id]=1; saveA2(a);
+      toastNew(r.t+' unlock ho gaya! XP kharch hue: '+r.cost);
+      if(r.link && r.link.charAt(0)==='#') location.hash=r.link; else if(r.link) window.open(r.link,'_blank');
+      renderAllNew(); try{ updateProfileStats(); }catch(ex){}
+      return;
+    }
+    var mb=e.target.closest('[data-mission]');
+    if(mb && !mb.disabled){
+      var m=MISSIONS.filter(function(x){return x.id===mb.dataset.mission;})[0]; if(!m) return;
+      var a=getRewardsState(); var t=_todayStr();
+      if(a.missions.date!==t) a.missions={date:t, claimed:{}};
+      a.missions.claimed=a.missions.claimed||{}; a.missions.claimed[m.id]=1; saveA2(a);
+      addXP(m.xp); toastNew(m.t+' complete! +'+m.xp+' XP');
+      return;
+    }
+  });
+  var iw=document.getElementById('inviteLink');
+  var base=location.href.split('#')[0];
+  if(iw) iw.value=base+'#register';
+  var ib=document.getElementById('inviteBtn');
+  if(ib) ib.addEventListener('click', function(){
+    var link=base+'#register';
+    if(navigator.clipboard) navigator.clipboard.writeText(link).catch(function(){});
+    var txt='Basir Tricks par video editing seekho — free guides + live classes! '+link;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+    var a=getRewardsState(); a.inviteCount=(a.inviteCount||0)+1; saveA2(a);
+    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' dost invite kiye';
+    addXP(50); toastNew('Dost ke liye link ready! +50 XP');
+  });
+  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' dost invite kiye';
+  // Live class countdown + join
+  var liveDate=new Date('2026-12-05T17:00:00+05:00');
+  function tick(){
+    var el=document.getElementById('liveCountdown'); if(!el) return;
+    var diff=liveDate-new Date();
+    if(diff<=0){ el.textContent='Live chal raha hai / shuru hone wala hai!'; return; }
+    var s=Math.floor(diff/1000); var d=Math.floor(s/86400); s%=86400; var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
+    el.textContent='Shuru hone mein: '+d+'d '+h+'h '+m+'m '+s+'s';
+  }
+  tick(); setInterval(tick,1000);
+  var lb=document.getElementById('liveJoinBtn');
+  if(lb) lb.addEventListener('click', function(){
+    var a=getRewardsState(); a.liveJoined=a.liveJoined||{};
+    var key='2026-12-05';
+    if(a.liveJoined[key]){ toastNew('Is class ki attendance pehle se ho gayi'); return; }
+    a.liveJoined[key]=1; saveA2(a);
+    a=getA2(); a.liveAttended=(a.liveAttended||0)+1; saveA2(a);
+    addXP(30); toastNew('Live attendance! +30 XP — Zoom link WhatsApp par aayega');
+  });
+  // Share card
+  var sc=document.getElementById('shareCardBtn');
+  if(sc) sc.addEventListener('click', function(){
+    var cv=document.getElementById('shareCanvas'); if(!cv) return;
+    var a=cv.toDataURL('image/png'); var l=document.createElement('a'); l.href=a; l.download='basir-rank-card.png'; l.click();
+    var aa=getRewardsState(); aa.missions.shareReady=1; saveA2(aa); renderAllNew();
+  });
+  var sw=document.getElementById('shareWaBtn');
+  if(sw) sw.addEventListener('click', function(){
+    var pr=getProfile(); var st=computeStats(pr); var rk=weeklyRank();
+    var txt='Main Basir Tricks par Rank #'+rk+' par hoon ('+fmtXP(st.xp)+') — apna rank banao! '+base;
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+    var aa=getRewardsState(); aa.missions.shareReady=1; saveA2(aa);
+    addXP(20); toastNew('Rank card share! +20 XP');
+  });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', renderAllNew);
+  else renderAllNew();
+})();
