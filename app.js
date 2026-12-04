@@ -244,6 +244,45 @@ var CLASS_LIST=[
  {n:'Scriptwriting & Storytelling', g:'c13', pdf:''},
  {n:'Mobile Photography', g:'c14', pdf:''}
 ];
+// ---- Privacy masking: email/number hamesha masked (Basir ki hidayat) ----
+function _elTxt(el,txt){ if(el) el.textContent=txt; }
+function maskEmailParts(em){
+  em=(em||'').trim(); if(!em) return null;
+  var at=em.indexOf('@');
+  var local=at>0?em.slice(0,at):em, dom=at>0?em.slice(at):'';
+  return {safe:local.slice(0,3)||'•••', hidden:'•••'+dom, full:em};
+}
+function maskPhoneParts(ph){
+  ph=(ph||'').trim(); if(!ph) return null;
+  var d=ph.replace(/\D/g,'');
+  if(d.length>=8) return {safe:d.slice(0,4), hidden:'•••'+d.slice(-4), full:ph};
+  return {safe:ph.slice(0,2)||'••', hidden:'•••', full:ph};
+}
+function setMasked(id, parts){
+  var host=document.getElementById(id); if(!host) return;
+  host.textContent='';
+  if(!parts){ host.textContent='—'; return; }
+  var s=document.createElement('span'); s.className='msk-safe'; s.setAttribute('dir','ltr'); s.textContent=parts.safe; host.appendChild(s);
+  var h=document.createElement('span'); h.className='blurred'; h.setAttribute('dir','ltr'); h.setAttribute('aria-hidden','true'); h.textContent=parts.hidden; host.appendChild(h);
+  host.dataset.full=parts.full; host.dataset.revealed='0';
+}
+function wireEye(btnId, hostId){
+  var b=document.getElementById(btnId), host=document.getElementById(hostId);
+  if(!b||!host) return;
+  b.addEventListener('click',function(){
+    if(!getProfile()) return; // sirf owner — apne device par hi poora dikhe
+    if(host.dataset.revealed==='1'){
+      var full=host.dataset.full||'';
+      setMasked(hostId, hostId==='profEmail'?maskEmailParts(full):maskPhoneParts(full));
+    } else {
+      host.textContent=host.dataset.full||'';
+      host.dataset.revealed='1';
+    }
+  });
+}
+wireEye('eyeEmail','profEmail');
+wireEye('eyePhone','profPhone');
+var _gsu=document.getElementById('guestSignup'); if(_gsu) _gsu.addEventListener('click',function(){ openSignupModal(); });
 function renderMyClasses(pr){
   var mc=document.getElementById('myClasses'); if(!mc) return;
   var done=pr.classes||[], cur=pr.current||'Video Editing (CapCut)';
@@ -282,13 +321,13 @@ function renderMyClasses(pr){
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
-  if(!pr){ document.getElementById('profName').textContent='مہمان'; document.getElementById('profEmail').textContent='سائن اپ کے بعد نام یہاں دکھے گا'; document.getElementById('profileEdit').hidden=true;
+  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); document.getElementById('profileEdit').hidden=true;
     document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; return; }
   auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+'، پروفائل نیچے ایڈٹ کر سکتے ہیں۔</p>';
   document.getElementById('profName').textContent=pr.name;
-  document.getElementById('profEmail').textContent=pr.email;
-  document.getElementById('profPhone').textContent=pr.phone;
-  document.getElementById('peUser').value=pr.user||''; document.getElementById('peName').value=pr.name; document.getElementById('peEmail').value=pr.email; document.getElementById('pePhone').value=pr.phone;
+  setMasked('profEmail', maskEmailParts(pr.email));
+  setMasked('profPhone', maskPhoneParts(pr.phone));
+  document.getElementById('peUser').value=pr.user||''; document.getElementById('peName').value=pr.name; document.getElementById('peEmail').value=pr.email; document.getElementById('pePhone').value=pr.phone; var _peb=document.getElementById('peBio'); if(_peb) _peb.value=pr.bio||'';
   document.getElementById('profileEdit').hidden=false;
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
@@ -302,6 +341,7 @@ document.getElementById('saveProfile').addEventListener('click',()=>{
   pr.name=document.getElementById('peName').value.trim()||pr.name;
   document.getElementById('peEmail') && (pr.email=document.getElementById('peEmail').value.trim()||pr.email);
   pr.phone=document.getElementById('pePhone').value.trim();
+  var _pebio=document.getElementById('peBio'); if(_pebio) pr.bio=_pebio.value.trim();
   setProfile(pr);
 });
 document.getElementById('peFile').addEventListener('change',e=>{
@@ -321,6 +361,7 @@ document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()
 }));
 const editToggle=document.getElementById('editToggle');
 if(editToggle) editToggle.addEventListener('click',()=>{
+  if(!getProfile()){ openSignupModal(); return; }
   const pe=document.getElementById('profileEdit'); pe.hidden=!pe.hidden;
 });
 document.getElementById('shareBtn').addEventListener('click',()=>{
@@ -333,8 +374,11 @@ const _renderProfile=renderProfile;
 renderProfile=function(){
   _renderProfile();
   const pr=getProfile();
-  if(!pr) return;
+  var _gcta=document.getElementById('guestCta');
+  if(!pr){ if(_gcta) _gcta.hidden=false; return; }
+  if(_gcta) _gcta.hidden=true;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
+  var _pbio=document.getElementById('profBio'); if(_pbio) _pbio.textContent=(pr.bio&&pr.bio.trim())?pr.bio.trim():'Video editing seekho — free guides aur live Zoom classes.';
   var hh=document.getElementById('headerHi'); if(hh){ var fn=(pr.name||'').trim().split(' ')[0]; hh.textContent=fn?('Hi, '+fn):''; hh.style.display=fn?'inline':'none'; }
   var ah=document.getElementById('appHi'), asub=document.getElementById('appHiSub'), aimg=document.getElementById('appAvaImg'), aph2=document.getElementById('appAvaPh');
   if(ah) ah.textContent='Hi, '+((pr.name||'').trim().split(' ')[0]||'Guest');
@@ -342,7 +386,8 @@ renderProfile=function(){
   if(aimg){ if(pr.img){ aimg.src=pr.img; aimg.style.display='block'; if(aph2) aph2.style.display='none'; } else { aimg.style.display='none'; if(aph2){ aph2.style.display='grid'; aph2.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
   if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
-  document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+pr.email+' · WhatsApp: '+pr.phone;
+  var _me=maskEmailParts(pr.email), _mp=maskPhoneParts(pr.phone);
+  document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+(_me?(_me.safe+_me.hidden):'—')+' · WhatsApp: '+(_mp?(_mp.safe+_mp.hidden):'—');
   var sr=document.getElementById('satRange'), sv=document.getElementById('satVal'), sn=document.getElementById('satNote');
   var sat=(typeof pr.satisfaction!=='undefined')?pr.satisfaction:50;
   if(sr) sr.value=sat; if(sv) sv.textContent=sat+'%';

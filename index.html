@@ -665,25 +665,43 @@
       <h2 class="sec-title" dir="ltr">My Profile</h2>
       <p class="sec-ur">یہ پروفائل صفحہ عوامی ہے، بغیر لاگ ان بھی کوئی بھی بندہ کھول کر دیکھ سکتا ہے۔ اس میں گول تصویر، نام، یوزر نیم، ای میل، واٹس ایپ، کلاسیں اور فیصد اور اطمینان شامل ہیں۔ ایک سائن اپ سے تمام کلاسیں اور گائیڈز کھلتے ہیں۔</p>
     </div>
-    <div class="profile-app">
-      <div class="profile-head">
-        <div class="avatar-wrap">
+    <div class="profile-app prof2">
+      <div class="p-cover">
+        <img class="p-cover-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Cover" onerror="this.style.display='none'">
+        <span class="p-cover-badge" dir="ltr">✦ Basir Tricks Creator</span>
+      </div>
+      <div class="p-top">
+        <div class="avatar-wrap p-ava">
           <img id="profImg" alt="profile" style="display:none">
           <div class="avatar-placeholder" id="avatarPh">🎬</div>
         </div>
-        <div class="profile-info">
-          <h3 id="profName">مہمان</h3>
-          <p class="p-user" dir="ltr" id="profUser">@guest</p>
-          <p class="p-meta">ای میل: <span id="profEmail"></span> · واٹس ایپ: <span id="profPhone"></span></p>
+        <div class="p-stats">
+          <div class="p-stat"><b dir="ltr">14</b><span>Classes</span></div>
+          <div class="p-stat"><b dir="ltr">23</b><span>Editing Apps</span></div>
+          <div class="p-stat"><b dir="ltr">390</b><span>Prompts</span></div>
         </div>
-        <div class="p-actions">
-          <button class="btn btn-primary" id="editToggle">پروفائل ایڈٹ کریں</button>
-          <button class="btn btn-ghost" id="shareBtn">عوامی پروفائل شیئر کریں</button>
-        </div>
+      </div>
+      <div class="p-id">
+        <h3><span id="profName">مہمان</span><span class="badge-verified" title="Basir Tricks Student">✓</span></h3>
+        <p class="p-user" dir="ltr" id="profUser">@guest</p>
+        <p class="p-bio" id="profBio">Video editing seekho — free guides aur live Zoom classes.</p>
+        <p class="p-meta">ای میل: <span id="profEmail"></span> <button type="button" class="eye-btn" id="eyeEmail" dir="ltr" title="Sirf aap dekh sakte hain">👁</button> · واٹس ایپ: <span id="profPhone"></span> <button type="button" class="eye-btn" id="eyePhone" dir="ltr" title="Sirf aap dekh sakte hain">👁</button></p>
+        <p class="p-priv">🔒 آپ کا ای میل اور نمبر صرف آپ کو پوری طرح دکھیں گے — دوسروں کو کبھی پورا نہیں دکھے گا۔</p>
+      </div>
+      <div class="p-btns">
+        <button class="btn btn-primary" id="editToggle">✎ Edit Profile</button>
+        <a class="btn btn-ghost" id="waMsgBtn" href="https://wa.me/923379792073" target="_blank" rel="noopener" dir="ltr">💬 WhatsApp Message</a>
+        <button class="btn btn-ghost" id="shareBtn">Share</button>
+      </div>
+      <div class="p-guest" id="guestCta" hidden>
+        <b dir="ltr">Join Basir Tricks — Free</b>
+        <p>ابھی Sign Up کریں — اپنی profile بنائیں، تمام 14 classes aur guides kholein. آپ کا ای میل اور واٹس ایپ کوئی اور کبھی پورا نہیں دیکھ سکے گا۔</p>
+        <button class="btn btn-primary" id="guestSignup" dir="ltr">Sign Up karo →</button>
       </div>
       <div class="profile-edit" id="profileEdit" hidden>
         <input id="peUser" placeholder="یوزر نیم، مثال basir123">
         <input id="peName" placeholder="پورا نام">
+        <input id="peBio" placeholder="Bio — ایک لائن، مثال Video Editor, Quetta se">
         <input id="peEmail" type="email" placeholder="Email">
         <input id="pePhone" placeholder="واٹس ایپ نمبر">
         <label class="file-label">پروفائل تصویر (گول) <input type="file" id="peFile" accept="image/*"></label>
