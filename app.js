@@ -403,6 +403,8 @@ if(satRangeEl) satRangeEl.addEventListener('change',function(){
   var p=getProfile(); if(!p){ alert('Pehle Sign Up karein, phir satisfaction set ho sakta hai.'); return; }
   p.satisfaction=parseInt(satRangeEl.value,10); setProfile(p);
 });
+// Wrapped render on load: fresh load par bhi username/bio/header/about har field sahi dikhe
+renderProfile();
 
 // Basir AI — Guide Assistant (local KB, honest "Guided answers")
 const aiFab=document.getElementById('aiFab');
