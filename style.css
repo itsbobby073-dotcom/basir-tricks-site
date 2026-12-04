@@ -652,3 +652,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .ai-tabs-empty{color:var(--muted);font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:13px;line-height:2;padding:8px 4px}
 .ai-tabs-note{font-size:11px;color:var(--muted);line-height:1.9;margin:0}
 @media (min-width:760px){.ai-tabs-wrap{left:50%;right:auto;transform:translateX(-50%);width:min(480px,100vw)}}
+
+/* compact head fix */
+.ai-head{display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+.ai-head-tx{flex:1;min-width:0;text-align:center}
+.ai-head-tx b{white-space:nowrap}
+.ai-head .wabi-sub{display:none}
+.ai-head-actions{flex:0 0 auto}
+.ai-head #aiClose{margin-inline-start:2px}
