@@ -577,10 +577,41 @@ function addBubble(who, text, href){
   }
   body.scrollTop=body.scrollHeight;
 }
-function aiRespond(q){ aiTyping(true); setTimeout(function(){ aiTyping(false); const r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href); }, 650); }
+function aiClean(n){ return String(n||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#{1,4}\s*/gm,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,1200); }
+async function aiFetchReal(q){
+  // 1) Apna Gemini server (key server par secure) — config mein URL lagne par
+  var srv = (window.BASIR_BACKEND && window.BASIR_BACKEND.AI_SERVER_URL) || '';
+  if(srv){
+    try{
+      var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},20000);
+      var r=await fetch(srv.replace(/\/$/,'')+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q}),signal:ctl.signal});
+      clearTimeout(to);
+      if(r.ok){ var j=await r.json(); if(j && j.reply && String(j.reply).trim().length>5) return {text:aiClean(j.reply), source:j.source||'server'}; }
+    }catch(e){}
+  }
+  // 2) Free realistic endpoint (koi key nahi) — Urdu script system instruction prompt mein
+  try{
+    var ctl2=new AbortController(); var to2=setTimeout(function(){ctl2.abort();},20000);
+    var prompt='Basir Tricks guide assistant ki tarah jawab do. Pakistani Urdu script (Nastaliq, RTL) mein, friendly, short useful steps, max 120 words, Roman Urdu nahi. Sawal: '+q;
+    var r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai',{signal:ctl2.signal});
+    clearTimeout(to2);
+    if(r2.ok){ var t2=await r2.text(); t2=aiClean(t2); if(t2.length>10 && !/free limit|unlimited replies/i.test(t2)) return {text:t2, source:'free-real'}; }
+  }catch(e){}
+  return null;
+}
+async function aiRespond(q){
+  aiTyping(true);
+  try{
+    var real=await aiFetchReal(q);
+    aiTyping(false);
+    if(real){ addBubble('tab', real.text); return; }
+  }catch(e){ aiTyping(false); }
+  // 3) Fallback: maujooda local guided answers (kabhi khaali nahi)
+  var r=aiAnswer(q); addBubble('tab', r.t+': '+r.a, r.href);
+}
 document.querySelectorAll('#aiTopics button').forEach(b=>b.addEventListener('click',()=>{
   addBubble('me', b.dataset.q);
-  const r=aiAnswer(b.dataset.q); addBubble('tab', r.t+': '+r.a, r.href);
+  aiRespond(b.dataset.q);
 }));
 
 // ===== Basir AI Tabs — purani chats localStorage mein (per device, koi server nahi) =====
@@ -801,7 +832,7 @@ function aiPickVoice(){
   if(!aiTtsOK) return null;
   var vs=[]; try{ vs=window.speechSynthesis.getVoices()||[]; }catch(e){}
   if(!vs.length) return null;
-  var female=/female|zira|samantha|victoria|karen|moira|fiona|veena|susan|catherine|serena|aria|jenny|google us english/i;
+  var female=/female|zira|samantha|victoria|karen|moira|fiona|veena|susan|catherine|serena|aria|jenny|allison|ava|emma|olivia|sophia|google us english|microsoft aria|microsoft jenny/i;
   function f(list){ return list.filter(function(v){ return female.test(v.name||''); }); }
   var ur=vs.filter(function(v){ return /^ur/i.test(v.lang||''); });
   if(ur.length){ var fu=f(ur); return fu[0]||ur[0]; }
@@ -819,7 +850,7 @@ function aiSpeakText(text){
     var v=aiPickVoice();
     if(v){ u.voice=v; u.lang=v.lang||'en-PK'; }
     else u.lang=/[\u0600-\u06FF]/.test(clean)?'ur-PK':'en-PK';
-    u.rate=1; u.pitch=1.05;
+    u.rate=0.92; u.pitch=1.12; u.volume=1; // soft female, Wabi-call jaisi narm awaaz
     window.speechSynthesis.speak(u);
   }catch(e){}
 }

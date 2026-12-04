@@ -6,5 +6,7 @@ window.BASIR_BACKEND = {
   // Example: "https://script.google.com/macros/s/AKfyc.../exec"
   SHEET_WEBHOOK_URL: "",
   // Register (class) sync ke liye bhi isi URL par event=register jayega.
-  SYNC_ENABLED: true
+  SYNC_ENABLED: true,
+  // Basir AI realistic server (Gemini proxy). Khali = free realistic endpoint, phir local fallback.
+  AI_SERVER_URL: ""
 };
