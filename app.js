@@ -447,3 +447,38 @@ document.querySelectorAll('#bundleChips .chip').forEach(function(ch){
     ch.classList.add('active'); renderBundles(ch.dataset.bundle);
   });
 });
+
+/* ===== PWA: service worker + install (subpath safe) ===== */
+(function(){
+  var tag = 'basir-pwa';
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(err){ console.warn('SW register failed', err); });
+    });
+  }
+  var deferredInstall = null;
+  var installBtn = document.getElementById('installBtn');
+  var installHelp = document.getElementById('installHelp');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    if (installBtn) installBtn.textContent = 'Install';
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredInstall = null;
+    if (installBtn) installBtn.textContent = 'Installed ✓';
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function(){
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        if (deferredInstall.userChoice) {
+          deferredInstall.userChoice.then(function(){ deferredInstall = null; }).catch(function(){ deferredInstall = null; });
+        } else { deferredInstall = null; }
+        return;
+      }
+      if (installHelp) installHelp.hidden = false;
+    });
+  }
+  console.log(tag, 'ready');
+})();
