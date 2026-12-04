@@ -619,3 +619,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .ai-topics button{font-size:13px;line-height:1.9}
 .ai-input textarea{direction:rtl}
 .ai-add-tile{text-align:right;direction:rtl;font-size:15px;line-height:1.9}
+
+/* ===== Basir AI — Claude-style start + tabs ===== */
+.ai-head{gap:8px}
+.ai-head-actions{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.ai-icon-btn{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center}
+.ai-icon-btn:active{transform:scale(.94)}
+#aiMenuBtn{margin-inline-end:2px}
+.ai-start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+.ai-start-logo{font-size:64px;line-height:1;background:linear-gradient(135deg,#E879F9,#A855F7 55%,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ai-start-h{font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:30px;line-height:1.9;margin:6px 0 0}
+.ai-start-pill{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 18px;font-size:13px;color:var(--muted)}
+.ai-start-sub{font-family:"Noto Nastaliq Urdu","Inter",serif;color:var(--muted);font-size:14px;line-height:2;max-width:320px;margin:4px 0 0}
+.ai-drawer.has-chat .ai-start{display:none}
+.ai-drawer.has-chat .ai-body{display:flex}
+.ai-body{display:flex;flex-direction:column}
+.ai-tabs-wrap{position:absolute;inset:0;z-index:95}
+.ai-tabs-back{position:absolute;inset:0;background:rgba(4,2,10,.62)}
+.ai-tabs{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(320px,86vw);background:#1B1228;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:14px;gap:10px;overflow:hidden}
+.ai-tabs-head{display:flex;align-items:center;justify-content:space-between}
+.ai-tabs-head b{font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:18px}
+.ai-tabs-head button{background:#241A33;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+.ai-tabs-search input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit}
+.ai-tabs-new{background:linear-gradient(135deg,#E879F9,#A855F7);color:#fff;border:0;border-radius:12px;padding:11px;font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:15px;cursor:pointer}
+.ai-tabs-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.ai-tab-item{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;text-align:right}
+.ai-tab-item.on{border-color:#E879F9;background:rgba(232,121,249,.10)}
+.ai-tab-title{font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:14px;line-height:1.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-tab-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.ai-tab-actions{display:flex;gap:6px;margin-top:6px}
+.ai-tab-actions button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.ai-tabs-empty{color:var(--muted);font-family:"Noto Nastaliq Urdu","Inter",serif;font-size:13px;line-height:2;padding:8px 4px}
+.ai-tabs-note{font-size:11px;color:var(--muted);line-height:1.9;margin:0}
+@media (min-width:760px){.ai-tabs-wrap{left:50%;right:auto;transform:translateX(-50%);width:min(480px,100vw)}}

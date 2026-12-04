@@ -427,6 +427,7 @@ function setAiDrawer(open){
   if(open && sm && !sm.hidden){ aiDrawer.hidden=true; if(aiFab) aiFab.textContent='✦ Basir AI'; return; }
   aiDrawer.hidden=!open;
   if(!open){ try{ aiVoiceCleanup(); }catch(e){} }
+  else { try{ aiRefreshView(); }catch(e){} }
   if(aiFab) aiFab.textContent=open?'✕ Close':'✦ Basir AI';
 }
 aiFab.addEventListener('click',()=>{ setAiDrawer(aiDrawer.hidden); });
@@ -474,6 +475,14 @@ function aiAnswer(q){
   return {t:'سمجھ گیا', a:'اس ٹاپک کے لیے — کلاس 01 کیپ کٹ گائیڈ سے شروع کریں (ایک سائن اپ پر سب گائیڈز کھلی ہیں)۔ زوم کا سوال ہو تو واٹس ایپ لیں: +92 337 9792073', href:'#register'};
 }
 function addBubble(who, text, href){
+  // Tabs: pehla message aate hi start se chat view mein jao + purani chat save
+  try{
+    if(!aiLoading){
+      if(aiDrawer && !aiDrawer.classList.contains('has-chat')){ aiDrawer.classList.add('has-chat'); }
+      var _bd=document.getElementById('aiBody'); if(_bd) _bd.hidden=false;
+      aiPersistMsg(who, text, href);
+    }
+  }catch(e){}
   const body=document.getElementById('aiBody');
   const d=document.createElement('div'); d.className='bubble '+who; d.textContent=text; body.appendChild(d);
   if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ گائیڈ کھولیں'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
@@ -481,7 +490,7 @@ function addBubble(who, text, href){
     var rb=document.createElement('button'); rb.type='button'; rb.className='ai-replay'; rb.textContent='🔊 سنیں'; rb.setAttribute('aria-label','آواز میں سنیں'); rb.title='آواز میں سنیں';
     rb.addEventListener('click',function(){ aiSpeakText(text); });
     body.appendChild(rb);
-    if(aiSpeakOn) aiSpeakText(text);
+    if(aiSpeakOn && !aiLoading) aiSpeakText(text);
   }
   body.scrollTop=body.scrollHeight;
 }
@@ -490,6 +499,129 @@ document.querySelectorAll('#aiTopics button').forEach(b=>b.addEventListener('cli
   addBubble('me', b.dataset.q);
   const r=aiAnswer(b.dataset.q); addBubble('tab', r.t+': '+r.a, r.href);
 }));
+
+// ===== Basir AI Tabs — purani chats localStorage mein (per device, koi server nahi) =====
+var AI_CHATS_KEY='basirAIChats';
+var aiChats=[];
+var aiCurrentId=null;
+var aiLoading=false; // load ke waqt persist off
+function aiLoadChats(){ try{ aiChats=JSON.parse(localStorage.getItem(AI_CHATS_KEY)||'[]')||[]; }catch(e){ aiChats=[]; } if(!Array.isArray(aiChats)) aiChats=[]; }
+function aiSaveChats(){ try{ localStorage.setItem(AI_CHATS_KEY, JSON.stringify(aiChats)); }catch(e){} }
+function aiUid(){ return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function aiCurrentChat(){ return aiChats.find(function(c){ return c.id===aiCurrentId; })||null; }
+function aiEnsureChat(){
+  var c=aiCurrentChat();
+  if(!c){
+    c={id:aiUid(), title:'نیا چیٹ', createdAt:Date.now(), updatedAt:Date.now(), msgs:[]};
+    aiChats.unshift(c); aiCurrentId=c.id; aiSaveChats();
+  }
+  return c;
+}
+function aiPersistMsg(who, text, href){
+  if(aiLoading) return;
+  var c=aiEnsureChat();
+  c.msgs.push({who:who, text:text, href:href||'', t:Date.now()});
+  if(c.msgs.length===1 && who==='me'){ c.title=String(text).slice(0,60)||c.title; }
+  c.updatedAt=Date.now();
+  aiSaveChats(); aiRenderTabs();
+}
+function aiRefreshView(){
+  var body=document.getElementById('aiBody');
+  var c=aiCurrentChat();
+  var hasMsgs = c && c.msgs && c.msgs.length>0;
+  if(aiDrawer) aiDrawer.classList.toggle('has-chat', !!hasMsgs);
+  if(body) body.hidden = !hasMsgs;
+  aiRenderTabs();
+}
+function aiNewChat(){
+  // naya tab + waps start screen (Claude jaisa). Purani chat save rehti hai (agar thi).
+  aiCurrentId=null;
+  var body=document.getElementById('aiBody');
+  if(body){ body.innerHTML='<div class="bubble tab" dir="rtl">السلام! مسئلہ کا ٹاپک چنیں یا لکھیں — میں گائیڈ کروں گا۔ تصویر، ویڈیو، فائل یا لنک بھیج سکتے ہیں۔</div>'; body.hidden=true; }
+  if(aiDrawer) aiDrawer.classList.remove('has-chat');
+  aiCloseTabs();
+  aiRenderTabs();
+  var t=document.getElementById('aiText'); if(t){ t.value=''; t.focus(); }
+}
+function aiOpenChat(id){
+  var c=aiChats.find(function(x){ return x.id===id; });
+  if(!c) return;
+  aiCurrentId=id;
+  var body=document.getElementById('aiBody');
+  aiLoading=true;
+  if(body){
+    body.innerHTML='';
+    c.msgs.forEach(function(m){
+      // addBubble loading mode mein persist nahi karta (aiLoading check)
+      addBubble(m.who, m.text, m.href||undefined);
+    });
+    if(!c.msgs.length){
+      body.innerHTML='<div class="bubble tab" dir="rtl">السلام! مسئلہ کا ٹاپک چنیں یا لکھیں — میں گائیڈ کروں گا۔ تصویر، ویڈیو، فائل یا لنک بھیج سکتے ہیں۔</div>';
+    }
+    body.scrollTop=body.scrollHeight;
+  }
+  aiLoading=false;
+  aiRefreshView();
+  aiCloseTabs();
+}
+function aiRenderTabs(filter){
+  var list=document.getElementById('aiTabsList');
+  if(!list) return;
+  var f=(filter||'').trim().toLowerCase();
+  var chats=aiChats.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
+  if(f){ chats=chats.filter(function(c){ return (c.title||'').toLowerCase().indexOf(f)>-1 || c.msgs.some(function(m){ return (m.text||'').toLowerCase().indexOf(f)>-1; }); }); }
+  list.innerHTML='';
+  if(!chats.length){
+    var em=document.createElement('div'); em.className='ai-tabs-empty'; em.setAttribute('dir','rtl');
+    em.textContent = f ? 'کوئی چیٹ نہیں ملا۔' : 'ابھی کوئی پرانی چیٹ نہیں — پہلا سوال پوچھیں، یہاں حفظ ہو جائے گا۔';
+    list.appendChild(em); return;
+  }
+  chats.forEach(function(c){
+    var item=document.createElement('div');
+    item.className='ai-tab-item'+(c.id===aiCurrentId?' on':'');
+    item.setAttribute('dir','rtl');
+    var ttl=document.createElement('div'); ttl.className='ai-tab-title'; ttl.textContent=c.title||'نیا چیٹ';
+    var meta=document.createElement('div'); meta.className='ai-tab-meta';
+    var d=new Date(c.updatedAt||c.createdAt||Date.now());
+    meta.textContent=c.msgs.length+' پیغامات · '+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    var acts=document.createElement('div'); acts.className='ai-tab-actions';
+    var openB=document.createElement('button'); openB.type='button'; openB.textContent='کھولیں';
+    openB.addEventListener('click', function(){ aiOpenChat(c.id); });
+    var renB=document.createElement('button'); renB.type='button'; renB.textContent='✏';
+    renB.title='نام بدلیں';
+    renB.addEventListener('click', function(){
+      var n=prompt('چیٹ کا نیا نام:');
+      if(n && n.trim()){ c.title=n.trim().slice(0,60); aiSaveChats(); aiRenderTabs(document.getElementById('aiTabsSearch')?document.getElementById('aiTabsSearch').value:''); }
+    });
+    var delB=document.createElement('button'); delB.type='button'; delB.textContent='🗑';
+    delB.title='حذف کریں';
+    delB.addEventListener('click', function(){
+      if(!confirm('یہ چیٹ حذف کر دیں؟')) return;
+      aiChats=aiChats.filter(function(x){ return x.id!==c.id; });
+      if(aiCurrentId===c.id){ aiNewChat(); }
+      aiSaveChats(); aiRenderTabs();
+    });
+    acts.appendChild(openB); acts.appendChild(renB); acts.appendChild(delB);
+    item.appendChild(ttl); item.appendChild(meta); item.appendChild(acts);
+    list.appendChild(item);
+  });
+}
+function aiOpenTabs(){
+  aiLoadChats(); aiRenderTabs();
+  var w=document.getElementById('aiTabsWrap'); if(w) w.hidden=false;
+}
+function aiCloseTabs(){ var w=document.getElementById('aiTabsWrap'); if(w) w.hidden=true; }
+(function(){
+  aiLoadChats();
+  var mb=document.getElementById('aiMenuBtn'); if(mb) mb.addEventListener('click', aiOpenTabs);
+  var sb=document.getElementById('aiSearchBtn'); if(sb) sb.addEventListener('click', function(){ aiOpenTabs(); var s=document.getElementById('aiTabsSearch'); if(s) s.focus(); });
+  var nb=document.getElementById('aiNewChatBtn'); if(nb) nb.addEventListener('click', aiNewChat);
+  var tc=document.getElementById('aiTabsClose'); if(tc) tc.addEventListener('click', aiCloseTabs);
+  var tb=document.getElementById('aiTabsBack'); if(tb) tb.addEventListener('click', aiCloseTabs);
+  var tn=document.getElementById('aiTabsNew'); if(tn) tn.addEventListener('click', aiNewChat);
+  var ts=document.getElementById('aiTabsSearch'); if(ts) ts.addEventListener('input', function(){ aiRenderTabs(ts.value); });
+})();
+
 // Basir AI — Wabi-style chat UI: attach (picture/video/audio/file) + link paste.
 // Honest limit: attachments are only confirmed by name/type here. Real AI
 // analysis of pictures/videos needs a secure server key (not in frontend).

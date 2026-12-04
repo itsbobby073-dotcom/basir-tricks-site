@@ -753,22 +753,48 @@
 <!-- Basir AI — Guide Assistant (floating button + drawer) -->
 <button id="aiFab" dir="ltr">✦ Basir AI</button>
 <div class="ai-drawer" id="aiDrawer" hidden>
-  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button type="button" class="ai-head-speak on" id="aiSpeakHead" aria-label="آواز جواب آن/آف" title="آواز جواب آن/آف" aria-pressed="true">🔊</button><button id="aiClose" aria-label="Close chat">✕</button></div>
-  <div class="ai-body" id="aiBody">
+  <div class="ai-head">
+    <button type="button" class="ai-icon-btn" id="aiMenuBtn" aria-label="پرانی چیٹس" title="پرانی چیٹس">☰</button>
+    <span class="ai-avatar" aria-hidden="true">✦</span>
+    <span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span>
+    <span class="ai-head-actions">
+      <button type="button" class="ai-icon-btn" id="aiSearchBtn" aria-label="چیٹس تلاش کریں" title="چیٹس تلاش کریں">🔍</button>
+      <button type="button" class="ai-icon-btn" id="aiNewChatBtn" aria-label="نیا چیٹ" title="نیا چیٹ">✚</button>
+      <button type="button" class="ai-head-speak on" id="aiSpeakHead" aria-label="آواز جواب آن/آف" title="آواز جواب آن/آف" aria-pressed="true">🔊</button>
+      <button id="aiClose" aria-label="Close chat">✕</button>
+    </span>
+  </div>
+  <div class="ai-start" id="aiStart">
+    <div class="ai-start-logo" aria-hidden="true">✦</div>
+    <h3 class="ai-start-h" dir="rtl">آج کیا سوچنا ہے؟</h3>
+    <div class="ai-start-pill" dir="rtl"><span dir="ltr">Basir Tricks</span> · مفت</div>
+    <p class="ai-start-sub" dir="rtl">مسئلہ کا ٹاپک چنیں یا نیچے لکھیں — میں گائیڈ کروں گا۔ تصویر، ویڈیو، فائل یا لنک بھیج سکتے ہیں۔</p>
+  </div>
+  <div class="ai-body" id="aiBody" hidden>
     <div class="bubble tab" dir="rtl">السلام! مسئلہ کا ٹاپک چنیں یا لکھیں — میں گائیڈ کروں گا۔ تصویر، ویڈیو، فائل یا لنک بھیج سکتے ہیں۔</div>
   </div>
+  <div class="ai-tabs-wrap" id="aiTabsWrap" hidden>
+    <div class="ai-tabs-back" id="aiTabsBack"></div>
+    <aside class="ai-tabs" aria-label="پرانی چیٹس">
+      <div class="ai-tabs-head"><b dir="rtl">پرانی چیٹس</b><button type="button" id="aiTabsClose" aria-label="بند کریں">✕</button></div>
+      <div class="ai-tabs-search"><input type="search" id="aiTabsSearch" placeholder="تلاش کریں…" dir="rtl"></div>
+      <button type="button" class="ai-tabs-new" id="aiTabsNew">✚ نیا چیٹ</button>
+      <div class="ai-tabs-list" id="aiTabsList" dir="rtl"></div>
+      <p class="ai-tabs-note" dir="rtl">چیٹس صرف اس ڈیوائس پر محفوظ ہوتی ہیں (سرور نہیں) — ڈیوائس بدلنے پر پرانی چیٹس نہیں آئیں گی۔</p>
+    </aside>
+  </div>
   <div class="ai-topics" id="aiTopics" dir="ltr">
-    <button data-q="capcut cut nahi lagta">کیپ کٹ کٹ</button>
-    <button data-q="zoom link">زوم لنک</button>
-    <button data-q="register kaise karna hai">سائن اپ</button>
-    <button data-q="ai video">اے آئی ویڈیو</button>
-    <button data-q="thumbnail click nahi">تھمب نیل</button>
-    <button data-q="music copyright">میوزک</button>
-    <button data-q="hook likhna hai">ہک</button>
-    <button data-q="kling hailuo pixverse sora">اے آئی ویڈیو ٹولز</button>
-    <button data-q="flux midjourney dalle ideogram">اے آئی امیج ٹولز</button>
-    <button data-q="premiere davinci after effects">پریمیئر/ڈا ونچی</button>
-    <button data-q="chatgpt claude gemini">چیٹ جی پی ٹی/کلاؤڈ/جیمنی</button>
+    <button data-q="capcut cut nahi lagta">CapCut</button>
+    <button data-q="zoom link">Zoom link</button>
+    <button data-q="register kaise karna hai">Sign Up</button>
+    <button data-q="ai video">AI video</button>
+    <button data-q="thumbnail click nahi">Thumbnail</button>
+    <button data-q="music copyright">Music</button>
+    <button data-q="hook likhna hai">Hook</button>
+    <button data-q="kling hailuo pixverse sora">AI video tools</button>
+    <button data-q="flux midjourney dalle ideogram">AI image tools</button>
+    <button data-q="premiere davinci after effects">Premiere/DaVinci</button>
+    <button data-q="chatgpt claude gemini">ChatGPT/Claude/Gemini</button>
   </div>
   <div class="ai-preview" id="aiPreview" hidden></div>
   <div class="ai-typing" id="aiTyping" hidden><span></span><span></span><span></span><small dir="rtl">لکھ رہا ہے…</small></div>
@@ -786,7 +812,7 @@
     <button type="button" class="ai-voice-btn" id="aiMicBtn" aria-label="آواز پیغام (مائیک)" title="آواز پیغام (مائیک)">🎙</button>
     <button type="button" class="ai-voice-btn on" id="aiSpeakBtn" aria-label="آواز جواب آن/آف" title="آواز جواب آن/آف" aria-pressed="true">🔊</button>
     <input type="file" id="aiFile" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.doc,.docx" multiple hidden>
-    <textarea id="aiText" rows="1" placeholder="مسئلہ لکھیں… یا لنک پیسٹ کریں"></textarea>
+    <textarea id="aiText" rows="1" placeholder="لکھیں یا بولنے کے لیے دبائیں…"></textarea>
     <button dir="rtl">بھیجیں</button>
   </form>
 <div class="ai-sheet-wrap" id="aiSheetWrap" hidden>
