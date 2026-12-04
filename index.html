@@ -663,7 +663,7 @@
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Dashboard</span>
       <h2 class="sec-title" dir="ltr">My Profile</h2>
-      <p class="sec-ur">یہ پروفائل صفحہ عوامی ہے، بغیر لاگ ان بھی کوئی بھی بندہ کھول کر دیکھ سکتا ہے۔ اس میں گول تصویر، نام، یوزر نیم، ای میل، واٹس ایپ، کلاسیں اور فیصد اور اطمینان شامل ہیں۔ ایک سائن اپ سے تمام کلاسیں اور گائیڈز کھلتے ہیں۔</p>
+      <p class="sec-ur">یہ پروفائل صفحہ عوامی ہے، بغیر لاگ ان بھی کوئی بھی بندہ کھول کر دیکھ سکتا ہے۔ اس میں گول تصویر، نام، یوزر نیم، XP Points، Day Streak، Guides اور Level شامل ہیں۔ آپ کا ای میل اور واٹس ایپ ہمیشہ masked (blur) رہے گا۔</p>
     </div>
     <div class="profile-app prof2">
       <div class="p-cover">
@@ -705,7 +705,6 @@
         <p class="p-priv">🔒 آپ کا ای میل اور نمبر صرف آپ کو پوری طرح دکھیں گے — دوسروں کو کبھی پورا نہیں دکھے گا۔</p>
       </div>
       <div class="p-btns">
-        <button class="btn btn-primary" id="editToggle">✎ Edit Profile</button>
         <a class="btn btn-ghost" id="waMsgBtn" href="https://wa.me/923379792073" target="_blank" rel="noopener" dir="ltr">💬 WhatsApp Message</a>
         <button class="btn btn-ghost" id="shareBtn">Share</button>
       </div>
@@ -714,25 +713,6 @@
         <p>ابھی Sign Up کریں — اپنی profile بنائیں، تمام 14 classes aur guides kholein. آپ کا ای میل اور واٹس ایپ کوئی اور کبھی پورا نہیں دیکھ سکے گا۔</p>
         <button class="btn btn-primary" id="guestSignup" dir="ltr">Sign Up karo →</button>
       </div>
-      <div class="profile-edit" id="profileEdit" hidden>
-        <input id="peUser" placeholder="یوزر نیم، مثال basir123">
-        <input id="peName" placeholder="پورا نام">
-        <input id="peBio" placeholder="Bio — ایک لائن، مثال Video Editor, Quetta se">
-        <input id="peEmail" type="email" placeholder="Email">
-        <input id="pePhone" placeholder="واٹس ایپ نمبر">
-        <label class="file-label">پروفائل تصویر (گول) <input type="file" id="peFile" accept="image/*"></label>
-        <div><button class="btn btn-primary" id="saveProfile">محفوظ کریں</button>
-        <button class="btn btn-ghost" id="logout">لاگ آؤٹ (اس ڈیوائس)</button></div>
-      </div>
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="classes">میری کلاسیں</button>
-        <button class="tab" data-tab="about"> میرے بارے میں</button>
-        <button class="tab" data-tab="posts">گائیڈز اور پرامپٹس</button>
-      </div>
-      <div class="tab-panel" id="tab-classes"><h4>میری کلاسیں، کون سی لی، کون سی لے رہے ہو، کون سی لو گے</h4><div id="myClasses">ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔</div></div>
-      <div class="tab-panel" id="tab-about" hidden><p id="aboutText">—</p><p class="cta-note">زوم لنک صرف آپ کی ای میل اور واٹس ایپ پر آئے گا، سائن اپ طلبہ کیلئے، عوامی صفحے پر کبھی نہیں ہوتا۔ ایک سائن اپ سے تمام 14 گائیڈز کھلیں۔</p>
-<div class="sat-block" id="satBlock"><h4>ویب سائٹ اطمینان</h4><p>Basir Tricks سے کتنے مطمئن ہیں؟ <b id="satVal" dir="ltr">50%</b></p><input type="range" id="satRange" min="0" max="100" value="50" dir="ltr"><p class="cta-note" id="satNote">مطمئن ہیں یا غیر مطمئن، اپنا فیصد یہاں سیٹ کریں، پروفائل پر دکھے گا۔</p></div></div>
-      <div class="tab-panel" id="tab-posts" hidden><h4 dir="ltr">Guide PDFs & Prompt Bundles</h4><p><a class="g-link" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">CapCut Full Guide PDF ↗</a> <a class="g-link" href="pdf-guides/runway.pdf" target="_blank" rel="noopener" dir="ltr">Runway Guide PDF ↗</a> <a class="g-link" href="pdf-guides/flux.pdf" target="_blank" rel="noopener" dir="ltr">Flux Guide PDF ↗</a> <a class="g-link" href="pdf-guides/blender-3d.pdf" target="_blank" rel="noopener" dir="ltr">Blender Guide PDF ↗</a></p><p><a class="btn btn-line" href="#prompts" dir="ltr">Prompt Bundles kholein (390 prompts)</a> <a class="btn btn-line" href="#tools" dir="ltr">Editing Tools Guides</a> <a class="btn btn-line" href="#ai-models" dir="ltr">AI Models Guides</a></p></div>
     </div>
     <nav class="bottom-nav" dir="ltr">
       <a href="#top">Home</a><a href="#classes">Classes</a><a href="#guides">Guides</a><a href="#ai-models">AI</a><a href="#profile" class="active">Profile</a>

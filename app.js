@@ -252,7 +252,7 @@ function updateProfileStats(){
 
 
 if(openSignup) openSignup.addEventListener('click',()=>{
-  if(getProfile()){ document.getElementById('profileEdit').hidden=false; document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
+  if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
   openSignupModal();
 });
 if(closeSignup) closeSignup.addEventListener('click',()=> signupModal.hidden=true);
@@ -312,22 +312,6 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
 });
 
 
-var CLASS_LIST=[
- {n:'Video Editing (CapCut)', g:'c1', pdf:'editing-capcut.pdf'},
- {n:'Vlogging', g:'c2', pdf:''},
- {n:'Motion Graphics (Alight Motion)', g:'c3', pdf:'editing-alight-motion.pdf'},
- {n:'Graphic Design', g:'c4', pdf:'editing-photopea.pdf'},
- {n:'AI Tools for Creators', g:'c5', pdf:''},
- {n:'Research & Resources', g:'c6', pdf:''},
- {n:'Thumbnail Design', g:'c7', pdf:''},
- {n:'Color Grading', g:'c8', pdf:'editing-davinci-resolve.pdf'},
- {n:'Sound Design & Audio', g:'c9', pdf:''},
- {n:'Shorts/Reels Strategy', g:'c10', pdf:'editing-capcut.pdf'},
- {n:'AI Video Generation', g:'c11', pdf:'runway.pdf'},
- {n:'AI Image Prompting', g:'c12', pdf:'flux.pdf'},
- {n:'Scriptwriting & Storytelling', g:'c13', pdf:''},
- {n:'Mobile Photography', g:'c14', pdf:''}
-];
 // ---- Privacy masking: email/number hamesha masked (Basir ki hidayat) ----
 function _elTxt(el,txt){ if(el) el.textContent=txt; }
 function maskEmailParts(em){
@@ -367,89 +351,22 @@ function wireEye(btnId, hostId){
 wireEye('eyeEmail','profEmail');
 wireEye('eyePhone','profPhone');
 var _gsu=document.getElementById('guestSignup'); if(_gsu) _gsu.addEventListener('click',function(){ openSignupModal(); });
-function renderMyClasses(pr){
-  var mc=document.getElementById('myClasses'); if(!mc) return;
-  var done=pr.classes||[], cur=pr.current||'Video Editing (CapCut)';
-  var html='';
-  CLASS_LIST.forEach(function(c,i){
-    var isDone=done.indexOf(c.n)>-1;
-    var isCur=(!isDone && c.n===cur) || (!isDone && !done.length && i===0);
-    var chip=isDone?'<span class="status-chip done">✓ Le li (Completed)</span>':(isCur?'<span class="status-chip cur">Le rahe ho (In-progress)</span>':'<span class="status-chip next">Available — loge</span>');
-    var prog=(pr.progress && typeof pr.progress[c.n]!=='undefined') ? pr.progress[c.n] : (isDone?100:(isCur?40:0));
-    html+='<div class="myclass-row"><span class="mc-num">'+(i+1)+'</span><b dir="ltr">'+c.n+'</b> '+chip+
-      ' <span class="mc-prog"><span class="mc-bar"><i style="width:'+prog+'%"></i></span><b class="mc-pct" dir="ltr">'+prog+'%</b></span>'+
-      ' <input type="range" class="mc-range" min="0" max="100" value="'+prog+'" data-n="'+c.n.replace(/"/g,'&quot;')+'" dir="ltr" aria-label="Progress percent">'+
-      ' <button class="btn btn-line mc-open" data-g="'+c.g+'" dir="ltr">Open Guide</button>'+
-      (c.pdf?'<a class="g-link" href="pdf-guides/'+c.pdf+'" target="_blank" rel="noopener" dir="ltr">Guide PDF ↗</a>':'')+
-      ' <button class="btn btn-ghost mc-done" data-n="'+c.n.replace(/"/g,'&quot;')+'" dir="ltr">'+(isDone?'Undo':'Mark Done ✓')+'</button></div>';
-  });
-  html+='<p class="cta-note">Ek Sign Up = sab 14 classes open. Kisi bhi class par click karke guide kholein. Zoom link sirf email/WhatsApp par aayega.</p>';
-  mc.innerHTML=html;
-  mc.querySelectorAll('.mc-open').forEach(function(b){ b.addEventListener('click',function(){
-    document.getElementById('classes').scrollIntoView({behavior:'smooth'});
-    setTimeout(function(){ openGuide(b.dataset.g,true); },450);
-  });});
-  mc.querySelectorAll('.mc-range').forEach(function(r){ r.addEventListener('change',function(){
-    var p=getProfile(); if(!p) return; p.progress=p.progress||{}; p.progress[r.dataset.n]=parseInt(r.value,10);
-    if(parseInt(r.value,10)>=100 && (p.classes||[]).indexOf(r.dataset.n)===-1){ p.classes=(p.classes||[]).concat([r.dataset.n]); }
-    setProfile(p);
-  });});
-  mc.querySelectorAll('.mc-done').forEach(function(b){ b.addEventListener('click',function(){
-    var p=getProfile(); if(!p) return;
-    var arr=p.classes||[]; var ix=arr.indexOf(b.dataset.n);
-    if(ix>-1){ arr.splice(ix,1); } else { arr.push(b.dataset.n); var _a=getActivity(); _a.liveAttended=(_a.liveAttended||0)+1; saveActivity(_a); if(p.current===b.dataset.n){ var nx=CLASS_LIST.filter(function(c){return arr.indexOf(c.n)===-1;})[0]; p.current=nx?nx.n:''; } }
-    p.classes=arr; setProfile(p);
-  });});
-}
-
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
-  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; document.getElementById('profileEdit').hidden=true;
-    document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; try{ updateProfileStats(); }catch(e){} return; }
+  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; try{ updateProfileStats(); }catch(e){} return; }
   var _gcta1=document.getElementById('guestCta'); if(_gcta1) _gcta1.hidden=true;
-  auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+'، پروفائل نیچے ایڈٹ کر سکتے ہیں۔</p>';
+  if(auth) auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+' — نیچے آپ کی profile ہے۔</p>';
   document.getElementById('profName').textContent=pr.name;
   setMasked('profEmail', maskEmailParts(pr.email));
   setMasked('profPhone', maskPhoneParts(pr.phone));
-  document.getElementById('peUser').value=pr.user||''; document.getElementById('peName').value=pr.name; document.getElementById('peEmail').value=pr.email; document.getElementById('pePhone').value=pr.phone; var _peb=document.getElementById('peBio'); if(_peb) _peb.value=pr.bio||'';
-  document.getElementById('profileEdit').hidden=false;
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
-  renderMyClasses(pr);
+  else { if(img) img.style.display='none'; var _ph=document.getElementById('avatarPh'); if(_ph) _ph.style.display='block'; }
   try{ updateProfileStats(); }catch(e){}
 }
 renderProfile();
 
-document.getElementById('saveProfile').addEventListener('click',()=>{
-  const pr=getProfile(); if(!pr) return;
-  pr.user=(document.getElementById('peUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_').toLowerCase();
-  pr.name=document.getElementById('peName').value.trim()||pr.name;
-  document.getElementById('peEmail') && (pr.email=document.getElementById('peEmail').value.trim()||pr.email);
-  pr.phone=document.getElementById('pePhone').value.trim();
-  var _pebio=document.getElementById('peBio'); if(_pebio) pr.bio=_pebio.value.trim();
-  setProfile(pr);
-});
-document.getElementById('peFile').addEventListener('change',e=>{
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader(); r.onload=()=>{ const pr=getProfile(); if(pr){ pr.img=r.result; setProfile(pr);} }; r.readAsDataURL(f);
-});
-document.getElementById('logout').addEventListener('click',()=>{ closeAiDrawer(); localStorage.removeItem(KEY); location.reload(); });
-
-// (Per-class Register gate khatm: ek Sign Up ke baad sab guides click par auto open hain.)
-
-
-// Profile app screen: tabs + edit/share + cover/avatar
-document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{
-  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('active'));
-  t.classList.add('active');
-  ['classes','about','posts'].forEach(k=>document.getElementById('tab-'+k).hidden = k!==t.dataset.tab);
-}));
-const editToggle=document.getElementById('editToggle');
-if(editToggle) editToggle.addEventListener('click',()=>{
-  if(!getProfile()){ openSignupModal(); return; }
-  const pe=document.getElementById('profileEdit'); pe.hidden=!pe.hidden;
-});
 document.getElementById('shareBtn').addEventListener('click',()=>{
   var pubUrl=location.href.split('#')[0]+'#profile';
   if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:pubUrl}).catch(()=>{}); }
@@ -472,22 +389,12 @@ renderProfile=function(){
   if(aimg){ if(pr.img){ aimg.src=pr.img; aimg.style.display='block'; if(aph2) aph2.style.display='none'; } else { aimg.style.display='none'; if(aph2){ aph2.style.display='grid'; aph2.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
   var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
   if(hp){ if(pr.img){ hp.src=pr.img; hp.style.display='block'; if(hph) hph.style.display='none'; } else { hp.style.display='none'; if(hph){ hph.style.display='block'; hph.textContent=(pr.name||'🎬').trim().charAt(0).toUpperCase()||'🎬'; } } }
-  var _me=maskEmailParts(pr.email), _mp=maskPhoneParts(pr.phone);
-  document.getElementById('aboutText').textContent='@'+(pr.user||'guest')+' · '+pr.name+' · '+(_me?(_me.safe+_me.hidden):'—')+' · WhatsApp: '+(_mp?(_mp.safe+_mp.hidden):'—');
-  var sr=document.getElementById('satRange'), sv=document.getElementById('satVal'), sn=document.getElementById('satNote');
-  var sat=(typeof pr.satisfaction!=='undefined')?pr.satisfaction:50;
-  if(sr) sr.value=sat; if(sv) sv.textContent=sat+'%';
-  if(sn) sn.textContent=(sat>=70?'الحمدللہ، مطمئن طالب علم، شکریہ!':(sat>=40?'ٹھیک ہے، ان شاء اللہ بہتر کریں گے!':'رائے ہو گئی، ہم بہتر کریں گے!'))+' ('+sat+'/100)';
 };
 // fill edit fields on render
 const _setProfile=setProfile;
 setProfile=function(p){ _setProfile(p); };
 
-var satRangeEl=document.getElementById('satRange');
-if(satRangeEl) satRangeEl.addEventListener('change',function(){
-  var p=getProfile(); if(!p){ alert('Pehle Sign Up karein, phir satisfaction set ho sakta hai.'); return; }
-  p.satisfaction=parseInt(satRangeEl.value,10); setProfile(p);
-});
+
 // Wrapped render on load: fresh load par bhi username/bio/header/about har field sahi dikhe
 renderProfile();
 
