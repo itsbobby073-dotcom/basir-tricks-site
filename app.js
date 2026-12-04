@@ -419,7 +419,7 @@ function setAiDrawer(open){
     if(aiFab) aiFab.textContent='✦ Basir AI';
     openSignupModal();
     var m=document.getElementById('suMsg');
-    if(m) m.textContent='Pehle Sign Up / Login karein — uske baad side corner par Basir AI tap kar ke guide poochh sakte hain.';
+    if(m) m.textContent='پہلے سائن اپ / لاگ ان کریں — اس کے بعد سائیڈ کارنر پر بصیر اے آئی ٹیپ کر کے گائیڈ پوچھ سکتے ہیں۔';
     return;
   }
   // Sign Up modal khula ho to drawer uske upar kabhi nahi aayega.
@@ -452,33 +452,33 @@ document.querySelectorAll('.app-chips a').forEach(function(ch){ ch.addEventListe
 document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(false); });
 
 const KB=[
- {k:['capcut','cut nahi','lagta','smooth','speed'],t:'CapCut — cut/motion theek karein',a:'Split ko beat par lagayein, Speed curves (slow-fast-slow) aur Keyframes use karein. Class 01 ka Full Guide dekhein — practice task guide mein hai.',href:'#classes'},
- {k:['zoom','link','kahan'],t:'Zoom link kahan hai',a:'Zoom link sirf Sign Up ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Ek dafa Sign Up karein — phir sab classes open, Zoom update WhatsApp/Email par milega.',href:'#register'},
- {k:['register','sign up','account'],t:'Registration kaise karein',a:'1) Ek dafa Sign Up mein naam/email/phone/password bharein. 2) Profile banayein. 3) Sab 14 classes + guides auto open — kisi par click karke guide kholein, Zoom link Email/WhatsApp par intizar karein.',href:'#register'},
- {k:['ai video','video generate','veo','runway'],t:'AI video',a:'Pehle strong still image banayein, phir image-to-video (Veo/Runway). Har prompt mein same character words rakhein. Basir AI Models section aur Class 11 dekhein.',href:'#ai-models'},
- {k:['thumbnail','click nahi','ctr'],t:'Thumbnail click barhaye',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
- {k:['music','copyright','strike','free music'],t:'Copyright free music',a:'YouTube Audio Library / Pixabay / Pexels. CC BY par credit lazmi. Licence har track par parhna lazmi hai — warna strike ka khatra.',href:'#guides'},
- {k:['hook','likhna','viral'],t:'Hook likhein',a:'5 بنائیں — سوال / شوکنگ فٹ / کہانی / "غلط نہ کریں" / curiosity gap. سب سے strong چنیں، پہلی line میں مکمل۔ Class 13 Full Guide.',href:'#classes'}
+ {k:['capcut','cut nahi','lagta','smooth','speed'],t:'کیپ کٹ — کٹ/موشن ٹھیک کریں',a:'اسپلٹ کو بیٹ پر لگائیں، اسپیڈ کوز (آہستہ-تیز-آہستہ) اور کی فریمز استعمال کریں۔ کلاس 01 کا فل گائیڈ دیکھیں — پریکٹس ٹاسک گائیڈ میں ہے۔',href:'#classes'},
+ {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک صرف سائن اپ کے بعد واٹس ایپ/ای میل پر جاتا ہے۔ سائٹ پر کبھی پبلک نہیں ہوتا۔ ایک دفعہ سائن اپ کریں — phir sab classes open, Zoom update WhatsApp/Email par milega.',href:'#register'},
+ {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) ایک دفعہ سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں۔ 2) پروفائل بنائیں۔ 3) سب 14 کلاسیں + گائیڈز خود کھلیں — کسی پر کلک کر کے گائیڈ کھولیں، زوم لنک ای میل/واٹس ایپ پر ملے گا۔',href:'#register'},
+ {k:['ai video','video generate','veo','runway'],t:'اے آئی ویڈیو',a:'پہلے سٹرونگ سٹل امیج بنائیں، پھر امیج-ٹو-ویڈیو (وی او/رن وے)۔ ہر پرامپٹ میں سیم کریکٹر لفظ رکھیں۔ بصیر اے آئی ماڈلز سیکشن اور کلاس 11 دیکھیں۔',href:'#ai-models'},
+ {k:['thumbnail','click nahi','ctr'],t:'تھمب نیل کلک بڑھائیں',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
+ {k:['music','copyright','strike','free music'],t:'کاپی رائٹ فری میوزک',a:'یوٹیوب آڈیو لائبریری / پکسا بے / پیکسلز۔ سی سی بائے پر کریڈٹ لازمی۔ لائسنس ہر ٹریک پر پڑھنا لازمی ہے — ورنہ اسٹرائک کا خطرہ۔',href:'#guides'},
+ {k:['hook','likhna','viral'],t:'ہک لکھیں',a:'5 بنائیں — سوال / شوکنگ فٹ / کہانی / "غلط نہ کریں" / curiosity gap. سب سے strong چنیں، پہلی line میں مکمل۔ Class 13 Full Guide.',href:'#classes'}
 ,
- {k:['kling','hailuo','pixverse','sora','ai video tools','video tools'],t:'AI video tools — Kaunsa kab',a:'Kling AI: لمبے smooth شاٹ، کردار برقرار۔ Hailuo (MiniMax): حقیقی چہرے، مفت کریڈٹ۔ PixVerse: ایفیکٹ/ٹرانزیشن۔ Sora: لمبی سنیمٹک (رسمی رسائی)۔ Veo: حقیقت پسند۔ ہمیشہ image-to-video پہلے strong still سے شروع کریں۔ Basir AI Models section میں official links ہیں۔',href:'#ai-models'},
- {k:['flux','midjourney','dalle','dall-e','stable diffusion','ideogram','leonardo','ai image','image tools'],t:'AI image tools — Kaunsa kab',a:'Flux: حقیقت پسند چہرے۔ Midjourney: آرٹسٹک پوسٹر۔ DALL-E (ChatGPT): سادہ زبان۔ Stable Diffusion: اوپن سورس کنٹرول۔ Ideogram: ٹیکسٹ پوسٹر بہترین۔ Leonardo: گیم/آرٹ۔ Nano Banana/Gemini: اپنی فوٹو ایڈٹ۔',href:'#ai-models'},
- {k:['chatgpt','claude','gemini','script helper','اسکرپٹ'],t:'ChatGPT / Claude / Gemini',a:'ChatGPT: روز کے کام، ہک، پرامپٹ۔ Claude: لمبی اسکرپٹ اور وثیق لکھائی۔ Gemini: ریسرچ + AI امیج/ویڈیو آل ان ون۔ تینوں مفت ٹائر دیتے ہیں — رسمی سائٹ سے اپ گریڈ کریں۔',href:'#ai-models'},
- {k:['premiere','davinci','after effects','vn','inshot','kinemaster','blender','filmora','canva','photopea','lightroom'],t:'Editing tools — Guide',a:'CapCut سے شروع (فون) → DaVinci (مفت پرو کلر) → Premiere (ڈیسکٹاپ پرو) → After Effects (موشن)۔ VN/InShot/KineMaster موبائل کے لیے۔ Tools section میں ہر ایک کا پورا گائیڈ کھولیں۔',href:'#tools'},
- {k:['premium','crack','pirated','pro chahiye'],t:'Premium tools legally',a:'Adobe CC مفت ٹرائل رسمی سائٹ سے، DaVinci مفت، CapCut Pro رسمی ایپ میں۔ Cracked کبھی نہ لیں — strike، malware اور account بند ہونے کا خطرہ۔ ہمیشہ official site دیکھیں۔',href:'#tools'},
- {k:['prompt','copy','picture'],t:'AI picture prompts',a:'Prompts section میں 8 تیار پرامپٹس ہیں — Copy دبائیں، bracket والا حصہ بدلئے۔ فارمولا: Subject + Scene + Light + Camera + Style + Format۔',href:'#prompts'}
+ {k:['kling','hailuo','pixverse','sora','ai video tools','video tools'],t:'اے آئی ویڈیو ٹولز — کون سا کب',a:'کلنگ اے آئی: لمبے سموتھ شاٹ، کردار برقرار۔ ہائیلو (منی میکس): حقیقی چہرے، مفت کریڈٹ۔ پکس ورس: ایفیکٹ/ٹرانزیشن۔ سورا: لمبی سنیمٹک (رسمی رسائی)۔ وی او: حقیقت پسند۔ ہمیشہ امیج-ٹو-ویڈیو پہلے سٹرونگ سٹل سے شروع کریں۔ بصیر اے آئی ماڈلز سیکشن میں آفیشل لنکس ہیں۔',href:'#ai-models'},
+ {k:['flux','midjourney','dalle','dall-e','stable diffusion','ideogram','leonardo','ai image','image tools'],t:'اے آئی امیج ٹولز — کون سا کب',a:'فلکس: حقیقت پسند چہرے۔ مڈ جرنی: آرٹسٹک پوسٹر۔ ڈی اے ایل-ای (چیٹ جی پی ٹی): سادہ زبان۔ سٹیبل ڈفیوژن: اوپن سورس کنٹرول۔ آئیڈیوگرام: ٹیکسٹ پوسٹر بہترین۔ لیونارڈو: گیم/آرٹ۔ نینو بنانا/جیمنی: اپنی فوٹو ایڈٹ۔',href:'#ai-models'},
+ {k:['chatgpt','claude','gemini','script helper','اسکرپٹ'],t:'چیٹ جی پی ٹی / کلاؤڈ / جیمنی',a:'چیٹ جی پی ٹی: روز کے کام، ہک، پرامپٹ۔ کلاؤڈ: لمبی اسکرپٹ اور وثیق لکھائی۔ جیمنی: ریسرچ + اے آئی امیج/ویڈیو آل ان ون۔ تینوں مفت ٹائر دیتے ہیں — رسمی سائٹ سے اپ گریڈ کریں۔',href:'#ai-models'},
+ {k:['premiere','davinci','after effects','vn','inshot','kinemaster','blender','filmora','canva','photopea','lightroom'],t:'ایڈیٹنگ ٹولز — گائیڈ',a:'کیپ کٹ سے شروع (فون) → ڈا ونچی (مفت پرو کلر) → پریمیئر (ڈیسکٹاپ پرو) → افٹر ایفیکٹس (موشن)۔ وی این/ان شاٹ/کائین ماسٹر موبائل کے لیے۔ ٹولز سیکشن میں ہر ایک کا پورا گائیڈ کھولیں۔',href:'#tools'},
+ {k:['premium','crack','pirated','pro chahiye'],t:'پریمیم ٹولز قانونی طور پر',a:'ایڈوب سی سی مفت ٹرائل رسمی سائٹ سے، ڈا ونچی مفت، کیپ کٹ پرو رسمی ایپ میں۔ کریکڈ کبھی نہ لیں — اسٹرائک، مال ویئر اور اکاؤنٹ بند ہونے کا خطرہ۔ ہمیشہ آفیشل سائٹ دیکھیں۔',href:'#tools'},
+ {k:['prompt','copy','picture'],t:'اے آئی پکچر پرامپٹس',a:'پرامپٹس سیکشن میں 8 تیار پرامپٹس ہیں — کاپی دبائیں، بریکٹ والا حصہ بدلیں۔ فارمولا: سبجیکٹ + سین + لائٹ + کیمرہ + سٹائل + فارمیٹ۔',href:'#prompts'}
 ];
 function aiAnswer(q){
   const s=(q||'').toLowerCase();
   const hit=KB.find(e=>e.k.some(k=>s.includes(k)));
   if(hit) return hit;
-  return {t:'Samajh gaya', a:'Ye topic ke liye — Class 01 CapCut guide se shuru karein (ek Sign Up par sab guides open hain). Zoom sawal ho to WhatsApp lein: +92 337 9792073', href:'#register'};
+  return {t:'سمجھ گیا', a:'اس ٹاپک کے لیے — کلاس 01 کیپ کٹ گائیڈ سے شروع کریں (ایک سائن اپ پر سب گائیڈز کھلی ہیں)۔ زوم کا سوال ہو تو واٹس ایپ لیں: +92 337 9792073', href:'#register'};
 }
 function addBubble(who, text, href){
   const body=document.getElementById('aiBody');
   const d=document.createElement('div'); d.className='bubble '+who; d.textContent=text; body.appendChild(d);
-  if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ Guide kholein'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
+  if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ گائیڈ کھولیں'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
   if(who==='tab'){
-    var rb=document.createElement('button'); rb.type='button'; rb.className='ai-replay'; rb.textContent='🔊 Sunen'; rb.setAttribute('aria-label','Voice mein sunen'); rb.title='Voice mein sunen';
+    var rb=document.createElement('button'); rb.type='button'; rb.className='ai-replay'; rb.textContent='🔊 سنیں'; rb.setAttribute('aria-label','آواز میں سنیں'); rb.title='آواز میں سنیں';
     rb.addEventListener('click',function(){ aiSpeakText(text); });
     body.appendChild(rb);
     if(aiSpeakOn) aiSpeakText(text);
@@ -559,8 +559,8 @@ document.getElementById('aiForm').addEventListener('submit',e=>{
   addBubble('me', label);
   if(files.length || link){
     var names=files.map(function(a){ return a.name+' ('+a.kind+', '+aiSize(a.size)+')'; }).join(', ');
-    var extra=(names?('File mil gayi: '+names+'. '):'')+(link?('Link mil gaya: '+link+' . '):'');
-    addBubble('tab', extra+'Ye abhi sirf confirm hai — asal AI analysis (picture/video/link parhna) ke liye secure server key chahiye, jo abhi frontend mein nahi hai. Text wala sawal ho to likhein, main guide karunga.');
+    var extra=(names?('فائل مل گئی: '+names+'. '):'')+(link?('لنک مل گیا: '+link+' . '):'');
+    addBubble('tab', extra+'یہ ابھی صرف کنفرم ہے — اصل اے آئی تجزیہ (تصویر/ویڈیو/لنک پڑھنا) کے لیے سیکیور سرور کی چاہیے، جو ابھی فرنٹ اینڈ میں نہیں ہے۔ ٹیکسٹ والا سوال ہو تو لکھیں، میں گائیڈ کروں گا۔');
   }
   if(q){ aiRespond(q); }
   document.getElementById('aiText').value='';
@@ -614,7 +614,7 @@ function aiSpeakUI(){
     btn.textContent=aiSpeakOn?'🔊':'🔇';
     btn.classList.toggle('on',aiSpeakOn);
     btn.setAttribute('aria-pressed',aiSpeakOn?'true':'false');
-    btn.title=aiSpeakOn?'Voice replies ON — tap to mute':'Voice replies OFF — tap to speak';
+    btn.title=aiSpeakOn?'آواز جواب آن — میوٹ کے لیے ٹیپ':'آواز جواب آف — بولنے کے لیے ٹیپ';
   });
 }
 function aiToggleSpeak(){
@@ -624,9 +624,9 @@ function aiToggleSpeak(){
 }
 if(aiSpeakBtn) aiSpeakBtn.addEventListener('click',aiToggleSpeak);
 if(aiSpeakHead) aiSpeakHead.addEventListener('click',aiToggleSpeak);
-if(!aiTtsOK){ [aiSpeakBtn,aiSpeakHead].forEach(function(b){ if(b){ b.disabled=true; b.title='Is browser mein voice support nahi'; b.textContent='🔇'; b.classList.remove('on'); } }); }
+if(!aiTtsOK){ [aiSpeakBtn,aiSpeakHead].forEach(function(b){ if(b){ b.disabled=true; b.title='اس براؤزر میں آواز سپورٹ نہیں'; b.textContent='🔇'; b.classList.remove('on'); } }); }
 if(!aiMicOK){
-  if(aiMicBtn){ aiMicBtn.disabled=true; aiMicBtn.title='Is browser mein voice support nahi'; }
+  if(aiMicBtn){ aiMicBtn.disabled=true; aiMicBtn.title='اس براؤزر میں آواز سپورٹ نہیں'; }
   if(aiVoiceHint) aiVoiceHint.hidden=false;
 }
 aiSpeakUI();
@@ -652,7 +652,7 @@ async function aiStartRec(){
       aiRec.rec.start();
     }catch(e){
       aiRec.stream=null; aiRec.rec=null;
-      if(!aiSR){ aiRec.active=false; aiRecUI(false); addBubble('tab','Mic permission nahi mili — browser settings mein mic allow karein, phir dobara try karein.'); return; }
+      if(!aiSR){ aiRec.active=false; aiRecUI(false); addBubble('tab','مائیک رسائی نہیں ملی — براؤزر سیٹنگز میں مائیک اجازت دیں، پھر دوبارہ آزمائیں۔'); return; }
     }
   }
   if(aiSR){
@@ -668,7 +668,7 @@ async function aiStartRec(){
       aiRec.sr=r; r.start();
     }catch(e){ aiRec.sr=null; }
   }
-  if(!aiRec.rec&&!aiRec.sr){ aiRec.active=false; aiRecUI(false); addBubble('tab','Voice is waqt start nahi ho payi — dobara try karein.'); return; }
+  if(!aiRec.rec&&!aiRec.sr){ aiRec.active=false; aiRecUI(false); addBubble('tab','آواز اس وقت شروع نہیں ہو پائی — دوبارہ آزمائیں۔'); return; }
   aiRec.timer=setInterval(function(){ aiRec.secs++; if(aiRecTime) aiRecTime.textContent=aiFmt(aiRec.secs); if(aiRec.secs>=60) aiStopRec(true); },1000);
 }
 function aiStopRec(send){
@@ -687,7 +687,7 @@ function aiStopRec(send){
       body.appendChild(mb); body.scrollTop=body.scrollHeight;
     }
     if(transcript){ addBubble('me',transcript); aiRespond(transcript); }
-    else if(blobUrl){ addBubble('tab','Voice message mil gaya ('+aiFmt(dur)+') — is browser mein bolna text mein nahi badla. Text mein bhi likhein taake main guide karun.'); }
+    else if(blobUrl){ addBubble('tab','آواز پیغام مل گیا ('+aiFmt(dur)+') — اس براؤزر میں بولنا ٹیکسٹ میں نہیں بدلا۔ ٹیکسٹ میں بھی لکھیں تاکہ میں گائیڈ کروں۔'); }
   };
   if(aiRec.stream){ aiRec.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); aiRec.stream=null; }
   if(aiRec.rec&&aiRec.rec.state!=='inactive'){
@@ -703,7 +703,7 @@ if(aiRecSend) aiRecSend.addEventListener('click',function(){ aiStopRec(true); })
 if(aiLangBtn) aiLangBtn.addEventListener('click',function(){
   aiRecLang=(aiRecLang==='ur-PK')?'en-PK':'ur-PK';
   aiLangBtn.textContent=(aiRecLang==='ur-PK')?'UR':'EN';
-  aiLangBtn.title='Bolne ki language: '+(aiRecLang==='ur-PK'?'Urdu':'English')+' (agle voice note se lagu)';
+  aiLangBtn.title='بولنے کی زبان: '+(aiRecLang==='ur-PK'?'اردو':'انگریزی')+' (اگلے آواز پیغام سے لاگو)';
 });
 
 // Basir AI Add sheet — Camera / All Photos / Create video-image-widget-poll / Attach file
@@ -725,10 +725,10 @@ if(aiLangBtn) aiLangBtn.addEventListener('click',function(){
   var c=document.getElementById('addCamera'); if(c) c.addEventListener('click', function(){ pick('aiCameraFile'); });
   var g=document.getElementById('addGallery'); if(g) g.addEventListener('click', function(){ pick('aiGalleryFile'); });
   var af=document.getElementById('addAttachFile'); if(af) af.addEventListener('click', function(){ var f=document.getElementById('aiFile'); if(f) f.click(); closeSheet(); });
-  var cv=document.getElementById('addCreateVideo'); if(cv) cv.addEventListener('click', function(){ note('Create video — jald aa raha hai. Abhi apni video + se attach kar ke bhej dein, main guide karunga.'); });
-  var ci=document.getElementById('addCreateImage'); if(ci) ci.addEventListener('click', function(){ note('Create image — jald aa raha hai. Abhi apni picture + se attach kar ke bhej dein, main guide karunga.'); });
-  var cw=document.getElementById('addCreateWidget'); if(cw) cw.addEventListener('click', function(){ note('Create widget — jald aa raha hai. Abhi topic likhein, main guide karunga.'); });
-  var cp=document.getElementById('addCreatePoll'); if(cp) cp.addEventListener('click', function(){ note('Create poll — jald aa raha hai. Abhi apna sawal likhein, main guide karunga.'); });
+  var cv=document.getElementById('addCreateVideo'); if(cv) cv.addEventListener('click', function(){ note('ویڈیو بنائیں — جلد آ رہا ہے۔ ابھی اپنی ویڈیو + سے اٹیچ کر کے بھیجیں، میں گائیڈ کروں گا۔'); });
+  var ci=document.getElementById('addCreateImage'); if(ci) ci.addEventListener('click', function(){ note('تصویر بنائیں — جلد آ رہا ہے۔ ابھی اپنی تصویر + سے اٹیچ کر کے بھیجیں، میں گائیڈ کروں گا۔'); });
+  var cw=document.getElementById('addCreateWidget'); if(cw) cw.addEventListener('click', function(){ note('وِجٹ بنائیں — جلد آ رہا ہے۔ ابھی ٹاپک لکھیں، میں گائیڈ کروں گا۔'); });
+  var cp=document.getElementById('addCreatePoll'); if(cp) cp.addEventListener('click', function(){ note('پول بنائیں — جلد آ رہا ہے۔ ابھی اپنا سوال لکھیں، میں گائیڈ کروں گا۔'); });
 })();
 
 // Copy prompt buttons + guide toggles for dynamically added tool cards (existing handler covers .guide-toggle already)

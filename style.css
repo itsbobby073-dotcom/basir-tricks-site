@@ -610,3 +610,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .ai-voice-msg{display:flex;flex-direction:column;gap:6px}
 .ai-voice-msg audio{max-width:220px}
 .ai-voice-cap{font-size:11px;opacity:.8}
+
+/* Basir AI — Urdu script (Nastaliq, RTL) */
+.ai-drawer .bubble,.ai-topics button,.ai-input textarea,.ai-voice-bar,.ai-voice-hint,.ai-add-tile,.ai-sheet-head b,.ai-replay,.ai-typing small,.ai-rec-label,.ai-rec-cancel,.ai-rec-send{font-family:"Noto Nastaliq Urdu","Urdu Typesetting","Inter",serif}
+.ai-drawer .bubble{white-space:pre-wrap;line-height:2.1}
+.ai-drawer .bubble.me,.ai-drawer .bubble.tab{direction:rtl;text-align:right}
+.ai-topics{direction:rtl}
+.ai-topics button{font-size:13px;line-height:1.9}
+.ai-input textarea{direction:rtl}
+.ai-add-tile{text-align:right;direction:rtl;font-size:15px;line-height:1.9}

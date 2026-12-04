@@ -753,55 +753,55 @@
 <!-- Basir AI — Guide Assistant (floating button + drawer) -->
 <button id="aiFab" dir="ltr">✦ Basir AI</button>
 <div class="ai-drawer" id="aiDrawer" hidden>
-  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button type="button" class="ai-head-speak on" id="aiSpeakHead" aria-label="Voice replies on/off" title="Voice replies on/off" aria-pressed="true">🔊</button><button id="aiClose" aria-label="Close chat">✕</button></div>
+  <div class="ai-head"><span class="ai-avatar" aria-hidden="true">✦</span><span class="ai-head-tx"><b dir="ltr">Basir AI</b><span class="wabi-sub" dir="ltr">Guide Assistant · Online</span></span><button type="button" class="ai-head-speak on" id="aiSpeakHead" aria-label="آواز جواب آن/آف" title="آواز جواب آن/آف" aria-pressed="true">🔊</button><button id="aiClose" aria-label="Close chat">✕</button></div>
   <div class="ai-body" id="aiBody">
-    <div class="bubble tab">Salam! Problem ka topic chunein ya likhein — main guide karunga. Picture, video, file ya link bhej sakte hain.</div>
+    <div class="bubble tab" dir="rtl">السلام! مسئلہ کا ٹاپک چنیں یا لکھیں — میں گائیڈ کروں گا۔ تصویر، ویڈیو، فائل یا لنک بھیج سکتے ہیں۔</div>
   </div>
   <div class="ai-topics" id="aiTopics" dir="ltr">
-    <button data-q="capcut cut nahi lagta">CapCut cut</button>
-    <button data-q="zoom link">Zoom link</button>
-    <button data-q="register kaise karna hai">Sign Up</button>
-    <button data-q="ai video">AI video</button>
-    <button data-q="thumbnail click nahi">Thumbnail</button>
-    <button data-q="music copyright">Music</button>
-    <button data-q="hook likhna hai">Hook</button>
-    <button data-q="kling hailuo pixverse sora">AI video tools</button>
-    <button data-q="flux midjourney dalle ideogram">AI image tools</button>
-    <button data-q="premiere davinci after effects">Premiere/DaVinci</button>
-    <button data-q="chatgpt claude gemini">ChatGPT/Claude/Gemini</button>
+    <button data-q="capcut cut nahi lagta">کیپ کٹ کٹ</button>
+    <button data-q="zoom link">زوم لنک</button>
+    <button data-q="register kaise karna hai">سائن اپ</button>
+    <button data-q="ai video">اے آئی ویڈیو</button>
+    <button data-q="thumbnail click nahi">تھمب نیل</button>
+    <button data-q="music copyright">میوزک</button>
+    <button data-q="hook likhna hai">ہک</button>
+    <button data-q="kling hailuo pixverse sora">اے آئی ویڈیو ٹولز</button>
+    <button data-q="flux midjourney dalle ideogram">اے آئی امیج ٹولز</button>
+    <button data-q="premiere davinci after effects">پریمیئر/ڈا ونچی</button>
+    <button data-q="chatgpt claude gemini">چیٹ جی پی ٹی/کلاؤڈ/جیمنی</button>
   </div>
   <div class="ai-preview" id="aiPreview" hidden></div>
-  <div class="ai-typing" id="aiTyping" hidden><span></span><span></span><span></span><small dir="ltr">Typing…</small></div>
+  <div class="ai-typing" id="aiTyping" hidden><span></span><span></span><span></span><small dir="rtl">لکھ رہا ہے…</small></div>
   <div class="ai-voice-bar" id="aiVoiceBar" hidden>
     <span class="ai-rec-dot" aria-hidden="true"></span>
     <span class="ai-rec-time" id="aiRecTime">0:00</span>
-    <span class="ai-rec-label" dir="ltr">Recording… bolen</span>
+    <span class="ai-rec-label" dir="rtl">ریکارڈنگ… بولیں</span>
     <button type="button" id="aiLangBtn" class="ai-lang-btn" title="Bolne ki language (EN/UR)" aria-label="Recognition language">EN</button>
-    <button type="button" id="aiRecCancel" class="ai-rec-cancel">Cancel</button>
-    <button type="button" id="aiRecSend" class="ai-rec-send">Send ✓</button>
+    <button type="button" id="aiRecCancel" class="ai-rec-cancel">منسوخ</button>
+    <button type="button" id="aiRecSend" class="ai-rec-send">بھیجیں ✓</button>
   </div>
-  <div class="ai-voice-hint" id="aiVoiceHint" hidden dir="ltr">Is browser mein voice support nahi — text chat use karein.</div>
+  <div class="ai-voice-hint" id="aiVoiceHint" hidden dir="rtl">اس براؤزر میں آواز سپورٹ نہیں — ٹیکسٹ چیٹ استعمال کریں۔</div>
   <form class="ai-input" id="aiForm">
-    <button type="button" class="ai-attach" id="aiAttachBtn" aria-label="Attach picture, video or file" title="Attach picture, video or file">+</button>
-    <button type="button" class="ai-voice-btn" id="aiMicBtn" aria-label="Voice message (mic)" title="Voice message (mic)">🎙</button>
-    <button type="button" class="ai-voice-btn on" id="aiSpeakBtn" aria-label="Voice replies on/off" title="Voice replies on/off" aria-pressed="true">🔊</button>
+    <button type="button" class="ai-attach" id="aiAttachBtn" aria-label="تصویر، ویڈیو یا فائل منسلک کریں" title="تصویر، ویڈیو یا فائل منسلک کریں">+</button>
+    <button type="button" class="ai-voice-btn" id="aiMicBtn" aria-label="آواز پیغام (مائیک)" title="آواز پیغام (مائیک)">🎙</button>
+    <button type="button" class="ai-voice-btn on" id="aiSpeakBtn" aria-label="آواز جواب آن/آف" title="آواز جواب آن/آف" aria-pressed="true">🔊</button>
     <input type="file" id="aiFile" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.doc,.docx" multiple hidden>
-    <textarea id="aiText" rows="1" placeholder="Problem likhein… ya link paste karein"></textarea>
-    <button dir="ltr">Send</button>
+    <textarea id="aiText" rows="1" placeholder="مسئلہ لکھیں… یا لنک پیسٹ کریں"></textarea>
+    <button dir="rtl">بھیجیں</button>
   </form>
 <div class="ai-sheet-wrap" id="aiSheetWrap" hidden>
   <div class="ai-sheet-back" id="aiSheetBack"></div>
   <div class="ai-sheet" id="aiSheet" role="dialog" aria-label="Add">
     <div class="ai-sheet-grip" aria-hidden="true"></div>
-    <div class="ai-sheet-head"><b>Add</b><button type="button" id="aiSheetClose" aria-label="Close add sheet">✕</button></div>
+    <div class="ai-sheet-head"><b>جوڑیں</b><button type="button" id="aiSheetClose" aria-label="Close add sheet">✕</button></div>
     <div class="ai-sheet-grid">
-      <button type="button" id="addCamera" class="ai-add-tile"><span aria-hidden="true">📷</span>Camera</button>
-      <button type="button" id="addGallery" class="ai-add-tile"><span aria-hidden="true">🖼</span>All Photos</button>
-      <button type="button" id="addCreateVideo" class="ai-add-tile"><span aria-hidden="true">🎬</span>Create video</button>
-      <button type="button" id="addCreateWidget" class="ai-add-tile"><span aria-hidden="true">▣</span>Create widget</button>
-      <button type="button" id="addCreateImage" class="ai-add-tile"><span aria-hidden="true">🖼</span>Create image</button>
-      <button type="button" id="addCreatePoll" class="ai-add-tile"><span aria-hidden="true">📊</span>Create poll</button>
-      <button type="button" id="addAttachFile" class="ai-add-tile"><span aria-hidden="true">📄</span>Attach file</button>
+      <button type="button" id="addCamera" class="ai-add-tile"><span aria-hidden="true">📷</span>کیمرہ</button>
+      <button type="button" id="addGallery" class="ai-add-tile"><span aria-hidden="true">🖼</span>تمام تصاویر</button>
+      <button type="button" id="addCreateVideo" class="ai-add-tile"><span aria-hidden="true">🎬</span>ویڈیو بنائیں</button>
+      <button type="button" id="addCreateWidget" class="ai-add-tile"><span aria-hidden="true">▣</span>وِجٹ بنائیں</button>
+      <button type="button" id="addCreateImage" class="ai-add-tile"><span aria-hidden="true">🖼</span>تصویر بنائیں</button>
+      <button type="button" id="addCreatePoll" class="ai-add-tile"><span aria-hidden="true">📊</span>پول بنائیں</button>
+      <button type="button" id="addAttachFile" class="ai-add-tile"><span aria-hidden="true">📄</span>فائل منسلک کریں</button>
     </div>
   </div>
 </div>
