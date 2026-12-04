@@ -321,8 +321,9 @@ function renderMyClasses(pr){
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
-  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); document.getElementById('profileEdit').hidden=true;
+  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; document.getElementById('profileEdit').hidden=true;
     document.getElementById('myClasses').textContent='ابھی کوئی سائن اپ نہیں ہوا، ایک بار سائن اپ کریں، پھر تمام کلاسیں کھلیں گی۔'; return; }
+  var _gcta1=document.getElementById('guestCta'); if(_gcta1) _gcta1.hidden=true;
   auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+'، پروفائل نیچے ایڈٹ کر سکتے ہیں۔</p>';
   document.getElementById('profName').textContent=pr.name;
   setMasked('profEmail', maskEmailParts(pr.email));
