@@ -810,3 +810,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .countdown{font-size:20px;font-weight:900;color:#FDE68A}
 .share-canvas{width:100%;max-width:320px;height:auto;border-radius:16px;border:1px solid rgba(232,121,249,.4);display:block;margin:0 auto}
 @media (max-width:640px){.podium{grid-template-columns:1fr 1fr 1fr}.pod1{min-height:120px}}
+
+/* Phase 1 Join screen */
+.join-btns{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.join-btn{width:100%;text-align:center;display:block}
+.join-btn span{opacity:.75;font-size:.85em;margin-inline-start:6px}
+.join-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#04150E;border-color:transparent}
+.join-soon{opacity:.85}

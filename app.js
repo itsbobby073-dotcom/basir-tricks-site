@@ -165,6 +165,36 @@ function getProfile(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e)
 function isLoggedIn(){ return !!getProfile(); }
 function closeAiDrawer(){ const d=document.getElementById('aiDrawer'); const f=document.getElementById('aiFab'); if(d) d.hidden=true; if(f) f.textContent='✦ Basir AI'; }
 function openSignupModal(){ closeAiDrawer(); const m=document.getElementById('signupModal'); if(m) m.hidden=false; }
+function openJoinModal(){ closeAiDrawer(); const m=document.getElementById('joinModal'); if(m) m.hidden=false; }
+function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m.hidden=true; }
+(function wireJoin(){
+  var jm=document.getElementById('joinModal');
+  var cx=document.getElementById('closeJoin');
+  if(cx) cx.addEventListener('click', closeJoinModal);
+  if(jm) jm.addEventListener('click', function(e){ if(e.target===jm) closeJoinModal(); });
+  var br=document.getElementById('joinBrowse');
+  if(br) br.addEventListener('click', function(){ closeJoinModal(); document.getElementById('classes').scrollIntoView({behavior:'smooth'}); });
+  var nj=document.getElementById('joinNumber');
+  if(nj) nj.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  document.querySelectorAll('.join-soon').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n=document.getElementById('joinNote');
+      if(n) n.textContent = b.dataset.soon + ' login jald aa raha hai — abhi WhatsApp ya Number se join karo.';
+    });
+  });
+  document.querySelectorAll('a[href="#register"], [data-open-join]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
+      openJoinModal();
+    });
+  });
+  var oj=document.getElementById('openJoin');
+  if(oj) oj.addEventListener('click', function(){
+    if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
+    openJoinModal();
+  });
+})();
 function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
 // ---- Personal activity: XP / Streak / Level (asal activity se, nakli numbers nahi) ----
 const ACTKEY='basirActivity';
@@ -439,7 +469,7 @@ function wireEye(btnId, hostId){
 }
 wireEye('eyeEmail','profEmail');
 wireEye('eyePhone','profPhone');
-var _gsu=document.getElementById('guestSignup'); if(_gsu) _gsu.addEventListener('click',function(){ openSignupModal(); });
+var _gsu=document.getElementById('guestSignup'); if(_gsu) _gsu.addEventListener('click',function(){ openJoinModal(); });
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
@@ -1111,7 +1141,7 @@ function profToast(msg){
     var b=e.target.closest('.g-done-btn');
     if(b){
       var pr=getProfile();
-      if(!pr){ openSignupModal(); return; }
+      if(!pr){ openJoinModal(); return; }
       var title=GUIDES[+b.dataset.i].t;
       pr.classes=pr.classes||[];
       if(pr.classes.indexOf(title)===-1){ pr.classes.push(title); setProfile(pr); profToast(title+' complete! +50 XP'); }
@@ -1128,7 +1158,7 @@ function profToast(msg){
   var newImg='';
   function openSheet(){
     var pr=getProfile();
-    if(!pr){ openSignupModal(); return; }
+    if(!pr){ openJoinModal(); return; }
     newImg='';
     document.getElementById('edName').value=pr.name||'';
     document.getElementById('edUser').value=pr.user||'';
@@ -1317,7 +1347,7 @@ function toastNew(msg){ profToast(msg); }
     var rb=e.target.closest('[data-reward]');
     if(rb && !rb.disabled){
       var r=REWARDS.filter(function(x){return x.id===rb.dataset.reward;})[0]; if(!r) return;
-      var pr=getProfile(); if(!pr){ openSignupModal(); return; }
+      var pr=getProfile(); if(!pr){ openJoinModal(); return; }
       var a=getRewardsState(); var st=computeStats(pr);
       if(st.xp<r.cost) return;
       a.xp=(a.xp||0)-r.cost; a.weeklyXP=Math.max(0,(a.weeklyXP||0)-r.cost); a.rewards[r.id]=1; saveA2(a);

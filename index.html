@@ -53,12 +53,12 @@
       <a href="#prompts">Prompts</a>
       <a href="#inspiration">Inspiration</a>
       <a href="#assistant">Wabi</a>
-      <a href="#register">Sign Up</a>
+      <a href="#register" data-open-join>Sign Up</a>
       <a href="#profile">My Profile</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#rewards">Rewards</a>
     </nav>
-    <a href="#register" class="btn btn-primary nav-cta">Sign Up Free</a>
+    <a href="#register" data-open-join class="btn btn-primary nav-cta">Sign Up Free</a>
     <a href="#profile" class="header-profile" id="headerProfile" title="My Profile" aria-label="My Profile"><span class="hp-hi" id="headerHi" style="display:none"></span><img id="headerProfImg" alt="My Profile" style="display:none"><span id="headerProfPh">🎬</span></a>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
@@ -72,6 +72,7 @@
     <p class="hero-sub" dir="ltr">Video Editor · Motion Designer · AI Creator</p>
     <p class="hero-ur">Basir Tricks اور Basir Chronicle میں خوش آمدید — کوئٹہ سے بصیر آپ کو ویڈیو ایڈیٹنگ، موشن ڈیزائن اور AI کنٹینٹ سکھاتا ہے۔ یہاں ہر ٹول کی پاکستان میں رہنے والوں کے لیے آسان زبان میں مکمل گائیڈ، براہ راست زوم کلاسیں اور قابل اعتماد AI ٹولز کی فہرست ملتی ہے۔</p>
     <div class="hero-btns">
+      <a class="btn btn-primary" href="#register" data-open-join>Join Free</a>
       <a class="btn btn-primary" href="#classes">Browse 14 Classes</a>
       <a class="btn btn-ghost" href="#guides">Free Guides</a>
     </div>
@@ -635,23 +636,15 @@
 <section id="register" class="section section-alt">
   <div class="wrap">
     <div class="cta-card">
-      <h2 dir="ltr">Sign Up — Ek Dafa Hi</h2>
-      <p>ایک بار Sign Up کریں — profile sirf is device mein save hogi, server account nahi. Submit par WhatsApp prefilled window khulegi, khud send karoge to Basir ko milegi. Phir tamam 14 classes aur guides khul jayengi. Zoom link kabhi public page par nahi hota; delivery manual aur confirm nahi.</p>
-      <p class="cta-note" dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT · ویڈیو ایڈیٹنگ (CapCut) · بسیر ٹرکس</p>
-      <div id="authArea">
-        <button class="btn btn-primary" id="openSignup" dir="ltr">Sign Up — Free</button>
-        <p class="cta-note">لاگ ان نہیں ہے؟ پہلے سائن اپ کریں۔ پہلے سے اکاؤنٹ ہے تو دوبارہ سائن اپ کر لیں (اس ڈیوائس پر)۔</p>
-      </div>
-      <form id="regForm" class="reg-form">
-        <input id="rfName" placeholder="Your name / آپ کا نام" required>
-        <input id="rfEmail" type="email" placeholder="Email" required>
-        <p class="cta-note">ترجیح: تمام کلاسیں — ہر کلاس پر کلک کر کے گائیڈ کھولیں۔</p>
-        <button class="btn btn-primary" type="submit" dir="ltr">Confirm Zoom Updates (WhatsApp)</button>
-        <button class="btn btn-ghost" type="button" id="emailBtn" dir="ltr">Email fallback</button>
-      </form>
-      <p class="cta-note" id="regNote">سائن اپ submit par WhatsApp prefilled window khuli hai — message khud send karoge to Basir ko tabhi milegi. Profile sirf is device mein save hai. Zoom link manual aur confirm nahi, automatic nahi. WhatsApp: +92 337 9792073</p>
+      <h2 dir="ltr">Join — Ek Dafa Hi</h2>
+      <p>Join free hai — ek dafa join karo, phir tamam 14 classes aur guides khul jayengi. Profile sirf is device mein save hoti hai, server account nahi.</p>
       <div class="cta-btns">
-        <a class="btn btn-ghost" href="https://wa.me/923379792073?text=Salam%20Basir,%20mujhe%20Zoom%20class%20updates%20chahiyein" target="_blank" rel="noopener" dir="ltr">WhatsApp</a>
+        <button class="btn btn-primary" id="openJoin" type="button" dir="ltr">Join Free — Start</button>
+      </div>
+      <p class="cta-note">WhatsApp aur Number abhi real hain. Google, TikTok aur Facebook login jald aa raha hai — backend lagne ke baad real honge, abhi fake login nahi hai.</p>
+      <p class="cta-note" id="regNote">WhatsApp par message khud send karoge to Basir ko tabhi milegi. Zoom link manual aur confirm nahi, automatic nahi.</p>
+      <div class="cta-btns">
+        <a class="btn btn-ghost" href="https://wa.me/923379792073?text=Salam%20Basir%2C%20mujhe%20Basir%20Tricks%20join%20karna%20hai" target="_blank" rel="noopener" dir="ltr">WhatsApp</a>
         <a class="btn btn-ghost" href="https://instagram.com/basir_x07" target="_blank" rel="noopener" dir="ltr">Instagram — @basir_x07 *</a>
         <a class="btn btn-ghost" href="https://facebook.com/basirchronicle" target="_blank" rel="noopener" dir="ltr">Facebook — @basirchronicle *</a>
         <a class="btn btn-ghost" href="https://youtube.com/@worldcricket99x" target="_blank" rel="noopener" dir="ltr">YouTube — @worldcricket99x *</a>
@@ -817,6 +810,28 @@
   </div>
 </div>
 <div class="prof-toast" id="profToast" hidden></div>
+
+<!-- Join Modal — start screen (Phase 1) -->
+<div class="modal" id="joinModal" hidden>
+  <div class="modal-card">
+    <button class="modal-x" id="closeJoin" aria-label="Close">✕</button>
+    <h2 dir="ltr">Join Basir Tricks</h2>
+    <div class="su-hero">
+      <img class="su-photo" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir portrait" onerror="this.style.display='none'">
+      <p class="su-intro">Free join karo — 14 live classes, guides, AI models aur prompts sab khulenge. Ek dafa join, har class par alag register ki zaroorat nahi.</p>
+    </div>
+    <div class="join-btns">
+      <a class="btn join-btn join-wa" href="https://wa.me/923379792073?text=Salam%20Basir%2C%20mujhe%20Basir%20Tricks%20join%20karna%20hai" target="_blank" rel="noopener" dir="ltr">Continue with WhatsApp</a>
+      <button type="button" class="btn join-btn" id="joinNumber" dir="ltr">Continue with Number</button>
+      <button type="button" class="btn join-btn join-soon" data-soon="Google" dir="ltr">Continue with Google <span>Coming Soon</span></button>
+      <button type="button" class="btn join-btn join-soon" data-soon="TikTok" dir="ltr">Continue with TikTok <span>Coming Soon</span></button>
+      <button type="button" class="btn join-btn join-soon" data-soon="Facebook" dir="ltr">Continue with Facebook <span>Coming Soon</span></button>
+    </div>
+    <p class="cta-note" id="joinNote">WhatsApp aur Number abhi kaam karte hain. Google, TikTok aur Facebook login backend lagne ke baad real honge.</p>
+    <button type="button" class="btn btn-ghost" id="joinBrowse" dir="ltr">Browse without Sign Up</button>
+    <p class="cta-note">WhatsApp: window khulegi, message khud send karoge to Basir ko milegi. Zoom link manual aur confirm nahi.</p>
+  </div>
+</div>
 
 <!-- Sign Up Modal -->
 <div class="modal" id="signupModal" hidden>
