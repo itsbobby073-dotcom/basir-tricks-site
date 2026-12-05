@@ -817,3 +817,22 @@ html,body{max-width:100%;overflow-x:hidden}
 .join-btn span{opacity:.75;font-size:.85em;margin-inline-start:6px}
 .join-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#04150E;border-color:transparent}
 .join-soon{opacity:.85}
+
+/* TikTok-style Join screen */
+.join-card{text-align:center}
+.join-brand{font-weight:800;letter-spacing:.02em;display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:10px}
+.join-phone{display:flex;background:var(--card2,#1A2745);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:16px 0 10px}
+.join-cc{padding:12px 14px;border-inline-end:1px solid var(--line);font-weight:700;white-space:nowrap}
+.join-phone input{flex:1;background:none;border:none;color:var(--ink);padding:12px 14px;font-size:16px;outline:none;min-width:0}
+.join-continue{width:100%;background:#000;color:#fff;border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:800;cursor:pointer}
+.join-phone-note{color:var(--muted);font-size:13px;margin:8px 0}
+.join-divider{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0}
+.join-divider:before,.join-divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.join-opt{width:100%;display:flex;align-items:center;gap:12px;justify-content:center;background:none;border:1px solid var(--line);border-radius:999px;padding:13px 16px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none}
+.join-opt-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#04150E;border-color:transparent}
+.join-ic{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
+.soon-tag{opacity:.7;font-size:.8em;font-weight:600}
+.join-create{background:none;border:none;color:var(--ink);text-decoration:underline;font-size:15px;font-weight:700;cursor:pointer;margin:8px 0}
+.join-terms{color:var(--muted);font-size:12px;line-height:1.7}
+.join-browse{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;margin-top:6px}
+@media (max-width:480px){.join-card{padding:22px 18px}}

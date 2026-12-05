@@ -182,7 +182,29 @@ function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m
       if(n) n.textContent = b.dataset.soon + ' login jald aa raha hai — abhi WhatsApp ya Number se join karo.';
     });
   });
-  document.querySelectorAll('a[href="#register"], [data-open-join]').forEach(function(a){
+  var jp=document.getElementById('joinPhoneBtn');
+  if(jp) jp.addEventListener('click', function(){
+    var p=((document.getElementById('joinPhone')||{}).value||'').replace(/\D/g,'');
+    var n=document.getElementById('joinPhoneNote');
+    if(p.length<10){ if(n) n.textContent='Sahi number likhein (kam se kam 10 digits, PK +92 ke baghair).'; return; }
+    var sp=document.getElementById('suPhone'); if(sp) sp.value='0'+p.slice(-10);
+    closeJoinModal(); openSignupModal();
+  });
+  var je=document.getElementById('joinEmail');
+  if(je) je.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  var jc=document.getElementById('joinCreate');
+  if(jc) jc.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  function openFromHash(){
+    var h=location.hash;
+    if(h==='#register'||h==='#join'){
+      if(getProfile()){ var pf=document.getElementById('profile'); if(pf) pf.scrollIntoView({behavior:'smooth'}); }
+      else { openJoinModal(); }
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+  document.querySelectorAll('a[href="#register"], a[href="#join"], [data-open-join]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
       if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
@@ -567,8 +589,8 @@ document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(fa
 
 const KB=[
  {k:['capcut','cut nahi','lagta','smooth','speed'],t:'کیپ کٹ — کٹ/موشن ٹھیک کریں',a:'اسپلٹ کو بیٹ پر لگائیں، اسپیڈ کوز (آہستہ-تیز-آہستہ) اور کی فریمز استعمال کریں۔ کلاس 01 کا فل گائیڈ دیکھیں — پریکٹس ٹاسک گائیڈ میں ہے۔',href:'#classes'},
- {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ Sign Up submit par WhatsApp prefilled window khulti hai — user khud send kare tabhi Basir ko milti hai. Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#register'},
- {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) Sign Up submit par WhatsApp prefilled window khulti hai, user khud send kare; Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#register'},
+ {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ Sign Up submit par WhatsApp prefilled window khulti hai — user khud send kare tabhi Basir ko milti hai. Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#join'},
+ {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) Sign Up submit par WhatsApp prefilled window khulti hai, user khud send kare; Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#join'},
  {k:['ai video','video generate','veo','runway'],t:'اے آئی ویڈیو',a:'پہلے سٹرونگ سٹل امیج بنائیں، پھر امیج-ٹو-ویڈیو (وی او/رن وے)۔ ہر پرامپٹ میں سیم کریکٹر لفظ رکھیں۔ بصیر اے آئی ماڈلز سیکشن اور کلاس 11 دیکھیں۔',href:'#ai-models'},
  {k:['thumbnail','click nahi','ctr'],t:'تھمب نیل کلک بڑھائیں',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'کاپی رائٹ فری میوزک',a:'یوٹیوب آڈیو لائبریری / پکسا بے / پیکسلز۔ سی سی بائے پر کریڈٹ لازمی۔ لائسنس ہر ٹریک پر پڑھنا لازمی ہے — ورنہ اسٹرائک کا خطرہ۔',href:'#guides'},
@@ -596,7 +618,7 @@ const KB=[
 {k:['math','hisaab','algebra','geometry'],t:'ریاضی — سمجھیں',a:'1) ہر قسم کا پہلا سوال خود حل کریں، پھر جواب دیکھیں۔ 2) فارمولے کیسے بنتے ہیں سمجھیں، صرف یاد نہ کریں۔ 3) روز 5 سوال کی مشق کریں۔ 4) وہ قدم جہاں اٹکے ہوں وہ پورا لکھ کر پوچھیں — میں اسٹپ بہ اسٹپ حل کر دیتا ہوں۔',href:'#guides'},
 {k:['prompt likhna','ai prompt','prompt kaisay','prompt kese'],t:'AI پرامپٹ لکھنا',a:'فارمولا: سبجیکٹ + سین + روشنی + کیمرہ + سٹائل + فارمیٹ۔ مثال: (young man, city street night, neon light, close-up, cinematic, 9:16)۔ پرامپٹس سیکشن میں 390 تیار پرامپٹس ہیں — کاپی کر کے بریکٹ والا حصہ بدل دیں۔',href:'#prompts'},
 {k:['youtube','channel grow','views badhana','subscribers'],t:'یوٹیوب گروتھ',a:'1) ایک نچ (editing tips) پر مستقل رہیں۔ 2) ٹکٹل+تھمب نیل مل کر کام کریں۔ 3) ہر ویڈیو کی پہلی 30 سیکنڈ میں طاقت اسٹارٹ کریں۔ 4) کمنٹس پر جواب دیں، پھر اگلی ویڈیو اسی کو بہتر کریں۔',href:'#live-classes'},
-{k:['whatsapp','number','contact','basir se baat'],t:'رابطہ — WhatsApp',a:'Basir Tricks کی ٹیم سے واٹس ایپ پر بات ہو سکتی ہے — زوم لنک اور لائیو کلاس کی معلومات وہیں ملتی ہیں۔ Sign Up کے بعد آپ کا نمبر بھی خود نوٹ ہو جائے گا۔',href:'#register'},
+{k:['whatsapp','number','contact','basir se baat'],t:'رابطہ — WhatsApp',a:'Basir Tricks کی ٹیم سے واٹس ایپ پر بات ہو سکتی ہے — زوم لنک اور لائیو کلاس کی معلومات وہیں ملتی ہیں۔ Sign Up کے بعد آپ کا نمبر بھی خود نوٹ ہو جائے گا۔',href:'#join'},
 {k:['motivat','motivation','hosla','himmat'],t:'حوصلہ — motivation',a:'بنیادی اصول: چھوٹا قدم، روز۔ 30 دن ایک چیز پر لگاتار مشق کریں — کیپ کٹ کی ایک ٹرک روز سیکھیں، ایک ریلز روز بنائیں۔ موٹیویٹ کرنے میں ناکام ہوتے ہیں: خود کو دوسروں سے comparison، بے ٹارگٹ مشقت، بریکس توڑنا۔ ہفتے میں ایک دن خود کو شاباش دیں اور پچھلی ویڈیو دیکھ کر اپنی بہتری لکھیں۔',href:'#guides'}
 ];
 function aiAnswer(q){
@@ -1368,10 +1390,10 @@ function toastNew(msg){ profToast(msg); }
   });
   var iw=document.getElementById('inviteLink');
   var base=location.href.split('#')[0];
-  if(iw) iw.value=base+'#register';
+  if(iw) iw.value=base+'#join';
   var ib=document.getElementById('inviteBtn');
   if(ib) ib.addEventListener('click', function(){
-    var link=base+'#register';
+    var link=base+'#join';
     if(navigator.clipboard) navigator.clipboard.writeText(link).catch(function(){});
     var txt='Basir Tricks par video editing seekho — free guides + live classes! '+link;
     window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
