@@ -369,7 +369,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   // WhatsApp notify Basir — password kabhi nahi jata, sirf naam/email/phone
   var waText = 'نیا سائن اپ — نام: ' + profile.name + ' | ای میل: ' + profile.email + ' | فون: ' + profile.phone + ' | کلاس: لائیو کلاس کل 5 PM (CapCut)، زوم لنک بھیج دیں۔';
   window.open('https://wa.me/923379792073?text=' + encodeURIComponent(waText), '_blank');
-  setSuMsg('شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ WhatsApp کھل گیا ہے — میسج بھیجیں گے to Basir ko milegi. Zoom link Basir manually bhejega, automatic nahi.', true);
+  setSuMsg('شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ Sign Up submit par WhatsApp prefilled window khul gayi hai — message khud send karen to Basir ko milegi. Zoom link manual aur confirm nahi, automatic nahi.', true);
   // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
   const syncPayload={
     event:'signup',
@@ -395,7 +395,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   // Ek Sign Up = sab open: classes par scroll karo, guide click par auto khulegi
   setTimeout(()=>{
     var rn=document.getElementById('regNote');
-    if(rn) rn.textContent='شکریہ! بصیر کو WhatsApp اطلاع چلی گئی ہے — زوم لنک آپ کے WhatsApp نمبر پر آئے گا۔ کل شام 5:00 PM شامل ہوں۔ ایک سائن اپ = تمام 14 کلاسیں اور گائیڈز کھلیں۔';
+    if(rn) rn.textContent='شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ Sign Up submit par WhatsApp prefilled window khul gayi hai — message khud send karen to Basir ko tabhi milegi. Zoom link manual aur confirm nahi, automatic nahi. ایک سائن اپ = تمام 14 کلاسیں اور گائیڈز کھلیں۔';
     document.getElementById('classes').scrollIntoView({behavior:'smooth'});
   }, backendWebhook() ? 600 : 4600);
 });
@@ -537,8 +537,8 @@ document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(fa
 
 const KB=[
  {k:['capcut','cut nahi','lagta','smooth','speed'],t:'کیپ کٹ — کٹ/موشن ٹھیک کریں',a:'اسپلٹ کو بیٹ پر لگائیں، اسپیڈ کوز (آہستہ-تیز-آہستہ) اور کی فریمز استعمال کریں۔ کلاس 01 کا فل گائیڈ دیکھیں — پریکٹس ٹاسک گائیڈ میں ہے۔',href:'#classes'},
- {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ واٹس ایپ صرف اس وقت کھلتا ہے جب یوزر میسج بھیجتا ہے؛ زوم لنک بصیر خود واٹس ایپ پر مینیولی بھیجتا ہے، خودکار نہیں۔',href:'#register'},
- {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) واٹس ایپ صرف میسج بھیجنے سے کھلتا ہے؛ زوم لنک بصیر مینیولی بھیجتا ہے، خودکار ڈیلیوری نہیں۔',href:'#register'},
+ {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ Sign Up submit par WhatsApp prefilled window khulti hai — user khud send kare tabhi Basir ko milti hai. Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#register'},
+ {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) Sign Up submit par WhatsApp prefilled window khulti hai, user khud send kare; Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#register'},
  {k:['ai video','video generate','veo','runway'],t:'اے آئی ویڈیو',a:'پہلے سٹرونگ سٹل امیج بنائیں، پھر امیج-ٹو-ویڈیو (وی او/رن وے)۔ ہر پرامپٹ میں سیم کریکٹر لفظ رکھیں۔ بصیر اے آئی ماڈلز سیکشن اور کلاس 11 دیکھیں۔',href:'#ai-models'},
  {k:['thumbnail','click nahi','ctr'],t:'تھمب نیل کلک بڑھائیں',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'کاپی رائٹ فری میوزک',a:'یوٹیوب آڈیو لائبریری / پکسا بے / پیکسلز۔ سی سی بائے پر کریڈٹ لازمی۔ لائسنس ہر ٹریک پر پڑھنا لازمی ہے — ورنہ اسٹرائک کا خطرہ۔',href:'#guides'},
@@ -1367,7 +1367,7 @@ function toastNew(msg){ profToast(msg); }
     if(a.liveJoined[key]){ toastNew('Is class ki attendance pehle se ho gayi'); return; }
     a.liveJoined[key]=1; saveA2(a);
     a=getA2(); a.liveAttended=(a.liveAttended||0)+1; saveA2(a);
-    addXP(30); toastNew('لائیو حاضری! +30 XP — Zoom link WhatsApp par aayega');
+    addXP(30); toastNew('لائیو حاضری! +30 XP — Zoom link manual aur confirm nahi, WhatsApp par khud se nahi aayega');
   });
   // Share card
   var sc=document.getElementById('shareCardBtn');
