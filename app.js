@@ -22,7 +22,7 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 }));
 
 // Open Guide — Ek Sign Up = sab guides open (koi per-class Register nahi)
-var ZOOM_TIP = 'Zoom: link sirf aapke email/WhatsApp par aayega (signed-up students ke liye) — kabhi public page par nahi hota.';
+var ZOOM_TIP = 'Zoom: link kabhi public page par nahi hota. Sign Up sirf is device mein save hota hai; Zoom link Basir manually WhatsApp par bhejta hai — automatic delivery nahi hoti.';
 function ensureZoomTip(body){
   if(!body || body.querySelector('.zoom-tip')) return;
   var zp=document.createElement('p');
@@ -98,7 +98,7 @@ if(emailBtn){
 // Topics — guided answers (static, honest)
 const answers = {
   capcut: ['CapCut cut nahi lagta', 'Beat par seekh lagao → Trim ± → Speed curves سے smooth. Cut یہاں نہیں، فریم ٹائمنگ میں ہوتا ہے: Split کو 1 frame حرکت کراؤ. Guide class 01 دیکھیں.'],
-  zoom: ['Zoom link kahan hai', 'Link صرف Sign Up ke baad WhatsApp/Email par jaata hai. Site par kabhi public nahi hota. Ek dafa Sign Up karein — phir sab classes open, Zoom update WhatsApp/Email par milega.'],
+  zoom: ['Zoom link kahan hai', 'Link kabhi public page par nahi hota. Sign Up sirf is device mein save hota hai (koi server account nahi). WhatsApp tab khulta hai jab user message bhejta hai; Zoom link Basir manually bhejta hai — automatic nahi.'],
   monetize: ['Facebook monetize kaise hoga', 'Pro mode ON → Monetization policies پڑھیں → Dashboard میں Eligibility دیکھیں → Content monetization join کریں. اصل فوٹیج ضروری ہے.'],
   music: ['Copyright free music', 'YouTube Audio Library, Pixabay, Pexels. CC BY track پر credit لازمی. Download page screenshot رکھیں.'],
   hook: ['Hook kaise likhun', '5 بنائیں: سوال / شوکنگ فیکٹ / کہانی / "غلی نہ کریں" / Curiosity gap. سب سے true اور strong چنیں.'],
@@ -369,7 +369,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   // WhatsApp notify Basir — password kabhi nahi jata, sirf naam/email/phone
   var waText = 'نیا سائن اپ — نام: ' + profile.name + ' | ای میل: ' + profile.email + ' | فون: ' + profile.phone + ' | کلاس: لائیو کلاس کل 5 PM (CapCut)، زوم لنک بھیج دیں۔';
   window.open('https://wa.me/923379792073?text=' + encodeURIComponent(waText), '_blank');
-  setSuMsg('شکریہ! بصیر کو WhatsApp اطلاع چلی گئی ہے — زوم لنک آپ کے WhatsApp نمبر پر آئے گا۔ کل شام 5:00 PM شامل ہوں!', true);
+  setSuMsg('شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ WhatsApp کھل گیا ہے — میسج بھیجیں گے to Basir ko milegi. Zoom link Basir manually bhejega, automatic nahi.', true);
   // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
   const syncPayload={
     event:'signup',
@@ -537,8 +537,8 @@ document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(fa
 
 const KB=[
  {k:['capcut','cut nahi','lagta','smooth','speed'],t:'کیپ کٹ — کٹ/موشن ٹھیک کریں',a:'اسپلٹ کو بیٹ پر لگائیں، اسپیڈ کوز (آہستہ-تیز-آہستہ) اور کی فریمز استعمال کریں۔ کلاس 01 کا فل گائیڈ دیکھیں — پریکٹس ٹاسک گائیڈ میں ہے۔',href:'#classes'},
- {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک صرف سائن اپ کے بعد واٹس ایپ/ای میل پر جاتا ہے۔ سائٹ پر کبھی پبلک نہیں ہوتا۔ ایک دفعہ سائن اپ کریں — phir sab classes open, Zoom update WhatsApp/Email par milega.',href:'#register'},
- {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) ایک دفعہ سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں۔ 2) پروفائل بنائیں۔ 3) سب 14 کلاسیں + گائیڈز خود کھلیں — کسی پر کلک کر کے گائیڈ کھولیں، زوم لنک ای میل/واٹس ایپ پر ملے گا۔',href:'#register'},
+ {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ واٹس ایپ صرف اس وقت کھلتا ہے جب یوزر میسج بھیجتا ہے؛ زوم لنک بصیر خود واٹس ایپ پر مینیولی بھیجتا ہے، خودکار نہیں۔',href:'#register'},
+ {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) واٹس ایپ صرف میسج بھیجنے سے کھلتا ہے؛ زوم لنک بصیر مینیولی بھیجتا ہے، خودکار ڈیلیوری نہیں۔',href:'#register'},
  {k:['ai video','video generate','veo','runway'],t:'اے آئی ویڈیو',a:'پہلے سٹرونگ سٹل امیج بنائیں، پھر امیج-ٹو-ویڈیو (وی او/رن وے)۔ ہر پرامپٹ میں سیم کریکٹر لفظ رکھیں۔ بصیر اے آئی ماڈلز سیکشن اور کلاس 11 دیکھیں۔',href:'#ai-models'},
  {k:['thumbnail','click nahi','ctr'],t:'تھمب نیل کلک بڑھائیں',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'کاپی رائٹ فری میوزک',a:'یوٹیوب آڈیو لائبریری / پکسا بے / پیکسلز۔ سی سی بائے پر کریڈٹ لازمی۔ لائسنس ہر ٹریک پر پڑھنا لازمی ہے — ورنہ اسٹرائک کا خطرہ۔',href:'#guides'},
