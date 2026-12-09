@@ -1090,12 +1090,23 @@ document.addEventListener('click',(e)=>{
   const text=p.dataset.prompt || p.textContent;
   if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy',1600);}).catch(()=>{}); }
 });
-// Prompt bundles render + filter
-function renderBundles(which){
+// Prompt Topics > Bundles > Prompts (AI Learning update — 470 prompts, copy button ready)
+var aiTopic='all', aiBundle='all';
+function bundlesForTopic(topic){ return window.PROMPT_BUNDLES.filter(function(b){ return topic==='all' || b.topic===topic; }); }
+function renderBundleChips(){
+  var host=document.getElementById('bundleChips'); if(!host||!window.PROMPT_BUNDLES) return;
+  var list=bundlesForTopic(aiTopic);
+  var html='<button class="chip'+(aiBundle==='all'?' active':'')+'" data-bundle="all" dir="ltr">All Bundles ('+list.reduce(function(a,b){return a+b.items.length;},0)+')</button>';
+  list.forEach(function(b){ html+='<button class="chip'+(aiBundle===b.key?' active':'')+'" data-bundle="'+b.key+'" dir="ltr">'+b.label+' ('+b.items.length+')</button>'; });
+  host.innerHTML=html;
+  host.querySelectorAll('.chip').forEach(function(ch){ ch.addEventListener('click',function(){ aiBundle=ch.dataset.bundle; renderBundleChips(); renderBundles(); }); });
+}
+function renderBundles(){
   var grid=document.getElementById('bundleGrid'); if(!grid || !window.PROMPT_BUNDLES) return;
   var html='', total=0;
-  window.PROMPT_BUNDLES.forEach(function(b){
-    if(which!=='all' && b.key!==which) return;
+  bundlesForTopic(aiTopic).forEach(function(b){
+    if(aiBundle!=='all' && b.key!==aiBundle) return;
+    html+='<div class="bundle-title"><h4 dir="ltr">'+b.label+'</h4></div>';
     b.items.forEach(function(it){
       total++;
       html+='<div class="prompt-card"><h3 dir="ltr">'+it.t+'</h3><p class="prompt-text" data-prompt="'+it.p.replace(/"/g,'&quot;')+'">'+it.p+'</p><button class="btn btn-line copy-btn" dir="ltr">Copy</button></div>';
@@ -1104,13 +1115,15 @@ function renderBundles(which){
   grid.innerHTML=html;
   var c=document.getElementById('bundleCount'); if(c) c.textContent=total+' ready prompts (Copy dabayein)';
 }
-if(window.PROMPT_BUNDLES){ renderBundles('all'); }
-document.querySelectorAll('#bundleChips .chip').forEach(function(ch){
-  ch.addEventListener('click',function(){
-    document.querySelectorAll('#bundleChips .chip').forEach(function(x){x.classList.remove('active');});
-    ch.classList.add('active'); renderBundles(ch.dataset.bundle);
-  });
-});
+function initPromptTopics(){
+  if(!window.PROMPT_BUNDLES || !document.getElementById('bundleGrid')) return;
+  // color bundle stays under Picture too if topic missing
+  window.PROMPT_BUNDLES.forEach(function(b){ if(!b.topic) b.topic='pic'; });
+  var tc=document.getElementById('topicChips');
+  if(tc){ tc.querySelectorAll('.chip').forEach(function(ch){ ch.addEventListener('click',function(){ aiTopic=ch.dataset.topic; aiBundle='all'; tc.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active');}); ch.classList.add('active'); renderBundleChips(); renderBundles(); }); }); }
+  renderBundleChips(); renderBundles();
+}
+initPromptTopics();
 
 /* ===== PWA: service worker + install (subpath safe) ===== */
 (function(){
