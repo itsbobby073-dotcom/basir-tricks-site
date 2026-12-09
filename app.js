@@ -637,7 +637,9 @@ function addBubble(who, text, href){
     }
   }catch(e){}
   const body=document.getElementById('aiBody');
-  const d=document.createElement('div'); d.className='bubble '+who; d.textContent=text; body.appendChild(d);
+  const d=document.createElement('div'); d.className='bubble '+who;
+  if(who==='tab' && String(text).indexOf('```')>-1){ aiRenderRich(d, text); } else { d.textContent=text; }
+  body.appendChild(d);
   if(href){ const l=document.createElement('a'); l.href=href; l.textContent='→ گائیڈ کھولیں'; l.style.color='#A7F3D0'; l.style.fontWeight='700'; body.appendChild(l); }
   if(who==='tab'){
     var rb=document.createElement('button'); rb.type='button'; rb.className='ai-replay'; rb.textContent='🔊 سنیں'; rb.setAttribute('aria-label','آواز میں سنیں'); rb.title='آواز میں سنیں';
@@ -647,14 +649,47 @@ function addBubble(who, text, href){
   }
   body.scrollTop=body.scrollHeight;
 }
-function aiClean(n){ return String(n||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#{1,4}\s*/gm,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,1200); }
+function aiClean(n){ return String(n||'').replace(/\n{4,}/g,'\n\n\n').trim().slice(0,5000); }
+// Basir AI 5 modes: editing, ai, website, research, full
+var aiMode='full';
+try{ var _am=localStorage.getItem('basirAIMode'); if(_am && ['editing','ai','website','research','full'].indexOf(_am)>-1) aiMode=_am; }catch(e){}
+function aiSetMode(m){
+  if(['editing','ai','website','research','full'].indexOf(m)<0) m='full';
+  aiMode=m;
+  try{ localStorage.setItem('basirAIMode', m); }catch(e){}
+  document.querySelectorAll('#aiModes button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-mode')===m); });
+  var sub=document.querySelector('.ai-start-sub');
+  if(sub){
+    var hints={editing:'Editing mode: CapCut, thumbnail, script — asaan detail guide.',ai:'AI mode: ChatGPT, Claude, Veo, Runway — prompts aur guide.',website:'Website/Coding mode: HTML/CSS/JS code copy-paste guide.',research:'Research/Create mode: picture prompt, video idea, net links, song dhoondhna.',full:'Full Claude mode: sab kuch — editing, AI, website, research, song links.'};
+    sub.textContent=hints[m]||hints.full;
+  }
+}
+document.querySelectorAll('#aiModes button').forEach(function(b){ b.addEventListener('click', function(){ aiSetMode(b.getAttribute('data-mode')); }); });
+aiSetMode(aiMode);
+// Claude-style bubble render: code blocks with copy
+function aiRenderRich(body, text){
+  var parts=String(text||'').split(/```/);
+  parts.forEach(function(part, idx){
+    if(idx%2===1){
+      var code=part.replace(/^[a-zA-Z0-9_-]+\n/, '').trim();
+      var pre=document.createElement('pre'); pre.className='ai-code'; pre.setAttribute('dir','ltr');
+      var cod=document.createElement('code'); cod.textContent=code; pre.appendChild(cod);
+      var cp=document.createElement('button'); cp.type='button'; cp.className='ai-copy'; cp.textContent='Copy'; cp.setAttribute('aria-label','Code copy karein');
+      cp.addEventListener('click', function(){ try{ navigator.clipboard.writeText(code); cp.textContent='Copied ✓'; setTimeout(function(){ cp.textContent='Copy'; },1500); }catch(e){} });
+      var wrap=document.createElement('div'); wrap.className='ai-code-wrap'; wrap.appendChild(pre); wrap.appendChild(cp);
+      body.appendChild(wrap);
+    } else if(part.trim()){
+      var txt=document.createElement('div'); txt.className='ai-rich'; txt.textContent=part.trim(); body.appendChild(txt);
+    }
+  });
+}
 async function aiFetchReal(q){
   // 1) Apna Gemini server (key server par secure) — config mein URL lagne par
   var srv = (window.BASIR_BACKEND && window.BASIR_BACKEND.AI_SERVER_URL) || '';
   if(srv){
     try{
       var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},20000);
-      var r=await fetch(srv.replace(/\/$/,'')+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q}),signal:ctl.signal});
+      var r=await fetch(srv.replace(/\/$/,'')+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q, mode:aiMode}),signal:ctl.signal});
       clearTimeout(to);
       if(r.ok){ var j=await r.json(); if(j && j.reply && String(j.reply).trim().length>5) return {text:aiClean(j.reply), source:j.source||'server'}; }
     }catch(e){}
@@ -662,7 +697,7 @@ async function aiFetchReal(q){
   // 2) Free realistic endpoint (koi key nahi) — Urdu script system instruction prompt mein
   try{
     var ctl2=new AbortController(); var to2=setTimeout(function(){ctl2.abort();},20000);
-    var prompt='Basir AI ki tarah jawab do — ChatGPT/Gemini jaisa full educated assistant. HAR sawal ka jawab do: parhai, general info, astronomy, English, hisaab, editing, AI tools, YouTube/TikTok — sab. Site topics par Basir Tricks ki 14 classes, 23 apps, AI models aur 390 prompts ka knowledge use karo. Pakistani Urdu script (Nastaliq, RTL) mein, pehli line short/clear, phir steps list, Roman Urdu nahi. Sawal: '+q;
+    var prompt='Basir AI — Claude-style jawab do (Basir AI, Gemini backend, asli Claude nahi). Mode: '+aiMode+' (editing/ai/website/research/full). HAR sawal ka jawab do — structure with headings, bullets, steps; code/prompts code blocks mein. Site topics par Basir Tricks ki 14 classes, 23 apps, AI models aur 390 prompts use karo. Sign Up: device-local, WhatsApp submit par khulta hai user khud send kare, Zoom manual unconfirmed. Pakistani Urdu script (Nastaliq, RTL) mein, code English rahega. Sawal: '+q;
     var r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai',{signal:ctl2.signal});
     clearTimeout(to2);
     if(r2.ok){ var t2=await r2.text(); t2=aiClean(t2); if(t2.length>10 && !/free limit|unlimited replies/i.test(t2)) return {text:t2, source:'free-real'}; }

@@ -836,3 +836,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .join-terms{color:var(--muted);font-size:12px;line-height:1.7}
 .join-browse{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;margin-top:6px}
 @media (max-width:480px){.join-card{padding:22px 18px}}
+
+/* Basir AI 5 modes + code blocks (Claude-style) */
+.ai-modes{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ai-modes button{font-size:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 10px;cursor:pointer;line-height:1.4}
+.ai-modes button.active{background:linear-gradient(135deg,#E879F9,#A855F7);color:#fff;border-color:transparent;font-weight:800}
+.ai-code-wrap{margin:8px 0;position:relative}
+.ai-code{background:#0B0714;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:240px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.6}
+.ai-code code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#F5F3FF}
+.ai-copy{position:absolute;top:6px;inset-inline-end:6px;background:#241A33;border:1px solid var(--line);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.ai-rich{white-space:pre-wrap}
