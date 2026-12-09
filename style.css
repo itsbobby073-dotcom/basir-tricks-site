@@ -855,3 +855,10 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (max-width:640px){.learn-grid{grid-template-columns:1fr}}
 .learn-card{position:relative}
 .learn-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#E879F9,#A855F7);color:#1E0A24;font-weight:800;margin-bottom:8px}
+
+.model-cat{display:inline-block;background:rgba(232,121,249,.14);border:1px solid rgba(232,121,249,.32);color:#F5D0FE;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+.model-group{margin:28px 0 12px;font-size:20px}
+.model-detail{margin-top:10px;font-size:13px}
+.model-detail p{margin:6px 0}
+.model-detail ol{padding-inline-start:20px;margin:6px 0;color:var(--muted)}
+.model-detail li{margin:4px 0}
