@@ -862,3 +862,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .model-detail p{margin:6px 0}
 .model-detail ol{padding-inline-start:20px;margin:6px 0;color:var(--muted)}
 .model-detail li{margin:4px 0}
+
+.model-best{color:#A7F3D0;font-weight:600;font-size:13px}
+.model-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.model-jump a{border:1px solid var(--line);background:var(--card);color:#F5D0FE;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none}
+.model-jump a:hover{border-color:#E879F9}
