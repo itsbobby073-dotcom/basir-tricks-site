@@ -513,12 +513,44 @@ document.getElementById('shareBtn').addEventListener('click',()=>{
   if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:pubUrl}).catch(()=>{}); }
   else { navigator.clipboard && navigator.clipboard.writeText(pubUrl); alert('Public profile link copy ho gaya!'); }
 });
+// ---- Sign Out: profile + activity clear, taake agla banda isi device par Sign Up kar sake ----
+(function wireSignOut(){
+  var b=document.getElementById('signOutBtn');
+  if(b) b.hidden=!getProfile();
+  if(!b) return;
+  b.addEventListener('click', function(){
+    if(!getProfile()) return;
+    if(!confirm('Sign Out kar dein? Is device se aapki profile aur XP/Streak clear ho jayegi, phir naya Sign Up ho sakega.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    try{ localStorage.removeItem(ACTKEY); }catch(e){}
+    var hh=document.getElementById('headerHi'); if(hh){ hh.textContent=''; hh.style.display='none'; }
+    var ah=document.getElementById('appHi'), asub=document.getElementById('appHiSub');
+    if(ah) ah.textContent='Hi, Guest';
+    if(asub) asub.textContent='Sign Up karke apni profile banao';
+    var pu=document.getElementById('profUser'); if(pu) pu.textContent='@guest';
+    var pi=document.getElementById('profImg'); if(pi) pi.style.display='none';
+    var aph=document.getElementById('avatarPh'); if(aph) aph.style.display='block';
+    var au=document.getElementById('authArea'); if(au) au.innerHTML='';
+    var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
+    if(hp) hp.style.display='none';
+    if(hph){ hph.style.display='block'; hph.textContent='🎬'; }
+    var aimg=document.getElementById('appAvaImg'), aph2=document.getElementById('appAvaPh');
+    if(aimg) aimg.style.display='none';
+    if(aph2){ aph2.style.display='grid'; aph2.textContent='🎬'; }
+    b.hidden=true;
+    renderProfile();
+    b.hidden=true;
+    try{ profToast('Sign Out ho gaya — ab naya Sign Up kar sakte ho'); }catch(e){}
+    var pf=document.getElementById('profile'); if(pf) pf.scrollIntoView({behavior:'smooth'});
+  });
+})();
 // (Cover photo removed — sirf gol/circular profile picture hai, user ki instruction par.)
 const _renderProfile=renderProfile;
 renderProfile=function(){
   _renderProfile();
   const pr=getProfile();
   var _gcta=document.getElementById('guestCta');
+  var _sob=document.getElementById('signOutBtn'); if(_sob) _sob.hidden=!pr;
   if(!pr){ if(_gcta) _gcta.hidden=false; return; }
   if(_gcta) _gcta.hidden=true;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
