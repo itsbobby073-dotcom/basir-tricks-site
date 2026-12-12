@@ -204,6 +204,13 @@ function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
+  // Startup interface: bina Sign Up (guest) ke liye site khulte hi Join screen auto khule.
+  // Pehle se Sign Up wale device par nahi khulti; deep-link (#profile waghera) par bhi nahi.
+  if(!getProfile() && !location.hash){
+    var _autoShown=false;
+    try{ _autoShown=!!sessionStorage.getItem('basirJoinAuto'); sessionStorage.setItem('basirJoinAuto','1'); }catch(e){}
+    if(!_autoShown) setTimeout(openJoinModal, 350);
+  }
   document.querySelectorAll('a[href="#register"], a[href="#join"], [data-open-join]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
