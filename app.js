@@ -82,7 +82,7 @@ if(form){
     const name = (document.getElementById('rfName')||{}).value || '';
     const email = (document.getElementById('rfEmail')||{}).value || '';
     const msg = 'Salam Basir, main ' + name.trim() + ' (' + email.trim() + ') — Zoom class updates chahiyein (all classes). Zoom link bhej dein.';
-    window.open('https://wa.me/923379792073?text=' + encodeURIComponent(msg), '_blank');
+    window.open('https://wa.me/923703202242?text=' + encodeURIComponent(msg), '_blank');
   });
 }
 var emailBtn = document.getElementById('emailBtn');
@@ -420,7 +420,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e)=>{
   setProfile(profile);
   // WhatsApp notify Basir — password kabhi nahi jata, sirf naam/email/phone
   var waText = 'نیا سائن اپ — نام: ' + profile.name + ' | ای میل: ' + profile.email + ' | فون: ' + profile.phone + ' | کلاس: لائیو کلاس کل 5 PM (CapCut)، زوم لنک بھیج دیں۔';
-  window.open('https://wa.me/923379792073?text=' + encodeURIComponent(waText), '_blank');
+  window.open('https://wa.me/923703202242?text=' + encodeURIComponent(waText), '_blank');
   setSuMsg('شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ Sign Up submit par WhatsApp prefilled window khul gayi hai — message khud send karen to Basir ko milegi. Zoom link manual aur confirm nahi, automatic nahi.', true);
   // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
   const syncPayload={
@@ -660,7 +660,7 @@ function aiAnswer(q){
   const s=(q||'').toLowerCase();
   const hit=KB.find(e=>e.k.some(k=>s.includes(k)));
   if(hit) return hit;
-  return {t:'سمجھ گیا — میں باقی موضوعات پر بھی مدد دے سکتا ہوں', a:'پڑھائی، نجوم، انگریزی، ریاضی، یا روز کا کوئی سوال — پورا لکھ کر پوچھیں، میں اسٹپ بہ اسٹپ سمجھاتا ہوں۔ Basir Tricks کے ٹاپکس کے لیے 14 کلاسیں اور گائیڈز دیکھیں (ایک سائن اپ پر سب کھلی ہیں)۔ زوم کا سوال ہو تو واٹس ایپ لیں: +92 337 9792073', href:'#classes'};
+  return {t:'سمجھ گیا — میں باقی موضوعات پر بھی مدد دے سکتا ہوں', a:'پڑھائی، نجوم، انگریزی، ریاضی، یا روز کا کوئی سوال — پورا لکھ کر پوچھیں، میں اسٹپ بہ اسٹپ سمجھاتا ہوں۔ Basir Tricks کے ٹاپکس کے لیے 14 کلاسیں اور گائیڈز دیکھیں (ایک سائن اپ پر سب کھلی ہیں)۔ زوم کا سوال ہو تو واٹس ایپ لیں: +92 370 3202242', href:'#classes'};
 }
 function addBubble(who, text, href){
   // Tabs: pehla message aate hi start se chat view mein jao + purani chat save

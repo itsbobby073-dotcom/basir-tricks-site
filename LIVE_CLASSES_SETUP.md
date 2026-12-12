@@ -4,7 +4,7 @@ Admin workflow — Basir ke liye.
 
 ## Registration
 - **Primary (free):** Google Form — fields: Name, Email, WhatsApp number, Class (14 classes dropdown), Experience.
-- **Backup:** WhatsApp +92 337 9792073 aur Email.
+- **Backup:** WhatsApp +92 370 3202242 aur Email.
 - Form link `index.html` mein `REPLACE_WITH_YOUR_GOOGLE_FORM_LINK` ki jagah lagana hai (2 jagah).
 
 ## Zoom link privacy (sakht rule)

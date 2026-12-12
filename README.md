@@ -149,7 +149,7 @@ Abhi tracking **inactive** hai (koi fake code live nahi). Jab Basir apna GA4 Mea
 2. Settings → "Collect email addresses" ON.
 3. Form ka link copy karein (`https://forms.gle/...`).
 4. Basir woh link bhejega → usko `index.html` mein `REPLACE_WITH_YOUR_GOOGLE_FORM_LINK` ki jagah lagana hai (2 jagah: Live Classes section + Register form). 1 min ka kaam, phir commit/push.
-5. Tab tak WhatsApp (`+92 337 9792073`) / Email se register ho raha hai — form link aane se pehle bhi class booking chalti hai.
+5. Tab tak WhatsApp (`+92 370 3202242`) / Email se register ho raha hai — form link aane se pehle bhi class booking chalti hai.
 
 ### Zoom Links — Kabhi Public Nahi
 - Zoom link **kabhi** `index.html`, public code ya public page par nahi lagana.
