@@ -198,6 +198,15 @@ function closeJoinModal(restoreWelcome){
   const m=document.getElementById('joinModal'); if(m) m.hidden=true;
   if(restoreWelcome!==false && !getProfile()) { var w=document.getElementById('welcomeSplash'); if(w) w.hidden=false; }
 }
+// Guest profile CTA ("Sign Up karo") — after Sign Out the next person on this
+// device lands on the profile section, so this must reopen Join reliably.
+(function wireGuestSignup(){
+  var b=document.getElementById('guestSignup'); if(!b || b.__guestBound) return; b.__guestBound=true;
+  b.addEventListener('click',function(){
+    if(getProfile()){ var pf=document.getElementById('profile'); if(pf) pf.scrollIntoView({behavior:'smooth'}); return; }
+    openJoinModal();
+  });
+})();
 var setupNewCover='', setupNewAvatar='';
 function showProfileSetup(){
   var m=document.getElementById('profileSetupModal'), p=getProfile()||{};
@@ -478,6 +487,8 @@ if(shareSiteBtn) shareSiteBtn.addEventListener('click',()=>{
     ['suName','suEmail','suPhone','suUser','joinPhone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
     var edit=document.getElementById('editSheet'); if(edit) edit.hidden=true;
     ['edName','edUser','edBio','edEmail','edPhone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    ['suName','suUser','suEmail','suPhone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    var _suMsg=document.getElementById('suMsg'); if(_suMsg) _suMsg.textContent='';
     ['edPreview','edCoverPreview'].forEach(function(id){var el=document.getElementById(id);if(el){el.removeAttribute('src');el.style.display='none';}});
     b.hidden=true;
     renderProfile();
