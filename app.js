@@ -22,7 +22,7 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 }));
 
 // Open Guide — Ek Sign Up = sab guides open (koi per-class Register nahi)
-var ZOOM_TIP = 'Zoom: link kabhi public page par nahi hota. Sign Up sirf is device mein save hota hai; Zoom link Basir manually WhatsApp par bhejta hai — automatic delivery nahi hoti.';
+var ZOOM_TIP = 'My Classes sirf is browser mein guide opens yaad rakhta hai — yeh Zoom attendance nahi, aur Basir ko nazar nahi aata.';
 function ensureZoomTip(body){
   if(!body || body.querySelector('.zoom-tip')) return;
   var zp=document.createElement('p');
@@ -30,12 +30,33 @@ function ensureZoomTip(body){
   zp.textContent=ZOOM_TIP;
   body.appendChild(zp);
 }
+function recordClassActivity(card, guideId){
+  var p=getProfile();
+  if(!p || !card) return;
+  var heading=card.querySelector('h3');
+  var title=(heading && heading.textContent || '').trim();
+  if(!title) return;
+  var now=new Date().toISOString();
+  p.classes=Array.isArray(p.classes)?p.classes:[];
+  if(p.classes.indexOf(title)===-1) p.classes.push(title);
+  p.classHistory=Array.isArray(p.classHistory)?p.classHistory:[];
+  var day=now.slice(0,10), last=p.classHistory[p.classHistory.length-1];
+  if(last && last.title===title && last.guideId===guideId && String(last.at||'').slice(0,10)===day){
+    last.at=now; last.action='guide_opened';
+  } else {
+    p.classHistory.push({title:title,guideId:guideId,action:'guide_opened',at:now});
+    if(p.classHistory.length>100) p.classHistory=p.classHistory.slice(-100);
+  }
+  setProfile(p);
+}
 function openGuide(id, scroll){
   var body = id && document.getElementById(id);
   if(!body) return false;
   ensureZoomTip(body);
   var wasHidden = body.hidden;
   if(wasHidden){
+    var classCard=body.closest('.class-card');
+    if(classCard) recordClassActivity(classCard,id);
     body.hidden = false;
     document.querySelectorAll('.guide-toggle[data-guide="'+id+'"]').forEach(function(b){ b.textContent = b.textContent.replace('▾','▴'); b.setAttribute('aria-expanded','true'); });
   }
@@ -49,6 +70,7 @@ document.querySelectorAll('.guide-toggle').forEach(btn => {
     if (!body) return;
     ensureZoomTip(body);
     const open = !body.hidden;
+    if(!open){ var classCard=btn.closest('.class-card'); if(classCard) recordClassActivity(classCard,btn.dataset.guide); }
     body.hidden = open;
     btn.textContent = open ? btn.textContent.replace('▴','▾') : btn.textContent.replace('▾','▴');
     btn.setAttribute('aria-expanded', String(!open));
@@ -98,7 +120,7 @@ if(emailBtn){
 // Topics — guided answers (static, honest)
 const answers = {
   capcut: ['CapCut cut nahi lagta', 'Beat par seekh lagao → Trim ± → Speed curves سے smooth. Cut یہاں نہیں، فریم ٹائمنگ میں ہوتا ہے: Split کو 1 frame حرکت کراؤ. Guide class 01 دیکھیں.'],
-  zoom: ['Zoom link kahan hai', 'Link kabhi public page par nahi hota. Sign Up sirf is device mein save hota hai (koi server account nahi). WhatsApp tab khulta hai jab user message bhejta hai; Zoom link Basir manually bhejta hai — automatic nahi.'],
+  zoom: ['Zoom link kahan hai', 'Zoom link public page par nahi hai. Profile sirf isi browser mein save hoti hai. WhatsApp se Basir ko khud message bhej sakte hain; yeh profile signup ya automatic Zoom delivery nahi.'],
   monetize: ['Facebook monetize kaise hoga', 'Pro mode ON → Monetization policies پڑھیں → Dashboard میں Eligibility دیکھیں → Content monetization join کریں. اصل فوٹیج ضروری ہے.'],
   music: ['Copyright free music', 'YouTube Audio Library, Pixabay, Pexels. CC BY track پر credit لازمی. Download page screenshot رکھیں.'],
   hook: ['Hook kaise likhun', '5 بنائیں: سوال / شوکنگ فیکٹ / کہانی / "غلی نہ کریں" / Curiosity gap. سب سے true اور strong چنیں.'],
@@ -122,64 +144,187 @@ document.querySelectorAll('.class-card, .gcard, .model').forEach(el => {
   el.classList.add('reveal'); io.observe(el);
 });
 
-// Sign Up + Profile (local demo, no server)
+// Device-local profile only. There is no website account server or owner roster yet.
 const KEY='basirProfile';
-
-// ---- Backend sync (Google Sheet Apps Script) ----
-function backendWebhook(){ try{ return (window.BASIR_BACKEND && window.BASIR_BACKEND.SHEET_WEBHOOK_URL || "").trim(); }catch(e){ return ""; } }
-function backendEnabled(){ try{ return !!(window.BASIR_BACKEND && window.BASIR_BACKEND.SYNC_ENABLED); }catch(e){ return false; } }
+const ACTKEY='basirActivity';
 function setSuMsg(txt, ok){
   var m=document.getElementById('suMsg'); if(!m) return;
   m.textContent=txt;
   m.style.color= ok ? '#A7F3D0' : '#FCA5A5';
   m.style.fontWeight='700';
 }
-async function sha256Hex(s){
+function getProfile(){
   try{
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  }catch(e){ return 'hash-unavailable'; }
+    var profile=JSON.parse(localStorage.getItem(KEY));
+    if(profile && Object.prototype.hasOwnProperty.call(profile,'passHash')){
+      delete profile.passHash;
+      localStorage.setItem(KEY,JSON.stringify(profile));
+    }
+    return profile;
+  }catch(e){return null;}
 }
-async function syncSignupToSheet(payload){
-  const url = backendWebhook();
-  const enabled = backendEnabled();
-  if(!enabled || !url){
-    setSuMsg('Signup is device mein save ho gaya — owner Sheet sync abhi set nahi, is liye mujhe nahi dikhega. Sheet setup README dekhein.', false);
-    return {ok:false, reason:'no-webhook'};
-  }
-  try{
-    await fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
-    setSuMsg('Signup save + Sheet sync ho gaya!', true);
-    return {ok:true};
-  }catch(err){
-    setSuMsg('Signup is device mein save ho gaya, lekin Sheet sync fail hua — README se Webhook URL check karein.', false);
-    return {ok:false, reason:'fetch-failed'};
-  }
-}
-// Guest ki IP fix karne ke liye nahi — IP inspect karein
-
+function isLoggedIn(){ return !!getProfile(); }
 const signupModal=document.getElementById('signupModal');
 const openSignup=document.getElementById('openSignup');
 const closeSignup=document.getElementById('closeSignup');
-function getProfile(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
-function isLoggedIn(){ return !!getProfile(); }
+if(openSignup) openSignup.addEventListener('click',function(){ if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; } openSignupModal(); });
+if(closeSignup) closeSignup.addEventListener('click',function(){ if(signupModal) signupModal.hidden=true; });
+if(signupModal) signupModal.addEventListener('click',function(e){ if(e.target===signupModal) signupModal.hidden=true; });
+var signupForm=document.getElementById('signupForm');
+if(signupForm) signupForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=(document.getElementById('suName').value||'').trim();
+  var email=(document.getElementById('suEmail').value||'').trim();
+  var phone=(document.getElementById('suPhone').value||'').trim();
+  var rawUser=(document.getElementById('suUser').value||'').trim();
+  if(!name){ setSuMsg('Apna naam likhein.',false); return; }
+  if(!email && !phone){ setSuMsg('Email ya phone mein se kam az kam ek likhein.',false); return; }
+  var user=rawUser.replace(/^@/,'').replace(/\s+/g,'_').toLowerCase();
+  if(!user) user=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'learner';
+  var profile={localProfile:true,user:user,name:name,email:email,phone:phone,bio:'',img:'',coverImg:'',classes:[],classHistory:[],current:'Video Editing (CapCut)',progress:{},createdAt:new Date().toISOString()};
+  try{
+    if(setProfile(profile)===false){ setSuMsg('Profile save nahi hui — is browser ki local storage check karein.',false); return; }
+    sessionStorage.setItem('basirPendingEntry','1');
+  }catch(err){ setSuMsg('Profile save nahi hui — is browser ki local storage check karein.',false); return; }
+  setSuMsg('Profile isi browser mein save ho gayi. WhatsApp sirf chat kholta hai; account nahi banata.',true);
+  signupModal.hidden=true;
+  closeAiDrawer();
+  showProfileSetup();
+});
 function closeAiDrawer(){ const d=document.getElementById('aiDrawer'); const f=document.getElementById('aiFab'); if(d) d.hidden=true; if(f) f.textContent='✦ Basir AI'; }
 function openSignupModal(){ closeAiDrawer(); const m=document.getElementById('signupModal'); if(m) m.hidden=false; }
-function openJoinModal(){ closeAiDrawer(); const m=document.getElementById('joinModal'); if(m) m.hidden=false; }
-function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m.hidden=true; }
+function openJoinModal(){ closeAiDrawer(); var w=document.getElementById('welcomeSplash'); if(w) w.hidden=true; const m=document.getElementById('joinModal'); if(m) m.hidden=false; }
+function closeJoinModal(restoreWelcome){
+  const m=document.getElementById('joinModal'); if(m) m.hidden=true;
+  if(restoreWelcome!==false && !getProfile()) { var w=document.getElementById('welcomeSplash'); if(w) w.hidden=false; }
+}
+var setupNewCover='', setupNewAvatar='';
+function showProfileSetup(){
+  var m=document.getElementById('profileSetupModal'), p=getProfile()||{};
+  if(!m) return;
+  setupNewCover=''; setupNewAvatar='';
+  var bio=document.getElementById('setupBio'); if(bio) bio.value=p.bio||'';
+  var cv=document.getElementById('setupCoverPreview');
+  if(cv) cv.style.backgroundImage=p.coverImg ? 'url('+JSON.stringify(p.coverImg)+')' : '';
+  var av=document.getElementById('setupAvatarPreview'), init=document.getElementById('setupAvatarInitial');
+  if(av) av.style.backgroundImage=p.img ? 'url('+JSON.stringify(p.img)+')' : '';
+  if(init) init.textContent=p.name ? p.name.trim().charAt(0).toUpperCase() : '✦';
+  m.hidden=false;
+}
+function enterBasirTricks(){
+  var m=document.getElementById('profileSetupModal'); if(m) m.hidden=true;
+  var w=document.getElementById('welcomeSplash'); if(w) w.hidden=true;
+  var j=document.getElementById('joinModal'); if(j) j.hidden=true;
+  var s=document.getElementById('signupModal'); if(s) s.hidden=true;
+  try{ sessionStorage.removeItem('basirPendingEntry'); }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function wireWelcome(){
+  var splash=document.getElementById('welcomeSplash'), start=document.getElementById('splashStart'), typed=document.getElementById('splashTyped');
+  if(!splash) return;
+  var existingProfile=!!getProfile(), pendingSetup=false;
+  try{ pendingSetup=sessionStorage.getItem('basirPendingEntry')==='1'; }catch(e){}
+  if(existingProfile && !pendingSetup) splash.hidden=true;
+  var _deepHash=location.hash;
+  if(_deepHash && _deepHash!=='#join' && _deepHash!=='#register') splash.hidden=true;
+  var cookieBar=document.getElementById('splashCookie');
+  if(cookieBar){
+    var cookieChoice=''; try{ cookieChoice=localStorage.getItem('basirCookieChoice')||''; }catch(e){}
+    if(cookieChoice) cookieBar.hidden=true;
+    function setCookieChoice(choice){
+      try{ localStorage.setItem('basirCookieChoice',choice); }catch(e){}
+      cookieBar.hidden=true;
+    }
+    var ca=document.getElementById('cookieAccept'), cr=document.getElementById('cookieReject');
+    if(ca) ca.addEventListener('click',function(){ setCookieChoice('all'); });
+    if(cr) cr.addEventListener('click',function(){ setCookieChoice('essential'); });
+  }
+  if(start && !existingProfile) { try{ start.focus({preventScroll:true}); }catch(e){} }
+  splash.addEventListener('keydown',function(e){
+    if(e.key!=='Tab') return;
+    var items=Array.prototype.slice.call(splash.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){ return !el.hidden; });
+    if(!items.length) return;
+    var first=items[0], last=items[items.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+  var reduced=false; try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(typed && !reduced && (!existingProfile || pendingSetup)){
+    var words=['LEARN AI','LEARN VIDEO EDITING','CREATE WITH AI','BUILD WITH CODE'], wi=0, ci=0, deleting=false;
+    function typeNext(){
+      if(!document.body.contains(typed)) return;
+      var word=words[wi];
+      ci += deleting ? -1 : 1;
+      typed.textContent=word.slice(0,Math.max(0,ci));
+      var delay=deleting?42:82;
+      if(!deleting && ci>=word.length){ deleting=true; delay=1050; }
+      else if(deleting && ci<=0){ deleting=false; wi=(wi+1)%words.length; delay=240; }
+      window.setTimeout(typeNext,delay);
+    }
+    window.setTimeout(typeNext,700);
+  }
+  if(start) start.addEventListener('click',function(){
+    if(getProfile()){
+      var pending=false; try{ pending=sessionStorage.getItem('basirPendingEntry')==='1'; }catch(e){}
+      if(pending){ splash.hidden=true; showProfileSetup(); } else splash.hidden=true;
+    } else openJoinModal();
+  });
+  var finalStart=document.getElementById('startSiteBtn');
+  if(finalStart) finalStart.addEventListener('click',function(){
+    var p=getProfile(); if(!p){ showProfileSetup(); return; }
+    p.bio=(document.getElementById('setupBio')||{}).value||'';
+    if(setupNewCover) p.coverImg=setupNewCover;
+    if(setupNewAvatar) p.img=setupNewAvatar;
+    if(setProfile(p)===false){ profToast('Storage full — chhoti image try karein'); return; }
+    enterBasirTricks();
+  });
+  function bindSetupFile(id,kind){
+    var input=document.getElementById(id); if(!input) return;
+    input.addEventListener('change',function(){
+      var f=input.files&&input.files[0]; if(!f) return;
+      if(!f.type || !f.type.startsWith('image/')){ profToast('Image file select karein'); input.value=''; return; }
+      compressProfileImage(f,kind==='cover'?1200:600,function(data){
+        if(!data){ profToast('Photo load nahi hui — doosri image try karein'); return; }
+        if(kind==='cover'){
+          setupNewCover=data; var preview=document.getElementById('setupCoverPreview');
+          if(preview) preview.style.backgroundImage='url('+JSON.stringify(data)+')';
+        } else {
+          setupNewAvatar=data; var av=document.getElementById('setupAvatarPreview'), initial=document.getElementById('setupAvatarInitial');
+          if(av) av.style.backgroundImage='url('+JSON.stringify(data)+')'; if(initial) initial.textContent='';
+        }
+      });
+    });
+  }
+  bindSetupFile('setupCover','cover'); bindSetupFile('setupAvatar','avatar');
+})();
+function compressProfileImage(file,maxSide,done){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var scale=Math.min(1,maxSide/Math.max(im.width,im.height));
+      var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.width*scale)); c.height=Math.max(1,Math.round(im.height*scale));
+      var ctx=c.getContext('2d'); if(!ctx){ done(''); return; }
+      ctx.drawImage(im,0,0,c.width,c.height);
+      try{ done(c.toDataURL('image/jpeg',.78)); }catch(e){ done(''); }
+    };
+    im.onerror=function(){done('');}; im.src=reader.result;
+  };
+  reader.onerror=function(){done('');}; reader.readAsDataURL(file);
+}
 (function wireJoin(){
   var jm=document.getElementById('joinModal');
   var cx=document.getElementById('closeJoin');
   if(cx) cx.addEventListener('click', closeJoinModal);
   if(jm) jm.addEventListener('click', function(e){ if(e.target===jm) closeJoinModal(); });
   var br=document.getElementById('joinBrowse');
-  if(br) br.addEventListener('click', function(){ closeJoinModal(); document.getElementById('classes').scrollIntoView({behavior:'smooth'}); });
+  if(br) br.addEventListener('click', function(){ closeJoinModal(false); var w=document.getElementById('welcomeSplash'); if(w) w.hidden=true; document.getElementById('classes').scrollIntoView({behavior:'smooth'}); });
   var nj=document.getElementById('joinNumber');
-  if(nj) nj.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  if(nj) nj.addEventListener('click', function(){ closeJoinModal(false); openSignupModal(); });
   document.querySelectorAll('.join-soon').forEach(function(b){
     b.addEventListener('click', function(){
       var n=document.getElementById('joinNote');
-      if(n) n.textContent = b.dataset.soon + ' login jald aa raha hai — abhi WhatsApp ya Number se join karo.';
+      if(n) n.textContent = b.dataset.soon==='Google' ? 'Google login Coming Soon hai jab tak secure OAuth backend configure na ho. Number/Email profile isi browser mein save hoti hai; WhatsApp sirf chat kholta hai.' : b.dataset.soon + ' login abhi available nahi hai — Number ya Email se browser profile bana sakte hain.';
     });
   });
   var jp=document.getElementById('joinPhoneBtn');
@@ -188,29 +333,23 @@ function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m
     var n=document.getElementById('joinPhoneNote');
     if(p.length<10){ if(n) n.textContent='Sahi number likhein (kam se kam 10 digits, PK +92 ke baghair).'; return; }
     var sp=document.getElementById('suPhone'); if(sp) sp.value='0'+p.slice(-10);
-    closeJoinModal(); openSignupModal();
+    closeJoinModal(false); openSignupModal();
   });
   var je=document.getElementById('joinEmail');
-  if(je) je.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  if(je) je.addEventListener('click', function(){ closeJoinModal(false); openSignupModal(); });
   var jc=document.getElementById('joinCreate');
-  if(jc) jc.addEventListener('click', function(){ closeJoinModal(); openSignupModal(); });
+  if(jc) jc.addEventListener('click', function(){ closeJoinModal(false); openSignupModal(); });
   function openFromHash(){
     var h=location.hash;
     if(h==='#register'||h==='#join'){
       if(getProfile()){ var pf=document.getElementById('profile'); if(pf) pf.scrollIntoView({behavior:'smooth'}); }
-      else { openJoinModal(); }
+      else { if(document.getElementById('welcomeSplash')?.hidden) openJoinModal(); }
       try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     }
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
-  // Startup interface: bina Sign Up (guest) ke liye site khulte hi Join screen auto khule.
-  // Pehle se Sign Up wale device par nahi khulti; deep-link (#profile waghera) par bhi nahi.
-  if(!getProfile() && !location.hash){
-    var _autoShown=false;
-    try{ _autoShown=!!sessionStorage.getItem('basirJoinAuto'); sessionStorage.setItem('basirJoinAuto','1'); }catch(e){}
-    if(!_autoShown) setTimeout(openJoinModal, 350);
-  }
+  // Guests enter through the animated welcome screen; Start opens Join.
   document.querySelectorAll('a[href="#register"], a[href="#join"], [data-open-join]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
@@ -224,70 +363,16 @@ function closeJoinModal(){ const m=document.getElementById('joinModal'); if(m) m
     openJoinModal();
   });
 })();
-function setProfile(p){ localStorage.setItem(KEY,JSON.stringify(p)); renderProfile(); }
-// ---- Personal activity: XP / Streak / Level (asal activity se, nakli numbers nahi) ----
-const ACTKEY='basirActivity';
-function _todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function _yestStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function getActivity(){ try{ return JSON.parse(localStorage.getItem(ACTKEY)) || {lastActive:'', streak:0, liveAttended:0, days:[]}; }catch(e){ return {lastActive:'', streak:0, liveAttended:0, days:[]}; } }
-function saveActivity(a){ try{ localStorage.setItem(ACTKEY, JSON.stringify(a)); }catch(e){} }
-function touchActivity(){
-  var a=getActivity(); var t=_todayStr();
-  if(a.lastActive===t) return a;
-  if(a.lastActive===_yestStr()) a.streak=(a.streak||0)+1; else a.streak=1;
-  a.lastActive=t;
-  a.days=a.days||[]; if(a.days.indexOf(t)===-1) a.days.push(t);
-  if(typeof a.xp==='number'){ var wd=new Date().getDay(); a.xp += (wd===0||wd===6) ? 20 : 10; } // daily open +10, WEEKEND +20 double (streak tootne par XP nahi kata)
-  saveActivity(a); return a;
+function setProfile(p){
+  if(!p || typeof p!=='object') return false;
+  try{
+    delete p.passHash;
+    localStorage.setItem(KEY,JSON.stringify(p));
+    renderProfile();
+    return true;
+  }catch(e){ return false; }
 }
-function ensureXP(pr,a){
-  // XP accumulator: daily open +10 (touchActivity), guide complete +50 (naya class)
-  if(typeof a.xp!=='number'){
-    var d=(pr&&pr.classes||[]).length, o=Object.keys((pr&&pr.progress)||{}).length;
-    a.xp=d*100+o*50+(a.streak||0)*25; // purane formula se ek dafa migrate
-    a.xpGuides=(pr&&pr.classes||[]).slice();
-    saveActivity(a);
-  }
-  var known=a.xpGuides||[]; var added=0;
-  (pr&&pr.classes||[]).forEach(function(c){ if(known.indexOf(c)===-1){ added++; known.push(c);} });
-  if(added){ a.xp=(a.xp||0)+added*50; a.xpGuides=known; saveActivity(a); }
-  return a;
-}
-function fmtXP(n){
-  if(n>=1000){ var v=(n/1000); return (Math.round(v*10)/10).toString().replace('.0','')+'K ایکسپی'; }
-  return n+' ایکسپی';
-}
-function levelForXP(xp){
-  if(xp>=3000) return 'لیول 4 ماہر';
-  if(xp>=1500) return 'لیول 3 تخلیق کار';
-  if(xp>=500) return 'لیول 2 سیکھنے والا';
-  return 'لیول 1 نیا سیکھنے والا';
-}
-function computeStats(pr){
-  if(!pr) return {xp:0, streak:0, live:0, guides:0, level:'لیول 1 نیا سیکھنے والا', days:[]};
-  var a=touchActivity(); ensureXP(pr,a); a=getActivity();
-  var done=(pr.classes||[]).length;
-  var xp=a.xp||0;
-  return {xp:xp, streak:a.streak||0, live:a.liveAttended||0, guides:done, level:levelForXP(xp), days:a.days||[]};
-}
-function levelInfo(xp){
-  var steps=[{at:0,name:'لیول 1 نیا سیکھنے والا'},{at:500,name:'لیول 2 سیکھنے والا'},{at:1500,name:'لیول 3 تخلیق کار'},{at:3000,name:'لیول 4 ماہر'}];
-  var i=0; for(var k=0;k<steps.length;k++){ if(xp>=steps[k].at) i=k; }
-  var cur=steps[i].at, next=(i+1<steps.length)?steps[i+1].at:null;
-  var pct= next? Math.max(0,Math.min(1,(xp-cur)/(next-cur))) : 1;
-  return {name:steps[i].name, cur:cur, next:next, pct:pct};
-}
-
-var ICO={
-flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.2-1.6 4.6-3 6.1C7.6 9.6 7 11.1 7 12.6a5 5 0 0 0 10 0C17 9.2 13.8 7 12 2z"/></svg>',
-check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>',
-lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>',
-clapper:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 10l2.5-5.5 3 1L6 11M9.5 10l2.5-5.5 3 1L12.5 11M16 10l2.5-5.5 3 1L19 11"/></svg>',
-calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
-crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-6 5 6 4-4-1.5 10h-15L3 8z"/></svg>'
-};
+// The guide names back the small device-local My Classes list.
 var GUIDES=[
  {t:'Video Editing (CapCut)',pdf:'pdf-guides/editing-capcut.pdf'},
  {t:'Vlogging',pdf:''},
@@ -304,221 +389,57 @@ var GUIDES=[
  {t:'Scriptwriting & Storytelling',pdf:''},
  {t:'Mobile Photography',pdf:''}
 ];
-var GPAL=[['#E879F9','#A855F7'],['#FB923C','#F472B6'],['#A855F7','#6366F1'],['#F472B6','#FB923C'],['#6366F1','#06B6D4'],['#06B6D4','#A855F7'],['#FB923C','#E879F9'],['#F472B6','#A855F7']];
-var BADGES=[
- {n:'First Guide',d:'1 guide complete',ic:'book',ok:function(st){return st.guides>=1;}},
- {n:'Streak Hero',d:'3 din streak',ic:'flame',ok:function(st){return st.streak>=3;}},
- {n:'Editor',d:'5 guides complete',ic:'clapper',ok:function(st){return st.guides>=5;}},
- {n:'Weekend Warrior',d:'Sat + Sun active',ic:'calendar',ok:function(st){return weekendPair(st.days||[]);}},
- {n:'Creator',d:'1.5K XP',ic:'star',ok:function(st){return st.xp>=1500;}},
- {n:'Pro',d:'3K XP',ic:'crown',ok:function(st){return st.xp>=3000;}}
-];
-
-var PEERS=[2400,1800,1500,1350,900,600,300]; // anonymous demo board — sirf XP numbers, koi fake identity/follower nahi
-function weekendPair(days){
-  var set={}; (days||[]).forEach(function(d){ set[d]=1; });
-  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  for(var dstr in set){
-    var d=new Date(dstr+'T12:00:00'); var dow=d.getDay();
-    if(dow===6){ var s=new Date(d); s.setDate(d.getDate()+1); if(set[iso(s)]) return true; }
-    if(dow===0){ var s2=new Date(d); s2.setDate(d.getDate()-1); if(set[iso(s2)]) return true; }
-  }
-  return false;
-}
-function rankFor(xp){ var r=1; PEERS.forEach(function(x){ if(x>xp) r++; }); return r; }
-function renderBoard(st,rk){
-  var el=document.getElementById('boardRows'), by=document.getElementById('boardYou'); if(!el) return;
-  var pr=getProfile();
-  var rows=PEERS.map(function(x){ return {xp:x,me:false}; });
-  if(pr) rows.push({xp:st.xp,me:true});
-  rows.sort(function(p,q){ return q.xp-p.xp; });
-  var shown=rows.slice(0,3);
-  var meRow=rows.filter(function(r){ return r.me; })[0];
-  if(meRow && shown.indexOf(meRow)===-1) shown.push(meRow);
-  var h='';
-  shown.forEach(function(r){
-    var pos=rows.indexOf(r)+1;
-    h+='<div class="brow'+(r.me?' me':'')+'"><span class="rk">#'+pos+'</span><span class="bxp">'+fmtXP(r.xp)+(r.me?' · تم':'')+'</span></div>';
-  });
-  el.innerHTML=h;
-  if(by&&pr) by.textContent='#'+rk+' · '+fmtXP(st.xp);
-}
-function renderGift(rk){
-  var g=document.getElementById('giftStrip'), gt=document.getElementById('giftText'); if(!g||!gt) return;
-  if(rk<=3){ g.classList.add('on'); gt.textContent='Free Guide Gift Unlock ہو گیا! Top 3 میں ہو'; }
-  else { g.classList.remove('on'); gt.textContent='اگلے ہفتے Top 3 بنو — Free Guide Gift پاؤ'; }
-}
-function updateProfileStats(){
-  var pr=getProfile();
-  var st=computeStats(pr);
-  var li=levelInfo(st.xp);
-  var tot=li.next? Math.max(0,Math.min(1,(st.xp||0)/li.next)) : 1; // 1.2K/1.5K = 80% total-to-next
-  var e1=document.getElementById('statXP'), e2=document.getElementById('statStreak'), e3=document.getElementById('statGuides');
-  var s1=document.getElementById('statXPSub'), s2=document.getElementById('statStreakSub'), s3=document.getElementById('statLevel');
-  if(s1) s1.textContent='XP Points';
-  if(s2) s2.textContent='Day Streak';
-  if(s3) s3.textContent='Guides Done';
-  if(e3) e3.textContent=st.guides+'/14';
-  // Animated count-up (1s) — level-up feel on load
-  if(e1){
-    var target=st.xp, t0=performance.now();
-    function step(t){
-      var p=Math.min(1,(t-t0)/1000); var eased=1-Math.pow(1-p,3);
-      e1.textContent=fmtXP(Math.round(target*eased));
-      if(p<1) requestAnimationFrame(step); else e1.textContent=fmtXP(target);
-    }
-    requestAnimationFrame(step);
-  }
-  if(e2){
-    var sTarget=st.streak, s0=performance.now();
-    function sStep(t){
-      var p=Math.min(1,(t-s0)/1000); var eased=1-Math.pow(1-p,3);
-      e2.innerHTML=Math.round(sTarget*eased)+ICO.flame;
-      if(p<1) requestAnimationFrame(sStep); else e2.innerHTML=sTarget+ICO.flame;
-    }
-    requestAnimationFrame(sStep);
-  }
-  var lc0=document.getElementById('liveChipText'); if(lc0) lc0.textContent=st.live+' Live';
-  // Glowing XP ring fill (283 = 2*pi*45)
-  var ring=document.getElementById('xpRingFill');
-  if(ring){ ring.style.strokeDashoffset='283'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ ring.style.strokeDashoffset=String(283*(1-tot)); }); }); }
-  // Level badge pill under avatar
-  var lb=document.getElementById('levelBadge'); if(lb) lb.textContent=st.level;
-  // Next level progress bar + text
-  var nl=document.getElementById('nextLevelText'), nw=document.getElementById('xpNowText'), nf=document.getElementById('nextLevelFill');
-  if(nl) nl.textContent= li.next? ('Next level: '+(li.next-st.xp)+' XP aur') : 'Max Level — Pro!';
-  if(nw) nw.textContent= fmtXP(st.xp)+' / '+(li.next?fmtXP(li.next):fmtXP(st.xp));
-  if(nf){ nf.style.width='0%'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ nf.style.width=(tot*100)+'%'; }); }); }
-  try{ renderWeekDots(getActivity()); }catch(e){}
-  try{ renderGuidesGrid(); }catch(e){}
-  try{ renderBadges(st); }catch(e){}
-  var rk=rankFor(st.xp);
-  var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+rk;
-  try{ renderBoard(st, rk); }catch(e){}
-  try{ renderGift(rk); }catch(e){}
-}
-
-
-if(openSignup) openSignup.addEventListener('click',()=>{
-  if(getProfile()){ document.getElementById('profile').scrollIntoView({behavior:'smooth'}); return; }
-  openSignupModal();
-});
-if(closeSignup) closeSignup.addEventListener('click',()=> signupModal.hidden=true);
-signupModal.addEventListener('click',e=>{ if(e.target===signupModal) signupModal.hidden=true; });
-
-document.getElementById('signupForm').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const pass=document.getElementById('suPass').value;
-  const conf=document.getElementById('suConfirm').value;
-  const msg=document.getElementById('suMsg');
-  if(pass!==conf){ msg.textContent='Password match nahi hua — dobara likhein.'; msg.style.color=''; return; }
-  if(pass.length<6){ msg.textContent='Password kam se kam 6 letters ka hona chahiye.'; msg.style.color=''; return; }
-  const profile={
-    user:(document.getElementById('suUser').value.trim()||'guest').replace('@','').replace(/\s+/g,'_').toLowerCase(),
-    name:document.getElementById('suName').value.trim(),
-    email:document.getElementById('suEmail').value.trim(),
-    phone:document.getElementById('suPhone').value.trim(),
-    dob:'',
-    bio:'', img:'', classes:[], current:'Video Editing (CapCut)', satisfaction:50, progress:{}
-  };
-  // Password kabhi plain save nahi karte — sirf SHA-256 hash rakhen (demo ke liye)
-  profile.passHash = await sha256Hex(pass);
-  profile.createdAt = new Date().toISOString();
-  setProfile(profile);
-  // WhatsApp notify Basir — password kabhi nahi jata, sirf naam/email/phone
-  var waText = 'نیا سائن اپ — نام: ' + profile.name + ' | ای میل: ' + profile.email + ' | فون: ' + profile.phone + ' | کلاس: لائیو کلاس کل 5 PM (CapCut)، زوم لنک بھیج دیں۔';
-  window.open('https://wa.me/923703202242?text=' + encodeURIComponent(waText), '_blank');
-  setSuMsg('شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ Sign Up submit par WhatsApp prefilled window khul gayi hai — message khud send karen to Basir ko milegi. Zoom link manual aur confirm nahi, automatic nahi.', true);
-  // Sheet sync (password kabhi nahi jata — sirf hash bhi nahi, sirf naam/email/phone)
-  const syncPayload={
-    event:'signup',
-    name:profile.name,
-    email:profile.email,
-    phone:profile.phone,
-    dob:profile.dob,
-    createdAt:profile.createdAt,
-    source: location.href
-  };
-  const syncRes = await syncSignupToSheet(syncPayload);
-  // Modal band tab karna hai — lekin agar webhook missing hai to pehle note dikhao
-  if(!syncRes.ok && backendWebhook()){
-    // webhook hai lekin fail — phir bhi profile page par jao
-    signupModal.hidden=true;
-  } else if(!backendWebhook()){
-    // Owner sync nahi, to note modal mein hai — thori der mein band karo
-    setTimeout(()=>{ signupModal.hidden=true; }, 4500);
-  } else {
-    signupModal.hidden=true;
-  }
-  closeAiDrawer();
-  // Ek Sign Up = sab open: classes par scroll karo, guide click par auto khulegi
-  setTimeout(()=>{
-    var rn=document.getElementById('regNote');
-    if(rn) rn.textContent='شکریہ! پروفائل صرف اس ڈیوائس میں محفوظ ہوئی ہے۔ Sign Up submit par WhatsApp prefilled window khul gayi hai — message khud send karen to Basir ko tabhi milegi. Zoom link manual aur confirm nahi, automatic nahi. ایک سائن اپ = تمام 14 کلاسیں اور گائیڈز کھلیں۔';
-    document.getElementById('classes').scrollIntoView({behavior:'smooth'});
-  }, backendWebhook() ? 600 : 4600);
-});
-
-
-// ---- Privacy masking: email/number hamesha masked (Basir ki hidayat) ----
 function _elTxt(el,txt){ if(el) el.textContent=txt; }
-function maskEmailParts(em){
-  em=(em||'').trim(); if(!em) return null;
-  var at=em.indexOf('@');
-  var local=at>0?em.slice(0,at):em, dom=at>0?em.slice(at):'';
-  return {safe:local.slice(0,3)||'•••', hidden:'•••'+dom, full:em};
+function maskEmailParts(value){
+  value=String(value||'').trim(); if(!value) return '—';
+  var at=value.lastIndexOf('@'); if(at<1) return value.length<4?value[0]+'••':value.slice(0,2)+'•••';
+  var user=value.slice(0,at), host=value.slice(at+1);
+  return (user.length<3?user[0]+'•':user.slice(0,2)+'•••')+'@'+host;
 }
-function maskPhoneParts(ph){
-  ph=(ph||'').trim(); if(!ph) return null;
-  var d=ph.replace(/\D/g,'');
-  if(d.length>=8) return {safe:d.slice(0,4), hidden:'•••'+d.slice(-4), full:ph};
-  return {safe:ph.slice(0,2)||'••', hidden:'•••', full:ph};
+function maskPhoneParts(value){
+  value=String(value||'').trim(); if(!value) return '—';
+  var digits=value.replace(/\D/g,'');
+  return digits.length<4?'••••':'••••••'+digits.slice(-3);
 }
-function setMasked(id, parts){
-  var host=document.getElementById(id); if(!host) return;
-  host.textContent='';
-  if(!parts){ host.textContent='—'; return; }
-  var s=document.createElement('span'); s.className='msk-safe'; s.setAttribute('dir','ltr'); s.textContent=parts.safe; host.appendChild(s);
-  var h=document.createElement('span'); h.className='blurred'; h.setAttribute('dir','ltr'); h.setAttribute('aria-hidden','true'); h.textContent=parts.hidden; host.appendChild(h);
-  host.dataset.full=parts.full; host.dataset.revealed='0';
+function setMasked(id,masked){
+  var el=document.getElementById(id); if(!el) return;
+  el.dataset.masked=masked||'—'; el.dataset.full=''; el.dataset.revealed='false'; el.textContent=el.dataset.masked;
 }
-function wireEye(btnId, hostId){
-  var b=document.getElementById(btnId), host=document.getElementById(hostId);
-  if(!b||!host) return;
-  b.addEventListener('click',function(){
-    if(!getProfile()) return; // sirf owner — apne device par hi poora dikhe
-    if(host.dataset.revealed==='1'){
-      var full=host.dataset.full||'';
-      setMasked(hostId, hostId==='profEmail'?maskEmailParts(full):maskPhoneParts(full));
-    } else {
-      host.textContent=host.dataset.full||'';
-      host.dataset.revealed='1';
-    }
+function revealProfileField(buttonId,fieldId){
+  var button=document.getElementById(buttonId), field=document.getElementById(fieldId);
+  if(!button||!field||button.__revealBound) return;
+  button.__revealBound=true;
+  button.addEventListener('click',function(){
+    var profile=getProfile(); if(!profile) return;
+    var full=fieldId==='profEmail'?String(profile.email||'—'):String(profile.phone||'—');
+    var show=field.dataset.revealed!=='true';
+    field.dataset.full=full; field.dataset.revealed=String(show);
+    field.textContent=show?full:(field.dataset.masked||'—');
+    button.setAttribute('aria-label',show?'Hide '+(fieldId==='profEmail'?'email':'phone'):'Show '+(fieldId==='profEmail'?'email':'phone'));
   });
 }
-wireEye('eyeEmail','profEmail');
-wireEye('eyePhone','profPhone');
-var _gsu=document.getElementById('guestSignup'); if(_gsu) _gsu.addEventListener('click',function(){ openJoinModal(); });
 function renderProfile(){
   const pr=getProfile();
   const auth=document.getElementById('authArea');
-  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'سائن اپ کے بعد یہاں دکھے گا'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; try{ updateProfileStats(); }catch(e){} return; }
+  if(!pr){ document.getElementById('profName').textContent='مہمان'; _elTxt(document.getElementById('profEmail'),'—'); _elTxt(document.getElementById('profPhone'),'—'); _elTxt(document.getElementById('profBio'),'Video editing seekho — free guides aur live Zoom classes.'); var _gcta0=document.getElementById('guestCta'); if(_gcta0) _gcta0.hidden=false; return; }
   var _gcta1=document.getElementById('guestCta'); if(_gcta1) _gcta1.hidden=true;
   if(auth) auth.innerHTML='<p class="cta-note">خوش آمدید، '+pr.name+' — نیچے آپ کی profile ہے۔</p>';
   document.getElementById('profName').textContent=pr.name;
   setMasked('profEmail', maskEmailParts(pr.email));
   setMasked('profPhone', maskPhoneParts(pr.phone));
+  revealProfileField('eyeEmail','profEmail');
+  revealProfileField('eyePhone','profPhone');
   const img=document.getElementById('profImg');
   if(pr.img){ img.src=pr.img; img.style.display='block'; document.getElementById('avatarPh').style.display='none'; }
   else { if(img) img.style.display='none'; var _ph=document.getElementById('avatarPh'); if(_ph) _ph.style.display='block'; }
-  try{ updateProfileStats(); }catch(e){}
 }
 renderProfile();
 
-document.getElementById('shareBtn').addEventListener('click',()=>{
-  var pubUrl=location.href.split('#')[0]+'#profile';
-  if(navigator.share){ navigator.share({title:'Basir Tricks', text:document.getElementById('profName').textContent+' — @'+(document.getElementById('profUser').textContent.replace('@','')), url:pubUrl}).catch(()=>{}); }
-  else { navigator.clipboard && navigator.clipboard.writeText(pubUrl); alert('Public profile link copy ho gaya!'); }
+var shareSiteBtn=document.getElementById('shareBtn');
+if(shareSiteBtn) shareSiteBtn.addEventListener('click',()=>{
+  var siteUrl=location.href.split('#')[0];
+  if(navigator.share){ navigator.share({title:'Basir Tricks', text:'AI learning, video editing and coding guides.', url:siteUrl}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(siteUrl).then(()=>profToast('Website link copy ho gaya!')).catch(()=>{}); }
 });
 // ---- Sign Out: profile + activity clear, taake agla banda isi device par Sign Up kar sake ----
 (function wireSignOut(){
@@ -527,23 +448,37 @@ document.getElementById('shareBtn').addEventListener('click',()=>{
   if(!b) return;
   b.addEventListener('click', function(){
     if(!getProfile()) return;
-    if(!confirm('Sign Out kar dein? Is device se aapki profile aur XP/Streak clear ho jayegi, phir naya Sign Up ho sakega.')) return;
+    if(!confirm('Sign Out kar dein? Is device se aapki profile clear ho jayegi, phir naya Sign Up ho sakega.')) return;
     try{ localStorage.removeItem(KEY); }catch(e){}
     try{ localStorage.removeItem(ACTKEY); }catch(e){}
+    try{ sessionStorage.removeItem('basirPendingEntry'); }catch(e){}
     var hh=document.getElementById('headerHi'); if(hh){ hh.textContent=''; hh.style.display='none'; }
     var ah=document.getElementById('appHi'), asub=document.getElementById('appHiSub');
     if(ah) ah.textContent='Hi, Guest';
     if(asub) asub.textContent='Sign Up karke apni profile banao';
     var pu=document.getElementById('profUser'); if(pu) pu.textContent='@guest';
-    var pi=document.getElementById('profImg'); if(pi) pi.style.display='none';
+    var pi=document.getElementById('profImg'); if(pi){ pi.removeAttribute('src'); pi.style.display='none'; }
+    var cover=document.getElementById('profCover'); if(cover){ cover.removeAttribute('src'); cover.hidden=true; }
     var aph=document.getElementById('avatarPh'); if(aph) aph.style.display='block';
+    var pname=document.getElementById('profName'); if(pname) pname.textContent='مہمان';
+    var pu=document.getElementById('profUser'); if(pu) pu.textContent='@guest';
+    var bio=document.getElementById('profBio'); if(bio) bio.textContent='Video editing seekho — free guides aur live Zoom classes.';
+    ['profEmail','profPhone'].forEach(function(id){ var el=document.getElementById(id); if(el){el.textContent='—';el.dataset.masked='';el.dataset.full='';el.dataset.revealed='false';} });
+    ['eyeEmail','eyePhone'].forEach(function(id){ var el=document.getElementById(id); if(el) el.setAttribute('aria-label','Show '+(id==='eyeEmail'?'email':'phone')); });
     var au=document.getElementById('authArea'); if(au) au.innerHTML='';
     var hp=document.getElementById('headerProfImg'), hph=document.getElementById('headerProfPh');
-    if(hp) hp.style.display='none';
+    if(hp){ hp.removeAttribute('src'); hp.style.display='none'; }
     if(hph){ hph.style.display='block'; hph.textContent='🎬'; }
     var aimg=document.getElementById('appAvaImg'), aph2=document.getElementById('appAvaPh');
-    if(aimg) aimg.style.display='none';
+    if(aimg){aimg.removeAttribute('src');aimg.style.display='none';}
     if(aph2){ aph2.style.display='grid'; aph2.textContent='🎬'; }
+    var emptyList=document.getElementById('myClassesList'); if(emptyList) emptyList.textContent='';
+    var emptyCount=document.getElementById('myClassesCount'); if(emptyCount) emptyCount.textContent='0 classes';
+    var emptyMessage=document.createElement('p'); if(emptyList){emptyMessage.className='my-classes-empty';emptyMessage.textContent='Sign up on this device to save opened guides here.';emptyList.appendChild(emptyMessage);}
+    ['suName','suEmail','suPhone','suUser','joinPhone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    var edit=document.getElementById('editSheet'); if(edit) edit.hidden=true;
+    ['edName','edUser','edBio','edEmail','edPhone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    ['edPreview','edCoverPreview'].forEach(function(id){var el=document.getElementById(id);if(el){el.removeAttribute('src');el.style.display='none';}});
     b.hidden=true;
     renderProfile();
     b.hidden=true;
@@ -551,16 +486,70 @@ document.getElementById('shareBtn').addEventListener('click',()=>{
     var pf=document.getElementById('profile'); if(pf) pf.scrollIntoView({behavior:'smooth'});
   });
 })();
-// (Cover photo removed — sirf gol/circular profile picture hai, user ki instruction par.)
+function renderMyClasses(){
+  var list=document.getElementById('myClassesList'), count=document.getElementById('myClassesCount');
+  if(!list) return;
+  var p=getProfile(), saved=(p&&Array.isArray(p.classes))?p.classes:[];
+  var history=(p&&Array.isArray(p.classHistory))?p.classHistory:[];
+  var latest=[], seen={};
+  history.slice().reverse().forEach(function(entry){
+    if(!entry || !entry.title) return;
+    var key=entry.guideId||entry.title;
+    if(seen[key]) return;
+    seen[key]=true; seen[String(entry.title)]=true; latest.push(entry);
+  });
+  saved.slice().reverse().forEach(function(title){
+    if(!title) return;
+    var key=String(title);
+    if(seen[key]) return;
+    seen[key]=true; latest.push({title:key,action:'saved'});
+  });
+  if(count) count.textContent=latest.length+' '+(latest.length===1?'class':'classes');
+  list.textContent='';
+  if(!latest.length){
+    var empty=document.createElement('p'); empty.className='my-classes-empty';
+    empty.textContent='Sign up on this device to save opened guides here.';
+    list.appendChild(empty);
+  } else {
+    latest.forEach(function(entry){
+      var row=document.createElement('div'); row.className='my-class-row';
+      var info=document.createElement('div'); info.className='my-class-info';
+      var title=document.createElement('strong'); title.textContent=String(entry.title);
+      var meta=document.createElement('small');
+      var date=entry.at?new Date(entry.at):null;
+      meta.textContent=date && !isNaN(date.getTime())?'Guide opened · '+date.toLocaleDateString():'Saved on this device';
+      info.appendChild(title); info.appendChild(meta); row.appendChild(info);
+      var guideId=String(entry.guideId||'');
+      if(/^c(?:[1-9]|1[0-4])$/.test(guideId)){
+        var open=document.createElement('button'); open.type='button'; open.className='my-class-open';
+        open.dataset.openClass=guideId; open.textContent='Open guide'; row.appendChild(open);
+      }
+      list.appendChild(row);
+    });
+  }
+  list.onclick=function(e){
+    var button=e.target.closest('[data-open-class]');
+    if(!button) return;
+    var id=button.dataset.openClass;
+    if(!/^c(?:[1-9]|1[0-4])$/.test(id)) return;
+    var section=document.getElementById('classes');
+    if(section) section.scrollIntoView({behavior:'smooth'});
+    openGuide(id,true);
+  };
+}
+
 const _renderProfile=renderProfile;
 renderProfile=function(){
   _renderProfile();
+  renderMyClasses();
   const pr=getProfile();
   var _gcta=document.getElementById('guestCta');
   var _sob=document.getElementById('signOutBtn'); if(_sob) _sob.hidden=!pr;
-  if(!pr){ if(_gcta) _gcta.hidden=false; return; }
+  if(!pr){ if(_gcta) _gcta.hidden=false; var emptyCover=document.getElementById('profCover'); if(emptyCover){emptyCover.hidden=true;emptyCover.removeAttribute('src');} return; }
   if(_gcta) _gcta.hidden=true;
   document.getElementById('profUser').textContent='@'+(pr.user||'guest');
+  var cover=document.getElementById('profCover');
+  if(cover){ if(pr.coverImg){ cover.src=pr.coverImg; cover.hidden=false; } else { cover.removeAttribute('src'); cover.hidden=true; } }
   var _pbio=document.getElementById('profBio'); if(_pbio) _pbio.textContent=(pr.bio&&pr.bio.trim())?pr.bio.trim():'Video editing seekho — free guides aur live Zoom classes.';
   var hh=document.getElementById('headerHi'); if(hh){ var fn=(pr.name||'').trim().split(' ')[0]; hh.textContent=fn?('Hi, '+fn):''; hh.style.display=fn?'inline':'none'; }
   var ah=document.getElementById('appHi'), asub=document.getElementById('appHiSub'), aimg=document.getElementById('appAvaImg'), aph2=document.getElementById('appAvaPh');
@@ -572,7 +561,7 @@ renderProfile=function(){
 };
 // fill edit fields on render
 const _setProfile=setProfile;
-setProfile=function(p){ _setProfile(p); };
+setProfile=function(p){ return _setProfile(p); };
 
 
 // Wrapped render on load: fresh load par bhi username/bio/header/about har field sahi dikhe
@@ -628,8 +617,8 @@ document.getElementById('aiClose').addEventListener('click',()=>{ setAiDrawer(fa
 
 const KB=[
  {k:['capcut','cut nahi','lagta','smooth','speed'],t:'کیپ کٹ — کٹ/موشن ٹھیک کریں',a:'اسپلٹ کو بیٹ پر لگائیں، اسپیڈ کوز (آہستہ-تیز-آہستہ) اور کی فریمز استعمال کریں۔ کلاس 01 کا فل گائیڈ دیکھیں — پریکٹس ٹاسک گائیڈ میں ہے۔',href:'#classes'},
- {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ Sign Up submit par WhatsApp prefilled window khulti hai — user khud send kare tabhi Basir ko milti hai. Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#join'},
- {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) سائٹ پر سائن اپ میں نام/ای میل/فون/پاس ورڈ بھریں — پروفائل صرف اس ڈیوائس میں محفوظ ہوتی ہے۔ 2) سب 14 کلاسیں + گائیڈز کھلتی ہیں۔ 3) Sign Up submit par WhatsApp prefilled window khulti hai, user khud send kare; Zoom link delivery manual aur confirm nahi, khudkar nahi.',href:'#join'},
+ {k:['zoom','link','kahan'],t:'زوم لنک کہاں ہے',a:'زوم لنک کبھی پبلک سائٹ پر نہیں ہوتا۔ سائن اپ صرف اس ڈیوائس میں محفوظ ہوتا ہے۔ WhatsApp sirf prefilled chat kholta hai; woh account ya profile nahi banata. Profile isi browser mein save hoti hai. Zoom link Basir manually bhejta hai.',href:'#join'},
+ {k:['register','sign up','account'],t:'رجسٹریشن کیسے کریں',a:'1) نام اور ای میل یا فون دیں — پروفائل اسی browser میں محفوظ ہوگی۔ 2) تصویر، cover اور description مکمل کرکے Start دبائیں۔ 3) واپس آنے پر یہی browser پروفائل کھول دے گا؛ Sign Out اسے اس browser سے صاف کردے گا۔ WhatsApp صرف chat ہے، account نہیں.',href:'#join'},
  {k:['ai video','video generate','veo','runway'],t:'اے آئی ویڈیو',a:'پہلے سٹرونگ سٹل امیج بنائیں، پھر امیج-ٹو-ویڈیو (وی او/رن وے)۔ ہر پرامپٹ میں سیم کریکٹر لفظ رکھیں۔ بصیر اے آئی ماڈلز سیکشن اور کلاس 11 دیکھیں۔',href:'#ai-models'},
  {k:['thumbnail','click nahi','ctr'],t:'تھمب نیل کلک بڑھائیں',a:'1 چہرہ + 1 focal + 1-3 الفاظ، bold outline، Title se match (duplicate نہیں). 2 ورژن A/B ٹیسٹ کریں۔ Class 07 Full Guide dekhein.',href:'#classes'},
  {k:['music','copyright','strike','free music'],t:'کاپی رائٹ فری میوزک',a:'یوٹیوب آڈیو لائبریری / پکسا بے / پیکسلز۔ سی سی بائے پر کریڈٹ لازمی۔ لائسنس ہر ٹریک پر پڑھنا لازمی ہے — ورنہ اسٹرائک کا خطرہ۔',href:'#guides'},
@@ -657,7 +646,7 @@ const KB=[
 {k:['math','hisaab','algebra','geometry'],t:'ریاضی — سمجھیں',a:'1) ہر قسم کا پہلا سوال خود حل کریں، پھر جواب دیکھیں۔ 2) فارمولے کیسے بنتے ہیں سمجھیں، صرف یاد نہ کریں۔ 3) روز 5 سوال کی مشق کریں۔ 4) وہ قدم جہاں اٹکے ہوں وہ پورا لکھ کر پوچھیں — میں اسٹپ بہ اسٹپ حل کر دیتا ہوں۔',href:'#guides'},
 {k:['prompt likhna','ai prompt','prompt kaisay','prompt kese'],t:'AI پرامپٹ لکھنا',a:'فارمولا: سبجیکٹ + سین + روشنی + کیمرہ + سٹائل + فارمیٹ۔ مثال: (young man, city street night, neon light, close-up, cinematic, 9:16)۔ پرامپٹس سیکشن میں 390 تیار پرامپٹس ہیں — کاپی کر کے بریکٹ والا حصہ بدل دیں۔',href:'#prompts'},
 {k:['youtube','channel grow','views badhana','subscribers'],t:'یوٹیوب گروتھ',a:'1) ایک نچ (editing tips) پر مستقل رہیں۔ 2) ٹکٹل+تھمب نیل مل کر کام کریں۔ 3) ہر ویڈیو کی پہلی 30 سیکنڈ میں طاقت اسٹارٹ کریں۔ 4) کمنٹس پر جواب دیں، پھر اگلی ویڈیو اسی کو بہتر کریں۔',href:'#live-classes'},
-{k:['whatsapp','number','contact','basir se baat'],t:'رابطہ — WhatsApp',a:'Basir Tricks کی ٹیم سے واٹس ایپ پر بات ہو سکتی ہے — زوم لنک اور لائیو کلاس کی معلومات وہیں ملتی ہیں۔ Sign Up کے بعد آپ کا نمبر بھی خود نوٹ ہو جائے گا۔',href:'#join'},
+{k:['whatsapp','number','contact','basir se baat'],t:'رابطہ — WhatsApp',a:'Basir se WhatsApp par khud baat kar sakte hain — button sirf prefilled chat kholta hai. Website profile alag se Number/Email form se isi browser mein save hoti hai; server account nahi hai.',href:'#join'},
 {k:['motivat','motivation','hosla','himmat'],t:'حوصلہ — motivation',a:'بنیادی اصول: چھوٹا قدم، روز۔ 30 دن ایک چیز پر لگاتار مشق کریں — کیپ کٹ کی ایک ٹرک روز سیکھیں، ایک ریلز روز بنائیں۔ موٹیویٹ کرنے میں ناکام ہوتے ہیں: خود کو دوسروں سے comparison، بے ٹارگٹ مشقت، بریکس توڑنا۔ ہفتے میں ایک دن خود کو شاباش دیں اور پچھلی ویڈیو دیکھ کر اپنی بہتری لکھیں۔',href:'#guides'},
  {k:['copilot','llama','grok','deepseek','ai chatbot','chat model'],t:'چیٹ ماڈلز — Copilot / Llama / Grok / DeepSeek',a:'Copilot: Edge/Windows میں بنا، ویب ریسرچ۔ Llama: اوپن سورس، مفت۔ Grok: X کا تازہ AI۔ DeepSeek: کوڈ/ریاضی بہترین۔ سب کا مفت ٹائر ہے — رسمی سائٹ سے آزمائیں، پوچھنا ہو تو ماڈل کا نام لکھ کر پوچھیں۔',href:'#ai-models'},
  {k:['perplexity','notebooklm','research ai','source wala jawab'],t:'ریسرچ AI — Perplexity / NotebookLM',a:'Perplexity: جواب کے ساتھ ویب سورس لنکس۔ NotebookLM: اپنی PDF/نوٹس اپ لوڈ کر کے سوال پوچھیں، آڈیو خلاصہ بھی بنتا ہے۔ دونوں مفت ٹائر دیتے ہیں — رسمی سائٹ سے شروع کریں۔',href:'#ai-models'},
@@ -739,7 +728,7 @@ async function aiFetchReal(q){
   // 2) Free realistic endpoint (koi key nahi) — Urdu script system instruction prompt mein
   try{
     var ctl2=new AbortController(); var to2=setTimeout(function(){ctl2.abort();},20000);
-    var prompt='Basir AI — Claude-style jawab do (Basir AI, Gemini backend, asli Claude nahi). Mode: '+aiMode+' (editing/ai/website/research/full). HAR sawal ka jawab do — structure with headings, bullets, steps; code/prompts code blocks mein. Site topics par Basir Tricks ki 14 classes, 23 apps, AI models aur 390 prompts use karo. Sign Up: device-local, WhatsApp submit par khulta hai user khud send kare, Zoom manual unconfirmed. Pakistani Urdu script (Nastaliq, RTL) mein, code English rahega. Sawal: '+q;
+    var prompt='Basir AI — Claude-style jawab do (Basir AI, Gemini backend, asli Claude nahi). Mode: '+aiMode+' (editing/ai/website/research/full). HAR sawal ka jawab do — structure with headings, bullets, steps; code/prompts code blocks mein. Site topics par Basir Tricks ki 14 classes, 23 apps, AI models aur 390 prompts use karo. Profile: browser-local, no password or verification; WhatsApp is contact-only, Zoom details are shared manually. Pakistani Urdu script (Nastaliq, RTL) mein, code English rahega. Sawal: '+q;
     var r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai',{signal:ctl2.signal});
     clearTimeout(to2);
     if(r2.ok){ var t2=await r2.text(); t2=aiClean(t2); if(t2.length>10 && !/free limit|unlimited replies/i.test(t2)) return {text:t2, source:'free-real'}; }
@@ -1202,76 +1191,19 @@ initPromptTopics();
   console.log(tag, 'ready');
 })();
 
-/* ===== Winner profile: week strip, guides grid, badges, edit sheet ===== */
-function renderWeekDots(a){
-  var el=document.getElementById('weekDots'); if(!el) return;
-  var now=new Date(); var dow=(now.getDay()+6)%7; // Mon=0
-  var mon=new Date(now); mon.setDate(now.getDate()-dow);
-  var days=(a&&a.days)||[];
-  var h='';
-  for(var i=0;i<7;i++){
-    var d=new Date(mon); d.setDate(mon.getDate()+i);
-    var ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    h+='<span class="wdot'+(i>=5?' wk':'')+(days.indexOf(ds)>-1?' on':'')+(i===dow?' today':'')+'" title="'+ds+'"></span>';
-  }
-  el.innerHTML=h;
-}
-function renderGuidesGrid(){
-  var el=document.getElementById('profGuidesGrid'); if(!el) return;
-  var pr=getProfile(); var ds={}; (pr&&pr.classes||[]).forEach(function(c){ ds[c]=1; });
-  var gdone=0; GUIDES.forEach(function(g){ if(ds[g.t]) gdone++; });
-  var nextIdx=-1; for(var i=0;i<GUIDES.length;i++){ if(!ds[GUIDES[i].t]){ nextIdx=i; break; } }
-  var h='';
-  GUIDES.forEach(function(g,i){
-    var pal=GPAL[i%GPAL.length];
-    var style='background:linear-gradient(135deg,'+pal[0]+','+pal[1]+')';
-    var num=('0'+(i+1)).slice(-2);
-    if(ds[g.t]){
-      h+='<a class="g-cell done" style="'+style+'" '+(g.pdf?('href="'+g.pdf+'" target="_blank" rel="noopener"'):'href="#classes"')+'><span class="g-num">'+num+'</span><span class="g-title">'+g.t+'</span><span class="g-ck">'+ICO.check+'</span></a>';
-    } else if(i===nextIdx){
-      var pdfAttr=g.pdf?('href="'+g.pdf+'" target="_blank" rel="noopener"'):'href="#classes"';
-      h+='<div class="g-cell next" style="'+style+'"><a '+pdfAttr+' style="position:absolute;inset:0;text-decoration:none"><span class="g-num">'+num+'</span><span class="g-title" style="position:absolute;left:8px;bottom:28px;right:8px">'+g.t+'</span></a><span class="g-tag">NEXT</span><button type="button" class="g-done-btn" data-i="'+i+'">✓ Complete · +50 XP</button></div>';
-    } else {
-      h+='<div class="g-cell locked" data-lock="1" style="'+style+'"><span class="g-num">'+num+'</span><span class="g-title">'+g.t+'</span><span class="g-lock">'+ICO.lock+'</span></div>';
-    }
-  });
-  el.innerHTML=h;
-  var gc=document.getElementById('gridCount'); if(gc) gc.textContent=gdone+'/14 Done';
-}
-function renderBadges(st){
-  var el=document.getElementById('badgesGrid'); if(!el||!st) return;
-  el.innerHTML=BADGES.map(function(b){ return '<div class="bdg'+(b.ok(st)?' unlocked':'')+'">'+ICO[b.ic]+'<b>'+b.n+'</b><span>'+b.d+'</span></div>'; }).join('');
-}
 function profToast(msg){
   var t=document.getElementById('profToast'); if(!t) return;
   t.textContent=msg; t.hidden=false;
   clearTimeout(t._h); t._h=setTimeout(function(){ t.hidden=true; }, 2300);
 }
-(function wireWinner(){
-  var gg=document.getElementById('guidesGrid');
-  if(gg) gg.addEventListener('click',function(e){
-    var b=e.target.closest('.g-done-btn');
-    if(b){
-      var pr=getProfile();
-      if(!pr){ openJoinModal(); return; }
-      var title=GUIDES[+b.dataset.i].t;
-      pr.classes=pr.classes||[];
-      if(pr.classes.indexOf(title)===-1){ pr.classes.push(title); setProfile(pr); profToast(title+' complete! +50 XP'); }
-      return;
-    }
-    var lock=e.target.closest('.g-cell.locked');
-    if(lock){ profToast('Pehle pichle guides complete karo — order mein XP milega'); }
-  });
-  var tg=document.getElementById('tabBtnGuides'), tb=document.getElementById('tabBtnBadges');
-  if(tg) tg.addEventListener('click',function(){ tg.classList.add('active'); tb.classList.remove('active'); document.getElementById('tabGuides').hidden=false; document.getElementById('tabBadges').hidden=true; });
-  if(tb) tb.addEventListener('click',function(){ tb.classList.add('active'); tg.classList.remove('active'); document.getElementById('tabGuides').hidden=true; document.getElementById('tabBadges').hidden=false; });
+(function wireProfileEditor(){
   // Edit Profile bottom sheet
   var sheet=document.getElementById('editSheet');
-  var newImg='';
+  var newImg='', newCover='';
   function openSheet(){
     var pr=getProfile();
     if(!pr){ openJoinModal(); return; }
-    newImg='';
+    newImg=''; newCover='';
     document.getElementById('edName').value=pr.name||'';
     document.getElementById('edUser').value=pr.user||'';
     document.getElementById('edBio').value=pr.bio||'';
@@ -1279,19 +1211,29 @@ function profToast(msg){
     document.getElementById('edPhone').value=pr.phone||'';
     var pv=document.getElementById('edPreview');
     if(pr.img){ pv.src=pr.img; pv.style.display='block'; } else { pv.style.display='none'; }
+    var cp=document.getElementById('edCoverPreview'); if(cp){ if(pr.coverImg){ cp.src=pr.coverImg; cp.style.display='block'; } else { cp.style.display='none'; } }
     sheet.hidden=false;
+    var fab=document.getElementById('aiFab'); if(fab) fab.style.display='none';
+  }
+  function closeSheet(){
+    sheet.hidden=true;
+    var fab=document.getElementById('aiFab');
+    if(fab) fab.style.display='';
   }
   var eb=document.getElementById('editBtn');
   if(eb) eb.addEventListener('click', openSheet);
   var c1=document.getElementById('edCancel'), sc=document.getElementById('edScrim');
-  if(c1) c1.addEventListener('click', function(){ sheet.hidden=true; });
-  if(sc) sc.addEventListener('click', function(){ sheet.hidden=true; });
+  if(c1) c1.addEventListener('click', closeSheet);
+  if(sc) sc.addEventListener('click', closeSheet);
   var ph=document.getElementById('edPhoto');
   if(ph) ph.addEventListener('change', function(){
     var f=ph.files&&ph.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){ newImg=r.result; var pv=document.getElementById('edPreview'); pv.src=newImg; pv.style.display='block'; };
-    r.readAsDataURL(f);
+    compressProfileImage(f,600,function(data){ if(!data){profToast('Photo load nahi hui');return;} newImg=data; var pv=document.getElementById('edPreview'); pv.src=newImg; pv.style.display='block'; });
+  });
+  var ec=document.getElementById('edCover');
+  if(ec) ec.addEventListener('change',function(){
+    var f=ec.files&&ec.files[0]; if(!f) return;
+    compressProfileImage(f,1200,function(data){ if(!data){profToast('Cover load nahi hui');return;} newCover=data; var pv=document.getElementById('edCoverPreview'); if(pv){pv.src=data;pv.style.display='block';} });
   });
   var sv=document.getElementById('edSave');
   if(sv) sv.addEventListener('click', function(){
@@ -1304,228 +1246,9 @@ function profToast(msg){
     pr.email=document.getElementById('edEmail').value.trim();
     pr.phone=document.getElementById('edPhone').value.trim();
     if(newImg) pr.img=newImg;
-    setProfile(pr);
-    sheet.hidden=true;
+    if(newCover) pr.coverImg=newCover;
+    if(setProfile(pr)===false){ profToast('Profile save nahi hui — storage space check karein'); return; }
+    closeSheet();
     profToast('Profile save ho gaya!');
   });
-})();
-
-/* ===== Leaderboard + Rewards/Missions system (weekly XP, localStorage) ===== */
-var PEERS_W=[3600,2750,1900,1200,800,450,200]; // weekly demo peers — 1st 3600, 2nd 2750, 3rd 1900
-function weekKeyOf(d){
-  d=d||new Date(); var dow=(d.getDay()+6)%7; var mon=new Date(d); mon.setDate(d.getDate()-dow);
-  return mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
-}
-function getA2(){ var a=getActivity(); return a; }
-function saveA2(a){ saveActivity(a); }
-function ensureWeek(){
-  var a=getA2(); var wk=weekKeyOf();
-  if(a.weekKey!==wk){
-    if(a.weekKey && (a.weeklyXP||0)>0){
-      a.winnersWall=a.winnersWall||[];
-      var top=PEERS_W.slice(0,3).concat([]);
-      if(getProfile()) top.push(a.weeklyXP||0);
-      top.sort(function(x,y){return y-x;});
-      a.winnersWall.push({week:a.weekKey, top3:top.slice(0,3)});
-      if(a.winnersWall.length>12) a.winnersWall=a.winnersWall.slice(-12);
-    }
-    a.weekKey=wk; a.weeklyXP=0;
-    saveA2(a);
-  }
-  if(typeof a.weeklyXP!=='number'){ a.weeklyXP=0; saveA2(a); }
-  return getA2();
-}
-function addXP(n){
-  var a=ensureWeek(); a.xp=(a.xp||0)+n; a.weeklyXP=(a.weeklyXP||0)+n; saveA2(a);
-  try{ updateProfileStats(); }catch(e){}
-  renderAllNew();
-  return a;
-}
-function weeklyRank(){
-  var a=ensureWeek(); var wx=a.weeklyXP||0; var r=1;
-  PEERS_W.forEach(function(x){ if(x>wx || x===wx) r++; });
-  return r;
-}
-function renderLeaderboard(){
-  var lbList=document.getElementById('lbList'); if(!lbList) return;
-  var pr=getProfile(); var a=ensureWeek(); var wx=a.weeklyXP||0;
-  var rows=PEERS_W.map(function(x,i){ return {xp:x,me:false,at:i*1000}; }); // pehle hasil karne wala upar
-  if(pr) rows.push({xp:wx,me:true,at:Date.now()});
-  rows.sort(function(p,q){ return (q.xp-p.xp) || ((p.at||0)-(q.at||0)); });
-  var h='';
-  rows.forEach(function(r,i){
-    h+='<div class="lb-row'+(r.me?' me':'')+'"><span class="lb-pos">#'+(i+1)+'</span><span class="lb-xp">'+r.xp+' ایکسپی</span>'+(r.me?'<span class="lb-you-tag">تم</span>':'')+'</div>';
-  });
-  lbList.innerHTML=h;
-  function pod(id,idx){ var el=document.getElementById(id); if(el) el.textContent=(rows[idx]?rows[idx].xp:0)+' ایکسپی'; }
-  pod('pod1XP',0); pod('pod2XP',1); pod('pod3XP',2);
-  var wk=document.getElementById('lbWeek'); if(wk) wk.textContent='ہفتے کا آغاز: '+weekKeyOf()+' (پیر سے نیا رینک)';
-  var yr=document.getElementById('lbYouRank'), yx=document.getElementById('lbYouXP');
-  if(yr) yr.textContent= pr? ('تم — رینک #'+weeklyRank()) : 'مہمان — سائن اپ کرو';
-  if(yx) yx.textContent= wx+' ایکسپی اس ہفتے';
-  var wl=document.getElementById('wallList');
-  if(wl){
-    var wall=a.winnersWall||[];
-    if(!wall.length) wl.innerHTML='<p class="wall-empty">ابھی کوئی پرانا Winner نہیں — پہلا Winner اس ہفتے بنے گا!</p>';
-    else wl.innerHTML=wall.slice().reverse().map(function(w){
-      return '<div class="wall-row"><b>'+w.week+'</b><span>پہلا '+w.top3[0]+' ایکسپی · دوسرا '+w.top3[1]+' ایکسپی · تیسرا '+w.top3[2]+' ایکسپی</span></div>';
-    }).join('');
-  }
-  try{ renderBoard({xp:wx}, weeklyRank()); }catch(e){}
-  try{ var rc=document.getElementById('rankChip'); if(rc) rc.textContent='Rank #'+weeklyRank(); }catch(e){}
-}
-var REWARDS=[
-  {id:'free-guide', t:'مفت گائیڈ تحفہ', d:'ایک بہترین گائیڈ کھولو', cost:500, link:'pdf-guides/editing-capcut.pdf'},
-  {id:'prompt-pack', t:'پرامپٹ پیک', d:'100+ تیار پرامپٹ', cost:800, link:'#prompts'},
-  {id:'template-pack', t:'ٹیمپلیٹ پیک', d:'ریلز ٹیمپلیٹ کا سیٹ', cost:1000, link:'#guides'},
-  {id:'pro-badge', t:'ماہر بیج', d:'پروفائل پر ماہر بیج', cost:1500, link:'#profile'}
-];
-var MISSIONS=[
-  {id:'open', t:'ایپ کھولو', d:'آج ایپ کھولو', xp:20},
-  {id:'guide', t:'ایک Guide پڑھو', d:'آج ایک Guide مکمل کرو', xp:30},
-  {id:'share', t:'Profile Share کرو', d:'Rank Card یا لنک Share کرو', xp:20}
-];
-function getRewardsState(){
-  var a=ensureWeek();
-  a.rewards=a.rewards||{}; a.missions=a.missions||{}; a.inviteCount=a.inviteCount||0;
-  return a;
-}
-function missionDoneToday(a, id){
-  var t=_todayStr(); a.missions[a.missions.date||''] = a.missions[a.missions.date||'']||{};
-  // missions stored as {date, claimed:{id:1}}
-  if(a.missions.date!==t){ a.missions={date:t, claimed:{}}; }
-  return !!(a.missions.claimed && a.missions.claimed[id]);
-}
-function renderRewards(){
-  var g=document.getElementById('rewardsGrid'); if(!g) return;
-  var pr=getProfile(); var a=getRewardsState(); var st=computeStats(pr);
-  var b=document.getElementById('rwBalance'), lv=document.getElementById('rwLevel');
-  if(b) b.textContent=fmtXP(st.xp);
-  if(lv) lv.textContent=st.level;
-  var h='';
-  REWARDS.forEach(function(r){
-    var owned=a.rewards[r.id];
-    var can=st.xp>=r.cost && !owned;
-    h+='<div class="rw-card'+(owned?' owned':'')+'"><b>'+r.t+'</b><span>'+r.d+'</span><em>'+(owned?'لیا ہوا ✓':r.cost+' ایکسپی')+'</em><button type="button" class="btn '+(owned?'btn-ghost':'btn-grad')+'" data-reward="'+r.id+'" '+(can?'':'disabled')+'>'+(owned?'کھل گیا':'کھولو')+'</button></div>';
-  });
-  g.innerHTML=h;
-}
-function renderMissions(){
-  var ml=document.getElementById('missionList'); if(!ml) return;
-  var pr=getProfile(); var a=getRewardsState();
-  var canOpen=true; // touchActivity already ran
-  var canGuide=(pr&&pr.classes||[]).length>0 || (a.days||[]).indexOf(_todayStr())>-1;
-  // share mission auto when invite/share clicked sets flag
-  var h='';
-  MISSIONS.forEach(function(m){
-    var done=missionDoneToday(a,m.id);
-    var can = (m.id==='open')||(m.id==='guide'?canGuide:true);
-    // share can be claimed after clicking share (handled via a.missions.shareReady)
-    if(m.id==='share') can = !!(a.missions && a.missions.shareReady);
-    h+='<div class="mission-row'+(done?' done':'')+'"><b>'+m.t+'</b><span>'+m.d+'</span><em>+'+m.xp+' ایکسپی</em><button type="button" class="btn '+(done?'btn-ghost':'btn-primary')+'" data-mission="'+m.id+'" '+((done||!can)?'disabled':'')+'>'+(done?'ہو گیا ✓':'لیں')+'</button></div>';
-  });
-  ml.innerHTML=h;
-}
-function renderAllNew(){
-  try{ renderLeaderboard(); }catch(e){}
-  try{ renderRewards(); }catch(e){}
-  try{ renderMissions(); }catch(e){}
-  try{ drawShareCard(); }catch(e){}
-}
-function drawShareCard(){
-  var cv=document.getElementById('shareCanvas'); if(!cv) return;
-  var ctx=cv.getContext('2d'); var pr=getProfile();
-  var st=computeStats(pr); var rk=weeklyRank();
-  var g=ctx.createLinearGradient(0,0,1080,1080); g.addColorStop(0,'#3B0764'); g.addColorStop(.55,'#7C3AED'); g.addColorStop(1,'#DB2777');
-  ctx.fillStyle=g; ctx.fillRect(0,0,1080,1080);
-  ctx.fillStyle='rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(900,180,260,0,7); ctx.fill();
-  ctx.fillStyle='#fff'; ctx.textAlign='center';
-  ctx.font='800 64px Inter, sans-serif'; ctx.fillText('Basir Tricks',540,140);
-  ctx.font='700 42px Inter, sans-serif'; ctx.font='800 46px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('میرا رینک کارڈ',540,205);
-  ctx.font='800 120px Inter, sans-serif'; ctx.fillText('#'+rk,540,420);
-  ctx.font='700 54px Inter, sans-serif'; ctx.fillText(fmtXP(st.xp)+'  ·  '+st.level,540,510);
-  ctx.font='500 44px Inter, sans-serif'; ctx.fillText((pr?pr.name:'Guest')+'  ·  @'+(pr?pr.user:'guest'),540,590);
-  ctx.font='500 36px Inter, sans-serif'; ctx.fillText(st.streak+' دن اسٹریک  ·  '+st.guides+'/14 گائیڈز',540,655);
-  ctx.fillStyle='#FDE68A'; ctx.font='800 36px Inter, sans-serif'; ctx.font='800 36px "Noto Nastaliq Urdu", Inter, sans-serif'; ctx.fillText('اس ہفتے سب سے فعال بنو — مفت گائیڈ تحفہ پاؤ!',540,780);
-  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='500 30px Inter, sans-serif';
-  ctx.fillText('itsbobby073-dotcom.github.io/basir-tricks-site',540,850);
-  ctx.fillText(new Date().toLocaleDateString(),540,910);
-}
-function toastNew(msg){ profToast(msg); }
-// wire new features
-(function(){
-  ensureWeek();
-  document.addEventListener('click', function(e){
-    var rb=e.target.closest('[data-reward]');
-    if(rb && !rb.disabled){
-      var r=REWARDS.filter(function(x){return x.id===rb.dataset.reward;})[0]; if(!r) return;
-      var pr=getProfile(); if(!pr){ openJoinModal(); return; }
-      var a=getRewardsState(); var st=computeStats(pr);
-      if(st.xp<r.cost) return;
-      a.xp=(a.xp||0)-r.cost; a.weeklyXP=Math.max(0,(a.weeklyXP||0)-r.cost); a.rewards[r.id]=1; saveA2(a);
-      toastNew(r.t+' Unlock ہو گیا! XP خرچ ہوئے: '+r.cost);
-      if(r.link && r.link.charAt(0)==='#') location.hash=r.link; else if(r.link) window.open(r.link,'_blank');
-      renderAllNew(); try{ updateProfileStats(); }catch(ex){}
-      return;
-    }
-    var mb=e.target.closest('[data-mission]');
-    if(mb && !mb.disabled){
-      var m=MISSIONS.filter(function(x){return x.id===mb.dataset.mission;})[0]; if(!m) return;
-      var a=getRewardsState(); var t=_todayStr();
-      if(a.missions.date!==t) a.missions={date:t, claimed:{}};
-      a.missions.claimed=a.missions.claimed||{}; a.missions.claimed[m.id]=1; saveA2(a);
-      addXP(m.xp); toastNew(m.t+' complete! +'+m.xp+' ایکسپی');
-      return;
-    }
-  });
-  var iw=document.getElementById('inviteLink');
-  var base=location.href.split('#')[0];
-  if(iw) iw.value=base+'#join';
-  var ib=document.getElementById('inviteBtn');
-  if(ib) ib.addEventListener('click', function(){
-    var link=base+'#join';
-    if(navigator.clipboard) navigator.clipboard.writeText(link).catch(function(){});
-    var txt='Basir Tricks par video editing seekho — free guides + live classes! '+link;
-    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-    var a=getRewardsState(); a.inviteCount=(a.inviteCount||0)+1; saveA2(a);
-    var ic=document.getElementById('inviteCount'); if(ic) ic.textContent=a.inviteCount+' دوست دعوت دیے';
-    addXP(50); toastNew('دوست کے لیے لنک تیار! +50 XP');
-  });
-  var a0=getRewardsState(); var ic0=document.getElementById('inviteCount'); if(ic0) ic0.textContent=(a0.inviteCount||0)+' دوست دعوت دیے';
-  // Live class countdown + join
-  var liveDate=new Date('2026-12-05T17:00:00+05:00');
-  function tick(){
-    var el=document.getElementById('liveCountdown'); if(!el) return;
-    var diff=liveDate-new Date();
-    if(diff<=0){ el.textContent='لائیو چل رہا ہے / شروع ہونے والا ہے!'; return; }
-    var s=Math.floor(diff/1000); var d=Math.floor(s/86400); s%=86400; var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
-    el.textContent='شروع ہونے میں: '+d+' دن '+h+' گھنٹے '+m+' منٹ '+s+' سیکنڈ';
-  }
-  tick(); setInterval(tick,1000);
-  var lb=document.getElementById('liveJoinBtn');
-  if(lb) lb.addEventListener('click', function(){
-    var a=getRewardsState(); a.liveJoined=a.liveJoined||{};
-    var key='2026-12-05';
-    if(a.liveJoined[key]){ toastNew('Is class ki attendance pehle se ho gayi'); return; }
-    a.liveJoined[key]=1; saveA2(a);
-    a=getA2(); a.liveAttended=(a.liveAttended||0)+1; saveA2(a);
-    addXP(30); toastNew('لائیو حاضری! +30 XP — Zoom link manual aur confirm nahi, WhatsApp par khud se nahi aayega');
-  });
-  // Share card
-  var sc=document.getElementById('shareCardBtn');
-  if(sc) sc.addEventListener('click', function(){
-    var cv=document.getElementById('shareCanvas'); if(!cv) return;
-    var a=cv.toDataURL('image/png'); var l=document.createElement('a'); l.href=a; l.download='basir-rank-card.png'; l.click();
-    var aa=getRewardsState(); aa.missions.shareReady=1; saveA2(aa); renderAllNew();
-  });
-  var sw=document.getElementById('shareWaBtn');
-  if(sw) sw.addEventListener('click', function(){
-    var pr=getProfile(); var st=computeStats(pr); var rk=weeklyRank();
-    var txt='میں Basir Tricks پر رینک #'+rk+' پر ہوں ('+fmtXP(st.xp)+') — اپنا رینک بناؤ! '+base;
-    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-    var aa=getRewardsState(); aa.missions.shareReady=1; saveA2(aa);
-    addXP(20); toastNew('رینک کارڈ شیئر! +20 XP');
-  });
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', renderAllNew);
-  else renderAllNew();
 })();

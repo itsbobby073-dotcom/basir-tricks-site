@@ -1,13 +1,6 @@
 # Basir Tricks — Professional Redesigned Website (Private Editable Package)
 
-> **Status:** Private static reconstruction. Original live site `https://basirchronicle.sites.tab.bot/` is **UNTOUCHED**. Do NOT publish this package publicly until Basir reviews it.
-
-## ⚠️ Name TODO — confirm spelling first
-Basir said **"Basir Address Tricks"** but exact spelling is **unconfirmed**. Working title used everywhere is **"Basir Tricks"** so it can be renamed in 10 seconds:
-- `index.html` → `<title>`, `<a class="brand">`, `<h1 class="hero-title">`, footer
-- Search-replace `Basir Tricks` → final name, then delete the `TODO` comments.
-
-Do NOT assume "Address" is correct. Confirm with Basir: is it **Basir Tricks**, **Basir Address Tricks**, or something else?
+> **Status:** This repository is the live Basir Tricks GitHub Pages site: `https://itsbobby073-dotcom.github.io/basir-tricks-site/`. The separate Basir Chronicle site at `https://basirchronicle.sites.tab.bot/` remains untouched.
 
 ## What this package IS
 A **brand-new professional design** inspired by the Basir Chronicle idea — completely different layout, fonts and style from the original (centered hero with glow stats, bento guides grid, 3-column class grid, Inter + Noto Nastaliq Urdu, emerald/teal dark theme). Mobile-first, clean cards, RTL Urdu body with English headings.
@@ -15,7 +8,7 @@ A **brand-new professional design** inspired by the Basir Chronicle idea — com
 **Included:**
 - `index.html` — Home (Hero, Free Guides, Skills/Apps, 14 Zoom Classes, About Basir, TAB profile, Contact/CTA, footer)
 - `style.css` — all styles (responsive, glass/gradient cards, filter chips)
-- `app.js` — mobile menu, class filter (All / Beginner / Intermediate / AI), scroll reveal only
+- `app.js` — animated welcome, Join/profile setup, browser-local profile, Sign Out, class-guide history, mobile navigation and site interactions
 - **All 14 classes:** 01 Video Editing (CapCut), 02 Vlogging, 03 Motion Graphics (Alight Motion), 04 Graphic Design, 05 AI Tools for Creators, 06 Research & Resources, 07 Thumbnail Design, 08 Color Grading, 09 Sound Design & Audio, 10 Shorts/Reels Strategy, 11 AI Video Generation, 12 AI Image Prompting, 13 Scriptwriting & Storytelling, 14 Mobile Photography
 - Free guides cards (8): Editing Apps, AI Models, Prompts, Grow, Storytelling, World Styles, Free Music, Zoom Classes
 - Skills row: CapCut, Alight Motion, Premiere Pro, Photopea, Canva, DaVinci Resolve, AI Tools
@@ -25,14 +18,12 @@ A **brand-new professional design** inspired by the Basir Chronicle idea — com
 
 **Language:** Section headings English; body/descriptions simple Pakistani Urdu script (Nastaliq via Noto Nastaliq Urdu, RTL). Class titles kept English.
 
-## What this package is NOT (intentionally left out)
-- ❌ **No login / signup / student dashboard**
-- ❌ **No database, admin panel, or class registration backend**
-- ❌ **No Zoom link storage / email sending** — "Register" buttons go to Contact; Zoom links are never on public pages
-- ❌ **No TAB AI chat backend** — chat box is a static mock
-- ❌ **No Privacy / Terms legal pages** — footer links are placeholders
-- ❌ **No live guides content** — guide cards are links with "Coming soon" behaviour
-- These need a backend (e.g. Supabase Auth + private DB + email service) before any real deployment. Do not fake them with static HTML.
+## Current limits
+- Number/Email creates one browser-local profile; it is not verified authentication and does not sync between devices or to Basir. Browser storage can be cleared by the visitor.
+- My Classes records guide opens on that device; it is not Zoom attendance and is not visible to Basir.
+- WhatsApp is a prefilled contact chat only. Google login stays Coming Soon until real OAuth is configured.
+- There is no secure central signup roster, admin panel or automatic Zoom-link delivery. Do not emulate owner-only access with a front-end gate or public Apps Script webhook.
+- Basir AI/chat and existing website content are separate from the profile system.
 
 ## How to edit (Basir — simple steps)
 1. Open `index.html` in Notepad / VS Code. Everything visible is in this one file + `style.css`.
@@ -67,16 +58,9 @@ A **brand-new professional design** inspired by the Basir Chronicle idea — com
 - Previous clone (9 public pages static copy) is a separate ZIP (`Basir-Chronicle-Static-Clone.zip`) — kept separate on purpose.
 
 ## Sign Up / Profile — current + future backend
-**Abhi (GitHub Pages, static):** Sign Up form + My Profile + My Classes localStorage mein is device par save hote hain (demo). Password server par nahi jata. Koi real Google login / email verification / database nahi hai — GitHub Pages static host hai, server code nahi chalata.
+**Abhi (GitHub Pages, static):** Animated Start → Join → Number/Email profile → profile setup → Start Basir Tricks. Name/contact, photos, description and opened-guide history are saved only in that visitor’s browser localStorage. They persist on returning visits on that same browser until Sign Out/browser data is cleared; they do not sync to Basir or other devices, and are not secure authentication. No password is collected or saved. Class-guide opens are not Zoom attendance and are not owner-visible. WhatsApp opens a prefilled chat only; it does not create or authenticate a website profile. Google remains Coming Soon until real secure OAuth is configured. There is no central signup list.
 
-**Real app banane ke liye (original plan):**
-1. Supabase (free tier) project banayein → Authentication → Email + Google provider enable karein (Google Cloud OAuth client banao).
-2. Tables: profiles (id, name, phone, bio, photo_url), registrations (user_id, class_id).
-3. Row Level Security: user apna hi row dekhe; admin (owner email) sab dekhe.
-4. Zoom links: private table, sirf registered+verified users ko Edge Function se email bhejey.
-5. Keys (anon key) sirf frontend mein; service key kabhi public mat karo.
-
-Owner email batayein to admin setup isi checklist se hoga. Tab tak local demo hi kaam karega.
+**Secure backend is not configured.** Before adding genuine accounts, an owner roster or private Zoom delivery, first select and configure a backend, OAuth client and exact callbacks, server-side profile writes, and owner-only database policies. Keep credentials server-side. Do not deploy the retired `apps-script/Code.gs` as a public web app.
 
 ## Basir AI — Guided Assistant vs Live LLM
 Abhi Basir AI / Wabi drawer **local Guided answers** hai (app.js keyword KB, Roman Urdu) — ye sasti hone ke band kam hai. Ye koi live LLM nahi, aur **public HTML/JS mein kabhi API key mat dalein.**
@@ -101,7 +85,7 @@ Site mein Connect buttons profile open karte hain (target=_blank).
 - **Prompts — Copy Ready (new #prompts section):** 8 ready-to-copy prompts with Copy buttons (portrait, desk, reel ideas, documentary, poster, AI video shot, thumbnail, script).
 - **Basir AI KB expanded:** answers now cover Kling/Hailuo/PixVerse/Sora, Flux/Midjourney/DALL-E/Ideogram/Leonardo, ChatGPT/Claude/Gemini, Premiere/DaVinci/AE/VN etc, premium-legal and prompts — with new topic chips in the drawer.
 - **Language:** Urdu script body (Nastaliq, RTL) stays; headings stay English per Basir's standing rule.
-- **Honest limits (unchanged):** Basir AI on this static GitHub Pages site is a **rule-based guided assistant**, not a live LLM. A real live Gemini/OpenAI model needs a small Vercel `/api/chat` proxy holding the key server-side (see "Basir AI — Guided Assistant vs Live LLM" above). Real Google sign-in / email verification needs Supabase Auth + Firebase (see signup section above) — the current Sign Up/Profile/My Classes are a **local device demo (localStorage)**, not a server account. Zoom links are never on public pages.
+- **Honest limits (unchanged):** Basir AI on this static GitHub Pages site is a **rule-based guided assistant**, not a live LLM. A real live Gemini/OpenAI model needs a small Vercel `/api/chat` proxy holding the key server-side (see "Basir AI — Guided Assistant vs Live LLM" above). Real Google sign-in / email verification needs a secure auth backend and configured OAuth client (see signup section above) — the current Sign Up/Profile/My Classes are a **local browser profile (localStorage)**, not a server account. Zoom links are never on public pages.
 - **Social links:** Still placeholders @basir_x07 / @worldcricket99x / basirchronicle — swap in Basir's exact Instagram/Facebook/YouTube URLs when he shares them.
 - Original `https://basirchronicle.sites.tab.bot/` remains untouched.
 
@@ -141,27 +125,8 @@ Abhi tracking **inactive** hai (koi fake code live nahi). Jab Basir apna GA4 Mea
 - `index.html` mein `<!-- GA4: ... -->` wali 2 lines ko uncomment karein aur `G-XXXXXXXXXX` ki jagah apna ID likh dein.
 - 2 min wait karke https://analytics.google.com mein Realtime check karein — Basir ka apna visit aata hai to lag gaya.
 
-## Live Classes — Intezaam (Free Setup)
-**Site par naya section:** `#live-classes` — 14 classes ki list, Register button, aur note "Zoom link sirf registered students ko milega". Koi fake date/badge nahi — date Basir announce karega.
-
-### Registration (Free, Google Form)
-1. https://forms.google.com → blank form → short answers: Name, Email, WhatsApp number, Class (dropdown — 14 classes), Experience level.
-2. Settings → "Collect email addresses" ON.
-3. Form ka link copy karein (`https://forms.gle/...`).
-4. Basir woh link bhejega → usko `index.html` mein `REPLACE_WITH_YOUR_GOOGLE_FORM_LINK` ki jagah lagana hai (2 jagah: Live Classes section + Register form). 1 min ka kaam, phir commit/push.
-5. Tab tak WhatsApp (`+92 370 3202242`) / Email se register ho raha hai — form link aane se pehle bhi class booking chalti hai.
-
-### Zoom Links — Kabhi Public Nahi
-- Zoom link **kabhi** `index.html`, public code ya public page par nahi lagana.
-- Har class ka naya Zoom link banayein (Zoom → Meetings → Schedule), link sirf registered students ko bhejein.
-- Bhejne ka tareeqa: Google Form responses se email list → Gmail se email + WhatsApp broadcast (sirf un logon ko jinhon registration ki).
-
-### Live Class Workflow (Har class ke liye)
-1. **7 din pehle:** Class date/time announce karein (site Live Classes note + Instagram/Facebook story).
-2. **3 din pehle:** Registered students ko reminder (WhatsApp/Email) — "Class [date] [time PKT] hai."
-3. **1 din pehle:** Zoom link sirf registered students ko bhejein (email + WhatsApp). Link dobara forward na karne ki request likhein.
-4. **Class day [30 min pehle]:** Final reminder + Zoom link dobara.
-5. **Class ke baad:** Short recap + aglay topic ka preview (WhatsApp group me jo hai wahan).
+## Live Classes
+The site currently lists 14 class guides. No future session date is confirmed in the website configuration. Visitors can browse without a profile; WhatsApp opens a contact chat only. Signup and class-history data do not create a roster or send Zoom links. Any future schedule or Zoom details must be set and shared by Basir through a private, verified channel.
 
 ### 14 Classes ka Repeat Schedule Structure
 Har class weekly 1 session (60–90 min), order: CapCut → Vlogging → Motion Graphics → Graphic Design → AI Tools → Research → Thumbnail → Color Grading → Sound → Shorts Strategy → AI Video → AI Image → Scriptwriting → Mobile Photography. Round 1 complete hone ke baad Round 2 same order. Date/time abhi announce nahi — Basir pehla batch announce kare to usi schedule ko site par lagega.
@@ -174,33 +139,8 @@ Har class weekly 1 session (60–90 min), order: CapCut → Vlogging → Motion 
 
 ---
 
-## Signup Backend Setup (Free — Google Sheet Sync)
+## Secure signup and owner list — pending
 
-**Abhi ka status (2 Dec 2026 push):**
-- Site ab `config.js` mein `SHEET_WEBHOOK_URL` dekhti hai.
-- Agar URL khali hai → signup sirf usi phone/browser ke `localStorage` mein save hota hai, owner ko nahi dikhega. UI mein saf note aata hai: "Signup is device mein save ho gaya — owner Sheet sync abhi set nahi."
-- Password kabhi plain save nahi hota. Ab site password ka SHA-256 hash rakhti hai, aur Sheet mein password bhejti hi nahi — sirf naam/email/phone/dob/time.
+GitHub Pages is a static host. The current project has no secure account backend, Google OAuth client/provider or owner-authenticated signup database. Do not publish a Google Apps Script webhook with public access or put credentials in `config.js`; a public front-end URL cannot enforce a private owner-only roster.
 
-**Owner ko 5 min mein Sheets sync lagane ke liye (Urdu steps):**
-
-1. drive.google.com → New → Google Sheet → naam do: `Basir Tricks Signups`
-2. Sheet kholo → upar menu **Extensions → Apps Script**
-3. Editor mein jo code hai usay mitakar repo ki `apps-script/Code.gs` file ka poora code paste karo → Save (Ctrl+S)
-4. Upar **Deploy → New deployment → Web app** select karo
-   - Description: `Basir Tricks Signup`
-   - Execute as: **Me**
-   - Who has access: **Anyone** (yeh zaroori hai, warna bahar wale logon ka signup nahi jayega)
-5. Deploy dabao → Authorize → apna Gmail (itsbobby073@gmail.com) select karo → Advanced → Go to project (unsafe) → Allow
-6. Jo URL mile (aakhir mein `/exec` hoga) usay copy karo. Woh aisa hoga:
-   `https://script.google.com/macros/s/AKfyc.../exec`
-7. GitHub repo mein `config.js` kholo → `SHEET_WEBHOOK_URL: ""` ki jagah woh URL paste karo → Commit + Push
-8. Live site par Sign Up test karo → Sheet mein naya row aana chahiye (Time, Event, Name, Email, Phone, DOB, Class, Source)
-
-**Kaise check karein kis ne signup kiya:**
-- Google Sheet kholo — har signup ek nayi row hai.
-- Wabi (Main) bhi usi Sheet ko Gmail/Drive se parh kar bata sakta hai ke kaun kab aaya — Basir bas mujhe Sheet ka naam/link de de ga (private rakhein, public link mat banayein).
-
-**Supabase/Firebase zaroori nahi abhi:**
-- Upar wala Sheet sync free aur kaafi hai. Agar baad mein 100+ students aur login/logout/email verification chahiye ho to phir Supabase Auth lagayenge — uske liye alag free Supabase project chahiye hoga, README ke upar wale checklist se.
-
-**Note:** GitHub Pages sirf static files serve karta hai — server code khud nahi chalata. Is liye Sheet sync ke liye yeh Apps Script webhook best free rasta hai.
+Before enabling Google sign-in or a cross-device owner list, Basir must choose and configure a real auth/database backend (for example, Supabase or Firebase), set up the Google OAuth consent/client and exact authorized callback/redirect URLs, and configure server-side signup writes plus owner-only read permissions. Keep provider secrets server-side and do not collect signup passwords in this static profile flow. Zoom link sending remains manual and private until a secure authorized backend path exists.

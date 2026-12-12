@@ -36,10 +36,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9fresh">
+<link rel="stylesheet" href="style.css?v=11profile">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
+
+<!-- Cinematic first-entry screen. Cookie choice is stored only on this device; Start works either way. -->
+<div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+  <div class="splash-backdrop" aria-hidden="true">
+    <div class="splash-light splash-light-one"></div><div class="splash-light splash-light-two"></div>
+    <div class="splash-grid"></div><div class="splash-ray"></div>
+    <div class="splash-orb splash-orb-one"></div><div class="splash-orb splash-orb-two"></div>
+    <div class="splash-tool splash-tool-a"><span>✦</span><b>AI TOOLS</b><small>CREATE ANYTHING</small></div>
+    <div class="splash-tool splash-tool-b"><span>▶</span><b>VIDEO EDITING</b><small>MAKE IT MOVE</small></div>
+    <div class="splash-tool splash-tool-c"><span>&lt;/&gt;</span><b>CODING</b><small>BUILD YOUR IDEAS</small></div>
+    <div class="splash-timeline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="splash-content" dir="ltr">
+    <div class="splash-brand"><span class="brand-dot"></span> BASIR TRICKS</div>
+    <span class="splash-kicker">AI · VIDEO · DIGITAL SKILLS</span>
+    <h1 id="splashTitle">Learn more.<br><span>Create bigger.</span></h1>
+    <p class="splash-type-line"><span id="splashTyped" aria-live="polite">LEARN AI</span><i class="splash-cursor" aria-hidden="true"></i></p>
+    <p class="splash-copy">AI learning, video editing and coding — step by step, in easy language.</p>
+    <div class="splash-chips"><span>AI TOOLS</span><span>VIDEO EDITING</span><span>CODING</span></div>
+    <button class="splash-start" id="splashStart" type="button">Start <span aria-hidden="true">→</span></button>
+    <small class="splash-foot">YOUR CREATIVE JOURNEY STARTS HERE</small>
+  </div>
+  <div class="splash-cookie" id="splashCookie" dir="ltr">
+    <p>We use cookies to make our website work and improve your experience. Start works either way — your choice is saved only on this device.</p>
+    <div class="splash-cookie-btns">
+      <button type="button" class="cookie-accept" id="cookieAccept">Accept All</button>
+      <button type="button" class="cookie-reject" id="cookieReject">Reject non-essential</button>
+    </div>
+  </div>
+</div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -56,8 +86,6 @@
       <a href="#assistant">Wabi</a>
       <a href="#join" data-open-join>Sign Up</a>
       <a href="#profile">My Profile</a>
-      <a href="#leaderboard">Leaderboard</a>
-      <a href="#rewards">Rewards</a>
     </nav>
     <a href="#join" data-open-join class="btn btn-primary nav-cta">Sign Up Free</a>
     <a href="#profile" class="header-profile" id="headerProfile" title="My Profile" aria-label="My Profile"><span class="hp-hi" id="headerHi" style="display:none"></span><img id="headerProfImg" alt="My Profile" style="display:none"><span id="headerProfPh">🎬</span></a>
@@ -104,7 +132,7 @@
     </nav>
     <div class="discover-head"><h3 dir="ltr">Discover weekly</h3><span class="discover-arrows"><button id="carPrev" type="button" aria-label="Previous class">⬅</button><button id="carNext" type="button" aria-label="Next class">➡</button></span></div>
     <div class="discover-track" id="discoverTrack" dir="ltr">
-<article class="discover-card is-next"><div class="dc-body"><span class="dc-badge">NEXT · LIVE · 01</span><h4 dir="ltr">Video Editing (CapCut)</h4><p class="dc-date" dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT</p><p class="dc-desc" dir="rtl">فون سے پروفیشنل ریلز بنانا سیکھیں۔</p><div class="dc-btns"><a href="#join" dir="ltr">Sign Up</a><a class="ghost" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">Guide PDF</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
+<article class="discover-card is-next"><div class="dc-body"><span class="dc-badge">NEXT · LIVE · 01</span><h4 dir="ltr">Video Editing (CapCut)</h4><p class="dc-date" dir="rtl">اگلی تاریخ کا اعلان جلد ہوگا</p><p class="dc-desc" dir="rtl">فون سے پروفیشنل ریلز بنانا سیکھیں۔</p><div class="dc-btns"><a href="#join" dir="ltr">Sign Up</a><a class="ghost" href="pdf-guides/editing-capcut.pdf" target="_blank" rel="noopener" dir="ltr">Guide PDF</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
 <article class="discover-card"><div class="dc-body"><span class="dc-badge">02</span><h4 dir="ltr">Vlogging</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="#classes" dir="ltr">Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
 <article class="discover-card"><div class="dc-body"><span class="dc-badge">03</span><h4 dir="ltr">Motion Graphics (Alight Motion)</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-alight-motion.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
 <article class="discover-card"><div class="dc-body"><span class="dc-badge">04</span><h4 dir="ltr">Graphic Design</h4><p class="dc-date" dir="rtl">Date: jald announce hogi</p><p class="dc-desc" dir="ltr">Is class me asal me padha hua content Basir batayega, phir yahan judhega</p><div class="dc-btns"><a class="ghost" href="pdf-guides/editing-photopea.pdf" target="_blank" rel="noopener" dir="ltr">PDF Guide</a><a href="#classes" dir="ltr">Class</a></div></div><img class="dc-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir" onerror="this.style.display='none'"></article>
@@ -234,13 +262,13 @@
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Live Classes</span>
       <h2 class="sec-title" dir="ltr">Upcoming Live Classes</h2>
-      <p class="sec-ur">تمام 14 کلاسیں Zoom پر لائیو ہوتی ہیں۔ تاریخ اور وقت Basir خود طے کرتا ہے — Sign Up صرف اس device mein save hota hai, server account nahi. Zoom link kabhi public page par nahi hota; delivery manual aur confirm nahi.</p>
+      <p class="sec-ur">14 کلاسوں کے گائیڈز یہاں دستیاب ہیں۔ اگلی لائیو کلاس کی تاریخ Basir اعلان کرے گا؛ پروفائل صرف اسی browser میں محفوظ ہوتی ہے، Zoom attendance نہیں۔</p>
     </div>
     <div class="next-class-banner" dir="rtl">
       <span class="sec-kicker" dir="ltr">Next Live Class</span>
-      <h3 dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT</h3>
+      <h3 dir="rtl">اگلی کلاس کی تاریخ کا اعلان جلد ہوگا</h3>
       <p class="next-class-title" dir="rtl">ویڈیو ایڈیٹنگ (CapCut) — بسیر ٹرکس · کلاس 01</p>
-      <p class="next-class-ur">ابھی Sign Up کریں — submit par WhatsApp prefilled window khul→∞egi, khud send karoge to Basir ko milegi. Zoom link manual aur confirm nahi. Zoom link kabhi public page par nahi hota۔</p>
+      <p class="next-class-ur">گائیڈز ابھی دیکھیں۔ لائیو کلاس کی نئی تاریخ آنے پر یہاں اپ ڈیٹ ہوگی۔</p>
       <div class="cta-btns">
         <a class="btn btn-primary" href="#join" dir="ltr">Live Class Sign Up — Free</a>
       </div>
@@ -248,11 +276,11 @@
     <div class="live-note" dir="rtl">
       <p><b>لائیو کلاس کیسے ہوگی؟</b></p>
       <ol>
-        <li>سائن اپ کریں — submit par WhatsApp prefilled window khulegi, khud send karoge to Basir ko milegi. Zoom link manual aur confirm nahi.</li>
-        <li>کل شام 5:00 PM شامل ہوں — زوم لنک صرف آپ کے WhatsApp پر آئے گا، عوامی صفحے پر کبھی نہیں۔</li>
-        <li>ایک دفعہ سائن اپ کریں، پھر تمام 14 کلاسیں اور گائیڈز کھل جائیں گی — کسی بھی کلاس پر کلک کر کے گائیڈ کھولیں۔</li>
+        <li>اوپر Join Free سے اپنے اسی browser میں profile بنائیں، یا بغیر signup گائیڈز دیکھیں۔</li>
+        <li>کسی بھی کلاس کا guide کھولیں؛ My Classes میں اسی device پر اس کی history نظر آئے گی۔</li>
+        <li>اگلی Zoom کلاس کی تاریخ اور شرکت کی تفصیل Basir دستی طور پر شیئر کرے گا۔</li>
       </ol>
-      <p class="live-note-small">نوٹ: زوم لنک کبھی عوامی صفحے پر نہیں ہوتا — صرف سائن اپ شدہ طلبہ کو WhatsApp پر جاتا ہے۔</p>
+      <p class="live-note-small">نوٹ: پروفائل اور My Classes صرف اسی browser میں رہتے ہیں؛ Basir کو signup یا guide history کی فہرست نہیں ملتی۔</p>
     </div>
     <div class="live-grid">
       <div class="live-card"><h3 dir="ltr">Video Editing (CapCut)</h3><p>Beginner → Advanced · Live on Zoom</p><a class="btn btn-primary live-open" href="#classes" data-guide="c1" data-scrollto="c1">Open Guide ▸</a></div>
@@ -272,9 +300,9 @@
     </div>
     <div class="cta-btns">
       <a class="btn btn-primary" href="#join" dir="ltr">Sign Up — Free (Ek Dafa Hi)</a>
-      <a class="btn btn-ghost" href="https://wa.me/923703202242?text=Salam%20Basir,%20mujhe%20Zoom%20class%20updates%20chahiyein" target="_blank" rel="noopener" dir="ltr">WhatsApp Par Zoom Update</a>
+      <a class="btn btn-ghost" href="https://wa.me/923703202242?text=Salam%20Basir,%20mujhe%20Basir%20Tricks%20ke%20baare%20mein%20poochna%20hai" target="_blank" rel="noopener" dir="ltr" aria-label="Open a WhatsApp chat with Basir">Contact Basir on WhatsApp</a>
     </div>
-    <p class="cta-note" dir="rtl">ایک دفعہ سائن اپ کریں (profile sirf is device mein save hogi)، پھر کسی بھی کلاس پر کلک کر کے گائیڈ کھولیں — زوم لنک manual aur confirm nahi, kabhi public nahi۔</p>
+    <p class="cta-note" dir="rtl">Profile is browser mein rehti hai; Sign Out ya browser data clear karne se hat jayegi. My Classes guide opens dikhata hai, Zoom attendance nahi.</p>
   </div>
 </section>
 
@@ -283,8 +311,8 @@
     <div class="sec-head">
       <span class="sec-kicker" dir="ltr">Live on Zoom</span>
       <h2 class="sec-title" dir="ltr">14 Zoom Classes</h2>
-      <p class="sec-ur">ایک dafa Sign Up، phir har class par click karke guide kholo — alag Register ki zaroorat nahi۔ Zoom link sirf signed-up students ko email/WhatsApp par jayega۔</p>
-      <p class="cta-note" dir="ltr">✓ One Sign Up = all 14 guides open. Click any class to open its guide. Zoom link only on email/WhatsApp — never public.</p>
+      <p class="sec-ur">ہر کلاس کا guide کھولیں۔ Signup کے بغیر بھی browse کر سکتے ہیں؛ sign in ضروری نہیں۔</p>
+      <p class="cta-note" dir="ltr">Guides are open to browse. My Classes is local guide history only—not class attendance or an owner-visible list.</p>
     </div>
     <div class="class-filter">
       <button class="chip active" data-filter="all" dir="ltr">All Classes</button>
@@ -718,139 +746,48 @@
 <section id="profile" class="section">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-kicker" dir="ltr">Dashboard</span>
+      <span class="sec-kicker" dir="ltr">My Space</span>
       <h2 class="sec-title" dir="ltr">My Profile</h2>
-      <p class="sec-ur">یہ پروفائل صفحہ عوامی ہے، بغیر لاگ ان بھی کوئی بھی بندہ کھول کر دیکھ سکتا ہے۔ اس میں گول تصویر، نام، یوزر نیم، XP Points، Day Streak، Guides اور Level شامل ہیں۔ آپ کا ای میل اور واٹس ایپ ہمیشہ masked (blur) رہے گا۔</p>
+      <p class="sec-ur">اپنا نام، تصویر، cover، description اور contact details بدلیں۔ یہ profile صرف اسی browser میں محفوظ ہے، server پر نہیں۔</p>
     </div>
-    <div class="profile-app prof2">
-      <div class="p-cover">
-        <img class="p-cover-img" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Cover" onerror="this.style.display='none'">
-        <span class="p-cover-badge" dir="ltr">✦ Basir Tricks Creator</span>
+    <div class="profile-app profile-simple" id="profileCard">
+      <div class="profile-cover p-cover" id="profileCover">
+        <img class="p-cover-img" id="profCover" alt="Profile background" hidden>
+        <div class="profile-cover-shade"></div>
+        <span class="p-cover-badge" dir="ltr">✦ MY PROFILE</span>
       </div>
-      <div class="p-top">
-        <div class="xp-avatar-col">
-          <div class="xp-ring-wrap">
-            <svg class="xp-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="xpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E879F9"/><stop offset="0.55" stop-color="#A855F7"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><circle class="xp-ring-track" cx="50" cy="50" r="45"/><circle class="xp-ring-fill" id="xpRingFill" cx="50" cy="50" r="45"/></svg>
-            <div class="avatar-wrap p-ava">
-              <img id="profImg" alt="profile" style="display:none">
-              <div class="avatar-placeholder" id="avatarPh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M3 10l2.5-5.5 3 1L6 11M9.5 10l2.5-5.5 3 1L12.5 11M16 10l2.5-5.5 3 1L19 11"/></svg></div>
-            </div>
-          </div>
+      <div class="profile-simple-main">
+        <div class="avatar-wrap p-ava profile-avatar">
+          <img id="profImg" alt="Profile picture" style="display:none">
+          <div class="avatar-placeholder" id="avatarPh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.1 3.3-6 8-6s7.5 1.9 8 6"/></svg></div>
         </div>
-        <div class="p-stats">
-          <div class="p-stat"><b dir="ltr" id="statXP">0 XP</b><span id="statXPSub">XP Points</span></div>
-          <div class="p-stat"><b dir="ltr" id="statStreak">0</b><span id="statStreakSub">Day Streak</span></div>
-          <div class="p-stat"><b dir="ltr" id="statGuides">0/14</b><span id="statLevel">Guides Done</span></div>
+        <div class="profile-simple-info p-id">
+          <h3><span id="profName">مہمان</span></h3>
+          <p class="p-user" dir="ltr" id="profUser">@guest</p>
+          <p class="p-bio" id="profBio">AI, coding aur video editing seekhein.</p>
+          <p class="p-meta profile-private" dir="ltr">Email: <span id="profEmail"></span> <button type="button" class="eye-btn" id="eyeEmail" title="Only visible on this device" aria-label="Show email">◉</button> · Phone: <span id="profPhone"></span> <button type="button" class="eye-btn" id="eyePhone" title="Only visible on this device" aria-label="Show phone">◉</button></p>
+          <p class="profile-privacy-note">آپ کا ای میل اور فون پبلک نہیں دکھائے جاتے۔ یہ معلومات صرف اسی ڈیوائس کی پروفائل میں رہتی ہیں۔</p>
         </div>
       </div>
-      <div class="p-id">
-        <h3><span id="profName">مہمان</span><span class="badge-verified" title="Basir Tricks Student">✓</span> <span class="level-chip" id="levelBadge" dir="ltr">Level 1 Beginner</span> <span class="rank-chip" id="rankChip" dir="ltr">Rank #8</span></h3>
-        <p class="p-user" dir="ltr" id="profUser">@guest</p>
-        <p class="p-bio" id="profBio">Video editing seekho — free guides aur live Zoom classes.</p>
-        <p class="p-meta">ای میل: <span id="profEmail"></span> <button type="button" class="eye-btn" id="eyeEmail" dir="ltr" title="Sirf aap dekh sakte hain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button> · واٹس ایپ: <span id="profPhone"></span> <button type="button" class="eye-btn" id="eyePhone" dir="ltr" title="Sirf aap dekh sakte hain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></p>
-        <p class="p-priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> آپ کا ای میل اور نمبر صرف آپ کو پوری طرح دکھیں گے — دوسروں کو کبھی پورا نہیں دکھے گا۔</p>
+      <div class="p-btns profile-actions">
+        <button class="btn btn-grad" id="editBtn" type="button" dir="ltr">Edit Profile</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button">Share Site</button>
+        <button class="btn btn-ghost" id="signOutBtn" type="button" dir="ltr" hidden>Sign Out</button>
       </div>
-      <div class="today-strip" dir="ltr">
-        <div class="week-dots" id="weekDots" aria-hidden="true"></div>
-        <span class="task-line" id="taskLine">Aaj ka task: 1 guide padho → +50 XP</span>
-        <span class="live-chip" id="liveChip"><i class="live-dot"></i><span id="liveChipText">0 Live</span></span>
-      </div>
-      <div class="p-btns">
-        <button class="btn btn-grad" id="editBtn" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3.5l3.5 3.5L8.5 19l-4.5 1 1-4.5L17 3.5z"/></svg> Edit Profile</button>
-        <button class="btn btn-ghost" id="shareBtn">Share</button>
-        <button class="btn btn-ghost" id="signOutBtn" dir="ltr" hidden>Sign Out</button>
-      </div>
-      <div class="board" dir="ltr">
-        <p class="board-head"><span>Top Active</span><span id="boardYou">#5 · 1.2K XP</span></p><a class="board-more" href="#leaderboard" dir="ltr">Poora Leaderboard dekho →</a>
-        <div class="board-rows" id="boardRows"></div>
-      </div>
-      <div class="gift-strip" id="giftStrip" dir="ltr"><span class="gift-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-3 0-4-1.5-4-3 0-1.5 1.5-2 2.5-1C11.5 4.8 12 8 12 8zM12 8c3 0 4-1.5 4-3 0-1.5-1.5-2-2.5-1C12.5 4.8 12 8 12 8z"/></svg></span><span id="giftText">Next week top 3 bano — Free Guide Gift pao</span></div>
-      <div class="p-tabs" dir="ltr">
-        <button type="button" class="p-tab active" id="tabBtnGuides">Guides</button>
-        <button type="button" class="p-tab" id="tabBtnBadges">Badges</button>
-      </div>
-      <div class="tab-panel" id="tabGuides">
-        <p class="grid-count" id="gridCount" dir="ltr">0/14 Done</p>
-        <div class="prof-guides-grid" id="profGuidesGrid"></div>
-      </div>
-      <div class="tab-panel" id="tabBadges" hidden>
-        <div class="badges-grid" id="badgesGrid"></div>
-      </div>
-      <div class="xp-next">
-        <div class="xp-next-head"><span id="nextLevelText" dir="ltr">Next level: 500 XP aur</span><span id="xpNowText" dir="ltr">0 / 500 XP</span></div>
-        <div class="xp-next-bar"><i id="nextLevelFill"></i></div>
+      <div class="my-classes-card" dir="ltr">
+        <div class="my-classes-head"><h3>My Classes</h3><span id="myClassesCount">0 saved</span></div>
+        <div class="my-classes-list" id="myClassesList" aria-live="polite"></div>
+        <p class="my-classes-note">Guide opens are saved on this device only—not Zoom attendance—and Basir cannot see this list.</p>
       </div>
       <div class="p-guest" id="guestCta" hidden>
         <b dir="ltr">Join Basir Tricks — Free</b>
-        <p>ابھی Sign Up کریں — اپنی profile بنائیں، تمام 14 classes aur guides kholein. آپ کا ای میل اور واٹس ایپ کوئی اور کبھی پورا نہیں دیکھ سکے گا۔</p>
-        <button class="btn btn-primary" id="guestSignup" dir="ltr">Sign Up karo →</button>
+        <p>سائن اپ کرکے اپنی تصویر، description اور کلاسوں کی فہرست بنائیں۔</p>
+        <button class="btn btn-primary" id="guestSignup" type="button" dir="ltr">Sign Up karo →</button>
       </div>
     </div>
     <nav class="bottom-nav" dir="ltr">
-      <a href="#top">Home</a><a href="#classes">Classes</a><a href="#leaderboard">Rank</a><a href="#guides">Guides</a><a href="#ai-models">AI</a><a href="#profile">Profile</a>
+      <a href="#top">Home</a><a href="#classes">Classes</a><a href="#guides">Guides</a><a href="#ai-models">AI</a><a href="#profile">Profile</a>
     </nav>
-  </div>
-</section>
-
-
-
-<section id="leaderboard" class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker" dir="rtl">ٹاپ رینکنگ</span>
-      <h2 class="sec-title" dir="rtl">لیڈر بورڈ</h2>
-      <p class="sec-ur" dir="rtl">اس ہفتے کے سب سے زیادہ فعال طالب علم — ایکسپی سے رینک بنتا ہے، کوئی نقلی فالوور نہیں۔ ہر پیر نئی رینکنگ شروع ہوتی ہے، پرانے فاتحین دیوار پر رہتے ہیں۔</p>
-    </div>
-    <div class="lb-you" id="lbYou" dir="ltr">
-      <b id="lbYouRank">رینک —</b>
-      <span id="lbYouXP">0 ایکسپی اس ہفتے</span>
-      <small id="lbWeek">اس ہفتے</small>
-    </div>
-    <div class="podium" dir="ltr" id="podium">
-      <div class="pod pod2"><span class="pod-num">2</span><b id="pod2XP">2750 ایکسپی</b><small>دوسرا</small></div>
-      <div class="pod pod1"><span class="pod-crown" aria-hidden="true">👑</span><span class="pod-num">1</span><b id="pod1XP">3600 ایکسپی</b><small>اس ہفتے کا فاتح</small></div>
-      <div class="pod pod3"><span class="pod-num">3</span><b id="pod3XP">1900 ایکسپی</b><small>تیسرا</small></div>
-    </div>
-    <div class="lb-list" id="lbList" dir="ltr"></div>
-    <div class="wall" dir="ltr">
-      <h3 dir="rtl">فاتحین کی دیوار — پرانے فاتحین</h3>
-      <div id="wallList"></div>
-      <p class="wall-note" dir="rtl">ہر پیر کے پہلے 3 یہاں محفوظ ہوتے ہیں۔ ایکسپی صرف سرگرمی سے ملتا ہے — اسٹریک ٹوٹنے پر ایکسپی کبھی نہیں کاٹا جاتا۔</p>
-    </div>
-  </div>
-</section>
-
-<section id="rewards" class="section section-alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-kicker" dir="rtl">انعامات اور مشن</span>
-      <h2 class="sec-title" dir="rtl">ایکسپی شاپ</h2>
-      <p class="sec-ur" dir="rtl">ایکسپی کماؤ، انعامات کھولو۔ روز کے چھوٹے کام، دوستوں کو دعوت، لائیو کلاس پر وقت پر آؤ — سب پر ایکسپی ملتا ہے۔</p>
-    </div>
-    <div class="xp-balance" dir="rtl"><b id="rwBalance">0 ایکسپی</b><span id="rwLevel">لیول 1 نیا سیکھنے والا</span></div>
-    <h3 class="rw-h" dir="rtl">روزانہ کام — آج کے کام</h3>
-    <div class="mission-list" id="missionList" dir="ltr"></div>
-    <h3 class="rw-h" dir="rtl">انعامات — ایکسپی سے کھولو</h3>
-    <div class="rewards-grid" id="rewardsGrid" dir="ltr"></div>
-    <h3 class="rw-h" dir="rtl">دوستوں کو دعوت دو — ہر دوست پر +50 ایکسپی</h3>
-    <div class="invite-card" dir="ltr">
-      <p dir="rtl">اپنا لنک دوستوں کو بھیجو، ہر دوست پر +50 ایکسپی ملے گا۔ لنک براؤزر میں کاپی ہو جائے گا، دوست وہاں سے سائن اپ کرے گا۔</p>
-      <div class="invite-btns"><button type="button" class="btn btn-grad" id="inviteBtn">لنک کاپی + واٹس ایپ</button><span id="inviteCount" class="invite-count">0 دوست دعوت دیے</span></div>
-      <input id="inviteLink" dir="ltr" readonly value="">
-    </div>
-    <h3 class="rw-h" dir="rtl">لائیو کلاس ایکسپی — وقت پر آؤ +30 ایکسپی</h3>
-    <div class="live-xp-card" dir="ltr">
-      <b dir="rtl">اگلی لائیو: ویڈیو ایڈیٹنگ (CapCut)</b>
-      <span dir="rtl">کل — ہفتہ، 5 دسمبر 2026، 5:00 PM PKT</span>
-      <span class="countdown" id="liveCountdown">—</span>
-      <button type="button" class="btn btn-primary" id="liveJoinBtn">لائیو جوائن کرو · +30 ایکسپی</button>
-      <small class="sec-ur" dir="rtl">زوم لنک صرف سائن اپ کے بعد واٹس ایپ پر آئے گا — یہ بٹن حاضری ایکسپی کے لیے ہے۔</small>
-    </div>
-    <h3 class="rw-h" dir="rtl">اپنا رینک کارڈ شیئر کرو</h3>
-    <div class="share-card-box" dir="ltr">
-      <canvas id="shareCanvas" width="1080" height="1080" class="share-canvas"></canvas>
-      <div class="share-btns"><button type="button" class="btn btn-grad" id="shareCardBtn">رینک کارڈ ڈاؤن لوڈ کرو</button><button type="button" class="btn btn-ghost" id="shareWaBtn">واٹس ایپ پر بھیجو · +20 ایکسپی</button></div>
-    </div>
   </div>
 </section>
 
@@ -861,8 +798,10 @@
   <div class="sheet-card">
     <div class="sheet-grip"></div>
     <h3 dir="ltr">Edit Profile</h3>
+    <img class="ed-cover-preview" id="edCoverPreview" alt="cover preview" style="display:none">
+    <label class="ed-lab" dir="ltr">Profile background / cover<input type="file" id="edCover" accept="image/*"></label>
     <img class="ed-ava" id="edPreview" alt="profile preview" style="display:none">
-    <label class="ed-lab" dir="ltr">Photo<input type="file" id="edPhoto" accept="image/*"></label>
+    <label class="ed-lab" dir="ltr">Profile picture<input type="file" id="edPhoto" accept="image/*"></label>
     <label class="ed-lab" dir="ltr">Name<input id="edName" dir="ltr" autocomplete="off"></label>
     <label class="ed-lab" dir="ltr">Username<input id="edUser" dir="ltr" autocomplete="off"></label>
     <label class="ed-lab" dir="ltr">Bio<input id="edBio" dir="ltr" autocomplete="off"></label>
@@ -879,17 +818,17 @@
   <div class="modal-card join-card">
     <button class="modal-x" id="closeJoin" aria-label="Close">✕</button>
     <div class="join-brand" dir="ltr"><span class="brand-dot"></span> Basir Tricks</div>
-    <h2 dir="ltr">Create your account</h2>
-    <p class="su-intro">Basir Tricks — by Basir, Video Editor & AI Creator. Free join karo — 14 live classes, guides, AI models aur prompts sab khulenge. Ek dafa join, har class par alag register ki zaroorat nahi.</p>
+    <h2 dir="ltr">Create your profile on this device</h2>
+    <p class="su-intro">Basir Tricks — by Basir, Video Editor & AI Creator. Yeh profile sirf isi browser mein save hogi; WhatsApp chat aur profile signup alag hain.</p>
     <div class="join-phone">
       <span class="join-cc" dir="ltr">PK +92</span>
       <input id="joinPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Phone number" dir="ltr">
     </div>
     <button type="button" class="join-continue" id="joinPhoneBtn" dir="ltr">Continue</button>
-    <p class="join-phone-note" id="joinPhoneNote">Number likh kar Continue dabao — phir profile form khulega, profile sirf is device mein save hogi.</p>
+    <p class="join-phone-note" id="joinPhoneNote">Number ya email se profile banayein. Yeh secure server account nahi; profile sirf isi browser mein save hoti hai.</p>
     <div class="join-divider"><span>or</span></div>
     <div class="join-btns">
-      <a class="join-opt join-opt-wa" href="https://wa.me/923703202242?text=Salam%20Basir%2C%20mujhe%20Basir%20Tricks%20join%20karna%20hai" target="_blank" rel="noopener" dir="ltr"><span class="join-ic">💬</span> Continue with WhatsApp</a>
+      <a class="join-opt join-opt-wa" href="https://wa.me/923703202242?text=Salam%20Basir%2C%20mujhe%20Basir%20Tricks%20ke%20baare%20mein%20poochna%20hai" target="_blank" rel="noopener" dir="ltr" aria-label="Open a WhatsApp chat with Basir; this does not create a website profile"><span class="join-ic">💬</span> Chat with Basir on WhatsApp</a>
       <button type="button" class="join-opt" id="joinNumber" dir="ltr"><span class="join-ic">📱</span> Continue with Number</button>
       <button type="button" class="join-opt" id="joinEmail" dir="ltr"><span class="join-ic">✉️</span> Continue with email / username</button>
       <button type="button" class="join-opt join-soon" data-soon="Google" dir="ltr"><span class="join-ic">G</span> Continue with Google <span class="soon-tag">Coming Soon</span></button>
@@ -897,11 +836,27 @@
       <button type="button" class="join-opt join-soon" data-soon="TikTok" dir="ltr"><span class="join-ic">♪</span> Continue with TikTok <span class="soon-tag">Coming Soon</span></button>
       <button type="button" class="join-opt join-soon" data-soon="Instagram" dir="ltr"><span class="join-ic">📸</span> Continue with Instagram <span class="soon-tag">Coming Soon</span></button>
     </div>
-    <p class="join-terms" dir="ltr">Basir Tricks is made for artificial intelligence learning and coding — use the Basir AI model specifically.</p>
-    <p class="cta-note" id="joinNote">WhatsApp aur Number abhi kaam karte hain. Google, Facebook, TikTok aur Instagram login baad mein — abhi fake login nahi hai, backend lagne ke baad real hoga.</p>
-    <button type="button" class="join-create" id="joinCreate" dir="ltr">Create an account</button>
-    <p class="join-terms">By continuing with an account located in Pakistan, you agree to our Terms of Service and Privacy Policy. Basir ko WhatsApp message tabhi milega jab aap khud Send karoge — Zoom link manual aur confirm nahi.</p>
+    <p class="join-terms" dir="ltr">Basir Tricks is made for artificial intelligence learning, coding and video editing.</p>
+    <p class="cta-note" id="joinNote">WhatsApp button sirf prefilled chat kholta hai; profile nahi banata. Google login abhi Coming Soon hai jab tak secure OAuth backend configure na ho.</p>
+    <button type="button" class="join-create" id="joinCreate" dir="ltr">Create a device profile</button>
+    <p class="join-terms">Profile details stay in this browser only. WhatsApp opens a chat that you send yourself; it does not sign you in or create a website account.</p>
     <button type="button" class="join-browse" id="joinBrowse" dir="ltr">Browse without Sign Up</button>
+  </div>
+</div>
+
+<!-- New members complete a local profile once; completed profiles open the site directly on later visits. -->
+<div class="modal profile-setup-modal" id="profileSetupModal" hidden>
+  <div class="modal-card profile-setup-card" dir="ltr">
+    <div class="setup-mark"><span class="brand-dot"></span> BASIR TRICKS</div>
+    <p class="setup-kicker">YOUR PROFILE</p>
+    <h2>Make it yours</h2>
+    <p class="setup-copy">Add a background, your photo and a short description. They stay in this browser; this profile is not a secure server account.</p>
+    <div class="setup-cover-preview" id="setupCoverPreview"><span>Cover image preview</span></div>
+    <label class="setup-file">Choose profile background<input type="file" id="setupCover" accept="image/*"></label>
+    <div class="setup-avatar-row"><div class="setup-avatar-preview" id="setupAvatarPreview"><span id="setupAvatarInitial">✦</span></div><label class="setup-file">Choose profile picture<input type="file" id="setupAvatar" accept="image/*"></label></div>
+    <label class="setup-description">Description<textarea id="setupBio" maxlength="180" placeholder="A short intro about you…"></textarea></label>
+    <button class="splash-start setup-start" id="startSiteBtn" type="button">Start Basir Tricks <span aria-hidden="true">→</span></button>
+    <p class="setup-local-note">Photo, cover, description and My Classes stay in this browser only. They are not visible to Basir.</p>
   </div>
 </div>
 
@@ -909,23 +864,20 @@
 <div class="modal" id="signupModal" hidden>
   <div class="modal-card">
     <button class="modal-x" id="closeSignup" aria-label="Close">✕</button>
-    <h2 dir="ltr">Sign Up</h2>
+    <h2 dir="ltr">Create your device profile</h2>
     <div class="su-hero">
       <img class="su-photo" src="https://basirchronicle.sites.tab.bot/basir-cutout.webp" alt="Basir portrait" onerror="this.style.display='none'">
-      <p class="su-intro">میں بصیر ہوں — ویڈیو ایڈیٹر، موشن ڈیزائنر اور AI کریٹر، کوئٹہ سے۔ میں reels، posters اور AI کنٹینٹ بناتا ہوں، اور یہ سب live Zoom classes میں سکھاتا ہوں — صاف، مختصر اور عملی طریقے سے۔ Sign Up کریں، اپنی profile بنائیں، اور 14 classes ki guides khol kar seekhna shuru karein — har class par alag Register ki zaroorat nahi۔</p>
+      <p class="su-intro">میں بصیر ہوں — ویڈیو ایڈیٹر، موشن ڈیزائنر اور AI کریٹر، کوئٹہ سے۔ اپنی browser profile بنائیں، گائیڈز دیکھیں، اور جس کلاس کا گائیڈ کھولیں وہ My Classes میں محفوظ ہوگا۔</p>
     </div>
 
     <form id="signupForm" class="reg-form">
-      <input id="suUser" placeholder="Username (@basir123 jaisa, unique)" required>
-      <input id="suName" placeholder="پورا نام" required>
-      <input id="suEmail" type="email" placeholder="Email" required>
-      <input id="suPhone" placeholder="واٹس ایپ نمبر" required>
-      <input id="suPass" type="password" placeholder="Password" required minlength="6">
-      <input id="suConfirm" type="password" placeholder="Confirm password" required>
-      <label class="agree"><input type="checkbox" id="suTerms" required> I agree to Terms & Privacy — I confirm I accept the site rules.</label>
-      <button class="btn btn-primary" type="submit" dir="ltr">Sign Up</button>
-      <p class="cta-note" id="suMsg"></p>
-      <p class="cta-note">Signup is device par save hota hai. Agar owner Google Sheet sync lagayega to yahi data Sheet mein ayega — setup README ke "Signup Backend Setup" mein hai.</p>
+      <input id="suUser" placeholder="Username (optional)" autocomplete="nickname">
+      <input id="suName" placeholder="Full name" autocomplete="name" required>
+      <input id="suEmail" type="email" placeholder="Email (optional)" autocomplete="email">
+      <input id="suPhone" type="tel" placeholder="Phone number (optional)" autocomplete="tel">
+      <button class="btn btn-primary" type="submit" dir="ltr">Save profile</button>
+      <p class="cta-note" id="suMsg" aria-live="polite"></p>
+      <p class="cta-note">Phone ya email mein se ek dein. Password ya verification code nahi liya jata. Yeh browser profile hai—secure login nahi, aur Basir ko signup nahi dikhta.</p>
     </form>
   </div>
 </div>
@@ -1031,7 +983,6 @@
 <nav class="app-nav" dir="ltr" aria-label="App">
   <a href="#top"><span aria-hidden="true">🏠</span><small dir="rtl">ہوم</small></a>
   <a href="#classes"><span aria-hidden="true">🎬</span><small dir="rtl">کلاسز</small></a>
-  <a href="#leaderboard"><span aria-hidden="true">🏆</span><small dir="rtl">رینک</small></a>
   <a href="#ai-models"><span aria-hidden="true">✨</span><small dir="rtl">اے آئی ماڈل</small></a>
   <a href="#profile"><span aria-hidden="true">👤</span><small dir="rtl">پروفائل</small></a>
   <button id="aiNavBtn" type="button"><span aria-hidden="true">✦</span><small>Basir AI</small></button>
@@ -1043,8 +994,8 @@
   </div>
 </footer>
 
-<script src="config.js?v=6fresh"></script>
+<script src="config.js?v=11profile"></script>
 <script src="prompts.js?v=6fresh"></script>
-<script src="app.js?v=9fresh"></script>
+<script src="app.js?v=11profile"></script>
 </body>
 </html>
